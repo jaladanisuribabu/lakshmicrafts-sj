@@ -126,6 +126,37 @@ export default async function handler(req, res) {
       return res.status(200).json({ ok: true, message: 'Admin password updated securely.' });
     }
 
+    if (action === 'sync-primary-admin' && req.method === 'POST') {
+      const session = await requireAdmin(req, res);
+      if (!session) return;
+      const envEmail = (process.env.ADMIN_EMAIL || '').trim().toLowerCase();
+      const envPass = process.env.ADMIN_PASSWORD || '';
+      if (!envEmail || !envPass) {
+        return res.status(500).json({ error: 'ADMIN_EMAIL / ADMIN_PASSWORD env vars are missing.' });
+      }
+      const now = new Date().toISOString();
+      const usersDoc = {
+        updatedAt: now,
+        items: [
+          {
+            id: 'admin-1',
+            email: envEmail,
+            name: 'Primary Admin',
+            role: 'admin',
+            status: 'Active',
+            passwordHash: hashPassword(envPass),
+            createdAt: now,
+            updatedAt: now
+          }
+        ]
+      };
+      await writeCollection('admin_users', usersDoc);
+      const sessDoc = await readCollection('sessions');
+      sessDoc.items = sessDoc.items.map((s) => ({ ...s, revoked: true, revokedAt: now }));
+      await writeCollection('sessions', sessDoc);
+      return res.status(200).json({ ok: true, email: envEmail, note: 'Primary admin updated and all prior sessions revoked.' });
+    }
+
     return res.status(400).json({ error: 'Unknown auth action.' });
   } catch (err) {
     console.error('/api/auth error:', err);
