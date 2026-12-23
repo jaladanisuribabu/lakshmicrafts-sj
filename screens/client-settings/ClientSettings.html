@@ -170,7 +170,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
             <div class="flex items-center justify-between pt-2 mt-auto border-t border-outline-variant/60 font-body text-body-sm text-outline">
               <a href="../client-settings-mobile/ClientSettingsMobile.html" class="hover:text-on-surface">Switch to Mobile View</a>
-              <a href="../admin-dashboard/AdminDashboard.html" class="hover:text-ember">Staff Portal</a>
+              <a href="../../admin-login/index.html" class="hover:text-ember">Staff Portal</a>
             </div>
           </div>
         </div>
@@ -577,7 +577,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span class="font-body text-body-sm text-on-surface-variant">&copy; 2026 lakshmicrafts.sj &mdash; Crafted in the Darkroom.</span>
           <div class="flex items-center gap-5">
             <a href="../client-settings-mobile/ClientSettingsMobile.html" class="font-body text-body-sm text-outline hover:text-on-surface">Mobile View</a>
-            <a href="../admin-dashboard/AdminDashboard.html" class="font-body text-body-sm text-outline hover:text-ember">Staff Portal</a>
+            <a href="../../admin-login/index.html" class="font-body text-body-sm text-outline hover:text-ember">Staff Portal</a>
           </div>
         </div>
       </div>
@@ -818,4 +818,30 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     })();
   </script>
   <script src="../../js/studio-nav.js?v=5" defer></script>
+  <script src="../../js/studio-pricing.js?v=2" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  if (!window.LCClientAPI || !window.LCClientAPI.getToken()) return;
+  window.LCClientAPI.me().then(function(d){
+    var u = d.user || {};
+    document.querySelectorAll('input[name="name"], #set-name, #prof-name').forEach(function(el){ if(u.name) el.value = u.name; });
+    document.querySelectorAll('input[name="email"], #set-email, #prof-email').forEach(function(el){ if(u.email) el.value = u.email; });
+    document.querySelectorAll('input[name="phone"], #set-phone, #prof-phone').forEach(function(el){ if(u.phone) el.value = u.phone; });
+  }).catch(function(){});
+  document.querySelectorAll('form').forEach(function(f){
+    f.addEventListener('submit', function(){
+      var n = f.querySelector('input[name="name"], #set-name, #prof-name');
+      var ph = f.querySelector('input[name="phone"], #set-phone, #prof-phone');
+      var ad = f.querySelector('input[name="address"], textarea[name="address"], #set-address, #prof-address');
+      if (n || ph || ad) {
+        window.LCClientAPI.updateProfile({
+          name: n ? n.value.trim() : undefined,
+          phone: ph ? ph.value.trim() : undefined,
+          address: ad ? ad.value.trim() : undefined
+        }).catch(function(){});
+      }
+    });
+  });
+});
+</script>
 </body></html>

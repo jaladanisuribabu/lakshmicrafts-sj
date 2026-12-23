@@ -45,6 +45,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     [hidden] { display: none !important; }
     .lc-no-scrollbar::-webkit-scrollbar{display:none!important;height:0!important;width:0!important}
   </style>
+  <script src="../../js/admin-auth-guard.js?v=1"></script>
 </head>
 <body class="bg-background text-on-background font-body antialiased">
   <div class="min-h-screen flex flex-col bg-background">
@@ -80,7 +81,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <a href="../services/Services.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface-variant hover:text-on-surface hover:border-ember">Services &amp; Pricing</a>
               <a href="../proofs-reviews/ProofsReviews.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface-variant hover:text-on-surface hover:border-ember">Proofs &amp; Reviews</a>
               <a href="../cart-pay/CartPay.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface-variant hover:text-on-surface hover:border-ember">Cart &amp; Pay</a>
-              <a href="../auth-portal/AuthPortal.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface-variant hover:text-on-surface hover:border-ember">Sign In</a>
+              <a href="../../admin-login/index.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface-variant hover:text-on-surface hover:border-ember">Admin Login</a>
               <a href="../client-settings/ClientSettings.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface-variant hover:text-on-surface hover:border-ember">Settings</a>
             </div>
             <div class="pt-2 mt-auto border-t border-outline-variant/60 font-body text-body-sm text-outline">
@@ -124,7 +125,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <p class="font-body text-body-sm text-on-surface-variant">All pricing modifications are protected server-side by your per-login JWT token in the cloud database.</p>
           </div>
         </div>
-        <a href="../auth-portal/AuthPortal.html" class="inline-flex items-center gap-1.5 h-10 px-5 rounded-full bg-primary text-on-primary font-label text-label-md whitespace-nowrap">
+        <a href="../../admin-login/index.html" class="inline-flex items-center gap-1.5 h-10 px-5 rounded-full bg-primary text-on-primary font-label text-label-md whitespace-nowrap">
           <span>Sign In (JWT)</span>
           <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
         </a>

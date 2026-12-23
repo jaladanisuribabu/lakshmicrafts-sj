@@ -118,7 +118,7 @@
         if (shortName.length > 14) shortName = shortName.slice(0, 14) + '…';
         el.textContent = shortName;
       } else {
-        el.textContent = 'Sign In (JWT)';
+        el.textContent = 'Client Sign In';
       }
     });
 
@@ -126,7 +126,7 @@
       if (user && user.name) {
         el.textContent = 'Signed in' + (user.identifier ? ' · ' + user.identifier : '');
       } else {
-        el.textContent = 'Verified production login';
+        el.textContent = 'Orders, proofs & account';
       }
     });
 

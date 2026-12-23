@@ -204,6 +204,51 @@
     }
   };
 
+  window.LCClientAPI = (function () {
+    var CTK = 'lc_client_jwt', CUSER = 'lc_client_user';
+    function getToken() { try { return localStorage.getItem(CTK) || ''; } catch (e) { return ''; } }
+    function getUser() { try { return JSON.parse(localStorage.getItem(CUSER) || 'null'); } catch (e) { return null; } }
+    function clear() { try { localStorage.removeItem(CTK); localStorage.removeItem(CUSER); } catch (e) {} }
+    async function req(url, opts) {
+      opts = opts || {};
+      var headers = Object.assign({ 'Content-Type': 'application/json' }, opts.headers || {});
+      var t = getToken();
+      if (t) headers.Authorization = 'Bearer ' + t;
+      var r = await fetch(url, Object.assign({}, opts, { headers: headers, cache: 'no-store' }));
+      var d = await r.json().catch(function () { return {}; });
+      if (!r.ok) {
+        var e = new Error(d.error || ('HTTP ' + r.status));
+        e.status = r.status;
+        if (r.status === 401) clear();
+        throw e;
+      }
+      return d;
+    }
+    return {
+      getToken: getToken,
+      getUser: getUser,
+      clear: clear,
+      register: async function (name, email, phone, password) {
+        var d = await req('/api/client-auth?action=register', { method: 'POST', body: JSON.stringify({ name: name, email: email, phone: phone, password: password }) });
+        localStorage.setItem(CTK, d.token);
+        localStorage.setItem(CUSER, JSON.stringify(d));
+        return d;
+      },
+      login: async function (email, password) {
+        var d = await req('/api/client-auth?action=login', { method: 'POST', body: JSON.stringify({ email: email, password: password }) });
+        localStorage.setItem(CTK, d.token);
+        localStorage.setItem(CUSER, JSON.stringify(d));
+        return d;
+      },
+      me: function () { return req('/api/client-auth?action=me'); },
+      updateProfile: function (patch) { return req('/api/client-auth?action=profile', { method: 'PUT', body: JSON.stringify(patch) }); },
+      logout: async function () {
+        try { await req('/api/client-auth?action=logout', { method: 'POST' }); } catch (e) {}
+        clear();
+      }
+    };
+  })();
+
   window.LCStudioPricing = {
     KEY: PRICING_KEY,
     DEFAULT_PRICING: DEFAULT_PRICING,

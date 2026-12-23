@@ -6,6 +6,8 @@ const ALLOWED_COLLECTIONS = new Set([
   'orders',
   'payments',
   'reviews',
+  'clients',
+  'client_sessions',
   'api_keys',
   'admin_users',
   'sessions'
@@ -94,6 +96,10 @@ export function getDefaultCollectionData(name) {
           { id: 'studio_phone', label: 'Call & WhatsApp Number', value: '9704165334', secret: false, note: 'Public studio contact number' }
         ]
       };
+    case 'clients':
+      return { updatedAt: new Date().toISOString(), items: [] };
+    case 'client_sessions':
+      return { updatedAt: new Date().toISOString(), items: [] };
     case 'admin_users':
       return { updatedAt: new Date().toISOString(), items: [] };
     case 'sessions':

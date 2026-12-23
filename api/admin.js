@@ -19,7 +19,7 @@ export default async function handler(req, res) {
     const collection = String(req.query?.collection || 'overview').toLowerCase();
 
     if (collection === 'overview' && req.method === 'GET') {
-      const names = ['pricing', 'samples', 'orders', 'payments', 'reviews', 'api_keys', 'sessions'];
+      const names = ['pricing', 'samples', 'orders', 'payments', 'reviews', 'clients', 'client_sessions', 'api_keys', 'sessions'];
       const results = await Promise.all(names.map((n) => readCollection(n)));
       const counts = {};
       names.forEach((n, i) => {
@@ -35,7 +35,7 @@ export default async function handler(req, res) {
     // READ collection
     if (req.method === 'GET') {
       const doc = await readCollection(collection);
-      if (collection === 'admin_users') {
+      if (collection === 'admin_users' || collection === 'clients') {
         return res.status(200).json({
           updatedAt: doc.updatedAt,
           items: doc.items.map(({ passwordHash, ...safe }) => safe)
@@ -117,9 +117,19 @@ export default async function handler(req, res) {
       const id = String(req.query?.id || '').trim();
       if (!id) return res.status(400).json({ error: 'Query parameter ?id=... is required.' });
 
-      if (collection === 'sessions') {
-        const ok = await revokeSession(id);
-        return res.status(200).json({ ok, revokedJti: id });
+      if (collection === 'sessions' || collection === 'client_sessions') {
+        if (collection === 'sessions') {
+          const ok = await revokeSession(id);
+          return res.status(200).json({ ok, revokedJti: id });
+        }
+        const csDoc = await readCollection('client_sessions');
+        let found = false;
+        csDoc.items = csDoc.items.map((s) => {
+          if (s.jti === id || s.id === id) { found = true; return { ...s, revoked: true, revokedAt: new Date().toISOString() }; }
+          return s;
+        });
+        if (found) await writeCollection('client_sessions', csDoc);
+        return res.status(200).json({ ok: found, revokedJti: id });
       }
       if (collection === 'admin_users') {
         return res.status(403).json({ error: 'Cannot delete admin account directly.' });

@@ -1,9 +1,9 @@
 <!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>lakshmicrafts.sj — Production Sign In (Mobile)</title>
+  <title>lakshmicrafts.sj — Client Sign In (Mobile)</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+  <script id="tailwind-config">
 globalThis.tailwind = globalThis.tailwind || {};
 globalThis.tailwind.config = {
   darkMode: 'class',
@@ -14,13 +14,12 @@ globalThis.tailwind.config = {
         'background': '#0C0303', 'on-background': '#EDE7DF', 'surface-container-lowest': '#0C0303',
         'surface-container-low': '#1A0908', 'surface-container': '#240D0B', 'surface-container-high': '#301310', 'surface-container-highest': '#3D1916',
         'on-surface': '#EDE7DF', 'on-surface-variant': '#D2C7BE', 'outline': '#A88A80', 'outline-variant': '#4A2A27',
-        'success': '#6EE7B7', 'warning': '#FBBF24', 'error': '#FCA5A5',
+        'success': '#6EE7B7', 'error': '#FCA5A5',
       },
       fontFamily: { 'display': ['"Newsreader"', 'serif'], 'headline': ['"Newsreader"', 'serif'], 'body': ['"Inter"', 'sans-serif'], 'label': ['"Inter"', 'sans-serif'] },
     },
   },
 };
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
@@ -31,107 +30,100 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </style>
 </head>
 <body class="bg-background text-on-background font-body antialiased">
-  <div id="stage-3d-auth" class="relative min-h-screen flex flex-col bg-background overflow-hidden">
-    <canvas id="ambient-3d-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-40" aria-hidden="true"></canvas>
-
-    <header class="relative z-20 bg-background/95 backdrop-blur-md shadow-lg">
+  <div class="min-h-screen flex flex-col bg-background">
+    <header class="sticky top-0 z-20 bg-background/95 backdrop-blur-md shadow-lg">
       <div class="px-3.5 py-2.5 flex items-center justify-between gap-2">
         <a href="../studio-home-mobile/StudioHomeMobile.html" class="inline-flex items-center gap-1.5 text-on-surface shrink-0">
           <svg class="w-4 h-4 text-on-surface shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5C12.7 7.6 16.4 11.3 22.5 12C16.4 12.7 12.7 16.4 12 22.5C11.3 16.4 7.6 12.7 1.5 12C7.6 11.3 11.3 7.6 12 1.5Z"></path></svg>
           <span class="font-headline text-[17px] leading-none text-on-surface">lakshmicrafts.sj</span>
         </a>
-        <div class="flex items-center gap-1.5 shrink-0">
-          <a href="../services-mobile/ServicesMobile.html" class="inline-flex items-center gap-1 h-8 px-3 rounded-full bg-primary text-on-primary font-label text-[11px] whitespace-nowrap"><span>Services</span></a>
-          <button id="lc-hdr-menu-btn" type="button" aria-expanded="false" aria-controls="lc-hdr-mobile-drawer" aria-label="Menu" class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-ember text-ember bg-surface-container cursor-pointer relative z-50" onclick="(function(b){var d=document.getElementById('lc-hdr-mobile-drawer');if(!d)return;var open=d.hasAttribute('hidden');if(open){d.removeAttribute('hidden');b.setAttribute('aria-expanded','true');}else{d.setAttribute('hidden','');b.setAttribute('aria-expanded','false');}})(this)">
-            <span class="material-symbols-outlined text-[18px]">menu</span>
-          </button>
-        </div>
+        <a href="../services-mobile/ServicesMobile.html" class="h-8 px-3 rounded-full bg-primary text-on-primary font-label text-[11px] flex items-center">Services</a>
       </div>
-      <nav aria-label="Client Pages Navigation" class="w-full border-b-[2px] border-ember bg-[#160706] pt-1">
-        <div class="w-full px-2 flex items-end gap-0.5 overflow-x-auto lc-no-scrollbar" style="scrollbar-width:none;-ms-overflow-style:none;">
-          <a href="../studio-home-mobile/StudioHomeMobile.html" class="inline-flex items-center justify-center whitespace-nowrap shrink-0 rounded-t-md px-2 py-1 text-[9.5px] leading-tight font-label font-medium bg-[#341411] text-on-surface border border-b-0 border-outline-variant"><span>Home</span></a>
-          <a href="../services-mobile/ServicesMobile.html" class="inline-flex items-center justify-center whitespace-nowrap shrink-0 rounded-t-md px-2 py-1 text-[9.5px] leading-tight font-label font-medium bg-[#341411] text-on-surface border border-b-0 border-outline-variant"><span>Services</span></a>
-          <a href="../proofs-reviews-mobile/ProofsReviewsMobile.html" class="inline-flex items-center justify-center whitespace-nowrap shrink-0 rounded-t-md px-2 py-1 text-[9.5px] leading-tight font-label font-medium bg-[#341411] text-on-surface border border-b-0 border-outline-variant"><span>Proofs &amp; Reviews</span></a>
-          <a href="../cart-pay-mobile/CartPayMobile.html" class="inline-flex items-center justify-center whitespace-nowrap shrink-0 rounded-t-md px-2 py-1 text-[9.5px] leading-tight font-label font-medium bg-[#341411] text-on-surface border border-b-0 border-outline-variant"><span>Cart &amp; Pay</span></a>
+      <nav class="w-full border-b-[2px] border-ember bg-[#160706] pt-1">
+        <div class="w-full px-2 flex items-end gap-0.5 overflow-x-auto lc-no-scrollbar" style="scrollbar-width:none;">
+          <a href="../studio-home-mobile/StudioHomeMobile.html" class="px-2 py-1 text-[9.5px] rounded-t-md bg-[#341411] text-on-surface border border-b-0 border-outline-variant whitespace-nowrap">Home</a>
+          <a href="../services-mobile/ServicesMobile.html" class="px-2 py-1 text-[9.5px] rounded-t-md bg-[#341411] text-on-surface border border-b-0 border-outline-variant whitespace-nowrap">Services</a>
+          <a href="../proofs-reviews-mobile/ProofsReviewsMobile.html" class="px-2 py-1 text-[9.5px] rounded-t-md bg-[#341411] text-on-surface border border-b-0 border-outline-variant whitespace-nowrap">Proofs</a>
+          <a href="../cart-pay-mobile/CartPayMobile.html" class="px-2 py-1 text-[9.5px] rounded-t-md bg-[#341411] text-on-surface border border-b-0 border-outline-variant whitespace-nowrap">Cart &amp; Pay</a>
         </div>
       </nav>
-      <div id="lc-hdr-mobile-drawer" hidden class="border-b border-outline-variant bg-[#0C0303] relative z-50 px-4 py-4 flex flex-col gap-3">
-        <div class="grid grid-cols-2 gap-2">
-          <a href="../client-settings-mobile/ClientSettingsMobile.html#profile" class="px-3 py-2.5 rounded-xl border border-outline-variant bg-surface-container-low font-label text-[12px] text-on-surface text-center">Profile</a>
-          <a href="../client-settings-mobile/ClientSettingsMobile.html#support" class="px-3 py-2.5 rounded-xl border border-outline-variant bg-surface-container-low font-label text-[12px] text-on-surface text-center">Help &amp; Support</a>
-        </div>
-        <div class="flex items-center justify-between pt-2 border-t border-outline-variant/60 text-[11px] text-outline">
-          <a href="../auth-portal/AuthPortal.html" class="hover:text-on-surface">Desktop View</a>
-          <a href="../admin-dashboard-mobile/AdminDashboardMobile.html" class="hover:text-ember">Admin Studio</a>
-        </div>
-      </div>
     </header>
 
-    <main class="relative z-10 flex-1 flex flex-col justify-center px-5 py-8 gap-5">
-      <div class="text-center flex flex-col gap-1.5">
-        <span class="mx-auto px-3 py-1 rounded-full bg-surface-container border border-ember/50 font-label text-[10px] uppercase tracking-wider text-ember">Production JWT Sign In</span>
-        <h1 class="font-display text-[30px] leading-tight text-on-surface">Secure Sign In</h1>
-        <p class="font-body text-[13px] text-on-surface-variant">Fresh HS256 JWT token issued on every login.</p>
+    <main class="flex-1 flex flex-col justify-center px-5 py-8 gap-5">
+      <div class="text-center flex flex-col gap-1">
+        <span class="mx-auto px-3 py-1 rounded-full bg-surface-container border border-ember/50 font-label text-[10px] uppercase tracking-wider text-ember">Client Portal</span>
+        <h1 class="font-display text-[30px] leading-tight text-on-surface">Your Client Account</h1>
+        <p class="font-body text-[12.5px] text-on-surface-variant">All accounts, orders &amp; payments save in our database.</p>
       </div>
 
-      <section id="login-card" class="rounded-2xl bg-surface-container-low border border-outline-variant p-5 flex flex-col gap-4">
-        <form id="prod-login-form" class="flex flex-col gap-3.5" autocomplete="on">
-          <label class="flex flex-col gap-1">
-            <span class="font-label text-[11px] uppercase text-on-surface-variant">Email Address</span>
-            <input id="login-email" type="email" required autocomplete="username" placeholder="Enter your email address" class="h-11 rounded-xl bg-surface-container-lowest border border-outline-variant px-3.5 text-[14px] text-on-surface placeholder-outline focus:border-ember focus:ring-0">
-          </label>
-          <label class="flex flex-col gap-1">
-            <span class="font-label text-[11px] uppercase text-on-surface-variant">Password</span>
-            <input id="login-password" type="password" required autocomplete="current-password" placeholder="Enter your password" class="h-11 rounded-xl bg-surface-container-lowest border border-outline-variant px-3.5 text-[14px] text-on-surface placeholder-outline focus:border-ember focus:ring-0">
-          </label>
-          <p id="login-error" class="font-body text-[12px] text-error min-h-[16px]" role="alert"></p>
-          <button id="login-submit-btn" type="submit" class="h-11 rounded-full bg-primary text-on-primary font-label text-[14px] font-medium w-full">Sign In</button>
+      <section id="m-auth-card" class="rounded-2xl bg-surface-container-low border border-outline-variant p-5 flex flex-col gap-4">
+        <div class="grid grid-cols-2 gap-1 p-1 rounded-full bg-surface-container border border-outline-variant">
+          <button type="button" id="m-tab-in" class="py-2 rounded-full bg-primary text-on-primary font-label text-[12px] font-medium">Sign In</button>
+          <button type="button" id="m-tab-up" class="py-2 rounded-full text-on-surface-variant font-label text-[12px] font-medium">Create Account</button>
+        </div>
+        <form id="m-si" class="flex flex-col gap-3">
+          <input id="m-si-email" type="email" required placeholder="Email address" class="h-11 rounded-xl bg-surface-container-lowest border border-outline-variant px-3.5 text-[14px] text-on-surface">
+          <input id="m-si-pw" type="password" required placeholder="Password" class="h-11 rounded-xl bg-surface-container-lowest border border-outline-variant px-3.5 text-[14px] text-on-surface">
+          <p id="m-si-err" class="text-[12px] text-error"></p>
+          <button type="submit" class="h-11 rounded-full bg-primary text-on-primary font-label text-[14px] font-medium">Sign In</button>
+        </form>
+        <form id="m-su" hidden class="flex flex-col gap-3">
+          <input id="m-su-name" type="text" required placeholder="Full name / Studio" class="h-11 rounded-xl bg-surface-container-lowest border border-outline-variant px-3.5 text-[14px] text-on-surface">
+          <input id="m-su-email" type="email" required placeholder="Email address" class="h-11 rounded-xl bg-surface-container-lowest border border-outline-variant px-3.5 text-[14px] text-on-surface">
+          <input id="m-su-phone" type="tel" placeholder="Mobile / WhatsApp" class="h-11 rounded-xl bg-surface-container-lowest border border-outline-variant px-3.5 text-[14px] text-on-surface">
+          <input id="m-su-pw" type="password" required minlength="8" placeholder="Password (8+ chars)" class="h-11 rounded-xl bg-surface-container-lowest border border-outline-variant px-3.5 text-[14px] text-on-surface">
+          <p id="m-su-err" class="text-[12px] text-error"></p>
+          <button type="submit" class="h-11 rounded-full bg-primary text-on-primary font-label text-[14px] font-medium">Create Account</button>
         </form>
       </section>
 
-      <section id="session-card" hidden class="rounded-2xl bg-surface-container-low border border-success/50 p-5 flex flex-col gap-4">
-        <div>
-          <div class="font-label text-[10px] uppercase tracking-wider text-success">Authenticated Session</div>
-          <div id="sess-email" class="font-headline text-[19px] text-on-surface truncate"></div>
-          <div class="text-[11px] text-outline mt-1">JWT ID: <code id="sess-jti" class="text-ember font-mono"></code></div>
+      <section id="m-sess-card" hidden class="rounded-2xl bg-surface-container-low border border-success/50 p-5 flex flex-col gap-3">
+        <div class="font-label text-[10px] uppercase text-success">Signed In</div>
+        <div id="m-cs-name" class="font-headline text-[20px] text-on-surface"></div>
+        <div id="m-cs-email" class="text-[12px] text-outline"></div>
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <a href="../proofs-reviews-mobile/ProofsReviewsMobile.html" class="h-10 rounded-full bg-primary text-on-primary font-label text-[12px] flex items-center justify-center">My Proofs</a>
+          <a href="../cart-pay-mobile/CartPayMobile.html" class="h-10 rounded-full border border-ember text-ember font-label text-[12px] flex items-center justify-center">Cart &amp; Pay</a>
         </div>
-        <div class="grid grid-cols-1 gap-2.5">
-          <a href="../admin-dashboard-mobile/AdminDashboardMobile.html" class="h-10 rounded-full bg-primary text-on-primary font-label text-[13px] font-medium flex items-center justify-center">Open Admin Studio</a>
-          <a href="../../db-console/index.html" class="h-10 rounded-full border border-ember bg-surface-container text-ember font-label text-[13px] font-medium flex items-center justify-center">Open DB Console</a>
-          <button id="logout-btn" type="button" class="h-9 rounded-full border border-error/50 text-error font-label text-[12px]">Logout &amp; Revoke</button>
-        </div>
+        <button id="m-cs-out" type="button" class="h-9 rounded-full border border-error/50 text-error font-label text-[12px]">Sign Out</button>
       </section>
+      <p class="text-center text-[11px] text-outline"><a href="../../admin-login/index.html" class="hover:text-ember">Admin Login</a></p>
     </main>
   </div>
-
   <script src="../../js/studio-pricing.js?v=2"></script>
   <script src="../../js/studio-nav.js?v=6" defer></script>
   <script>
     (function () {
-      var lc = document.getElementById('login-card'), sc = document.getElementById('session-card');
-      function showSess(s) {
-        lc.hidden = true; sc.hidden = false;
-        document.getElementById('sess-email').textContent = s.email || 'Admin';
-        document.getElementById('sess-jti').textContent = String(s.jti || '').slice(0, 14) + '…';
+      var ti = document.getElementById('m-tab-in'), tu = document.getElementById('m-tab-up');
+      var fi = document.getElementById('m-si'), fu = document.getElementById('m-su');
+      var ac = document.getElementById('m-auth-card'), sc = document.getElementById('m-sess-card');
+      function mode(up) {
+        fi.hidden = up; fu.hidden = !up;
+        ti.className = up ? 'py-2 rounded-full text-on-surface-variant font-label text-[12px]' : 'py-2 rounded-full bg-primary text-on-primary font-label text-[12px] font-medium';
+        tu.className = up ? 'py-2 rounded-full bg-primary text-on-primary font-label text-[12px] font-medium' : 'py-2 rounded-full text-on-surface-variant font-label text-[12px]';
       }
-      if (window.LCAdminAPI && window.LCAdminAPI.getToken()) {
-        window.LCAdminAPI.me().then(showSess).catch(function () {});
+      ti.addEventListener('click', function () { mode(false); });
+      tu.addEventListener('click', function () { mode(true); });
+      function show(d) {
+        var u = d.user || d;
+        ac.hidden = true; sc.hidden = false;
+        document.getElementById('m-cs-name').textContent = u.name || 'Client';
+        document.getElementById('m-cs-email').textContent = u.email || '';
       }
-      document.getElementById('prod-login-form').addEventListener('submit', async function (e) {
+      if (window.LCClientAPI && window.LCClientAPI.getToken()) window.LCClientAPI.me().then(show).catch(function () { window.LCClientAPI.clear(); });
+      fi.addEventListener('submit', async function (e) {
         e.preventDefault();
-        var err = document.getElementById('login-error'), btn = document.getElementById('login-submit-btn');
-        err.textContent = ''; btn.disabled = true; btn.textContent = 'Verifying...';
+        try { await window.LCClientAPI.login(document.getElementById('m-si-email').value.trim(), document.getElementById('m-si-pw').value); show(await window.LCClientAPI.me()); }
+        catch (ex) { document.getElementById('m-si-err').textContent = ex.message || 'Sign in failed.'; }
+      });
+      fu.addEventListener('submit', async function (e) {
+        e.preventDefault();
         try {
-          var s = await window.LCAdminAPI.login(document.getElementById('login-email').value.trim(), document.getElementById('login-password').value);
-          document.getElementById('login-password').value = '';
-          showSess(s);
-        } catch (ex) { err.textContent = ex.message || 'Invalid credentials.'; }
-        finally { btn.disabled = false; btn.textContent = 'Sign In'; }
+          await window.LCClientAPI.register(document.getElementById('m-su-name').value.trim(), document.getElementById('m-su-email').value.trim(), document.getElementById('m-su-phone').value.trim(), document.getElementById('m-su-pw').value);
+          show(await window.LCClientAPI.me());
+        } catch (ex) { document.getElementById('m-su-err').textContent = ex.message || 'Registration failed.'; }
       });
-      document.getElementById('logout-btn').addEventListener('click', async function () {
-        await window.LCAdminAPI.logout();
-        sc.hidden = true; lc.hidden = false;
-      });
+      document.getElementById('m-cs-out').addEventListener('click', async function () { await window.LCClientAPI.logout(); sc.hidden = true; ac.hidden = false; });
     })();
   </script>
 </body></html>

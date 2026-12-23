@@ -137,6 +137,14 @@ globalThis.tailwind.config = {
             <span class="flex items-center gap-2"><span class="material-symbols-outlined text-[17px]">star</span>reviews</span>
             <span id="cnt-reviews" class="font-mono text-[11px] px-1.5 py-0.5 rounded bg-db-bg text-db-muted">-</span>
           </button>
+          <button type="button" data-col="clients" class="nav-col flex items-center justify-between px-3 py-2 rounded-lg text-[13px] text-db-muted hover:text-db-text hover:bg-db-card cursor-pointer">
+            <span class="flex items-center gap-2"><span class="material-symbols-outlined text-[17px]">group</span>clients</span>
+            <span id="cnt-clients" class="font-mono text-[11px] px-1.5 py-0.5 rounded bg-db-bg text-db-muted">-</span>
+          </button>
+          <button type="button" data-col="client_sessions" class="nav-col flex items-center justify-between px-3 py-2 rounded-lg text-[13px] text-db-muted hover:text-db-text hover:bg-db-card cursor-pointer">
+            <span class="flex items-center gap-2"><span class="material-symbols-outlined text-[17px]">history</span>client_sessions</span>
+            <span id="cnt-client_sessions" class="font-mono text-[11px] px-1.5 py-0.5 rounded bg-db-bg text-db-muted">-</span>
+          </button>
         </div>
 
         <div class="flex flex-col gap-1">
@@ -154,6 +162,10 @@ globalThis.tailwind.config = {
         <div class="mt-auto pt-3 border-t border-db-border flex flex-col gap-1.5 text-[11px] text-db-muted px-2">
           <div>JWT ID: <code id="side-jti" class="text-db-accent font-mono"></code></div>
           <div>Exp: <span id="side-exp" class="text-db-text"></span></div>
+          <a href="../screens/admin-dashboard/AdminDashboard.html" class="mt-1 inline-flex items-center gap-1 text-db-accent hover:underline">
+            <span>Admin Studio (Same Login)</span>
+            <span class="material-symbols-outlined text-[13px]">arrow_forward</span>
+          </a>
           <a href="../screens/studio-home/StudioHome.html" target="_blank" rel="noopener noreferrer" class="mt-1 inline-flex items-center gap-1 text-db-muted hover:text-db-accent">
             <span>View Client Site</span>
             <span class="material-symbols-outlined text-[13px]">open_in_new</span>
@@ -312,8 +324,10 @@ globalThis.tailwind.config = {
             orders: 'Client bookings, deposit paid amounts & order status',
             payments: 'UPI & Razorpay receipts and payment confirmations',
             reviews: 'Verified client reviews synced from client portal',
+            clients: 'Registered client accounts, contact details & profile preferences (hashes hidden)',
+            client_sessions: 'Client login JWT audit log with one-click revoke',
             api_keys: 'Masked server API keys, Razorpay, WhatsApp & studio contact settings',
-            sessions: 'Active/revoked HS256 JWT tokens & admin password management'
+            sessions: 'Active/revoked Admin HS256 JWT tokens & admin password management'
           };
           viewBody.innerHTML = '<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">' +
             Object.keys(desc).map(function (name) {
@@ -337,11 +351,11 @@ globalThis.tailwind.config = {
         badge.textContent = 'db/' + col + '.json';
         badge.classList.remove('hidden');
         document.getElementById('view-meta').textContent = 'Loading records...';
-        document.getElementById('mode-switch').hidden = (col === 'sessions');
+        document.getElementById('mode-switch').hidden = (col === 'sessions' || col === 'client_sessions');
         document.getElementById('btn-reveal').hidden = (col !== 'api_keys');
         document.getElementById('btn-export').hidden = false;
-        document.getElementById('btn-add').hidden = (col === 'sessions' || col === 'api_keys');
-        document.getElementById('btn-save').hidden = (col === 'sessions');
+        document.getElementById('btn-add').hidden = (col === 'sessions' || col === 'client_sessions' || col === 'api_keys' || col === 'clients');
+        document.getElementById('btn-save').hidden = (col === 'sessions' || col === 'client_sessions');
         pwForm.hidden = (col !== 'sessions');
 
         try {
@@ -358,7 +372,7 @@ globalThis.tailwind.config = {
       }
 
       function renderMode() {
-        var isJson = (viewMode === 'json' && activeCol !== 'sessions');
+        var isJson = (viewMode === 'json' && activeCol !== 'sessions' && activeCol !== 'client_sessions');
         viewBody.hidden = isJson;
         jsonWrap.hidden = !isJson;
         document.getElementById('mode-table').className = isJson ? 'px-3 py-1 rounded-md text-db-muted hover:text-db-text text-[11.5px] font-medium cursor-pointer' : 'px-3 py-1 rounded-md bg-db-accent text-db-bg text-[11.5px] font-semibold cursor-pointer';
@@ -414,7 +428,7 @@ globalThis.tailwind.config = {
           }).join('') + '</div>';
           return;
         }
-        if (activeCol === 'sessions') {
+        if (activeCol === 'sessions' || activeCol === 'client_sessions') {
           viewBody.innerHTML = '<div class="rounded-2xl border border-db-border bg-db-panel overflow-x-auto"><table class="w-full min-w-[700px] text-left border-collapse"><thead><tr class="text-[11px] font-mono uppercase text-db-muted border-b border-db-border bg-db-card/70"><th class="py-2.5 px-3">jti</th><th class="py-2.5 px-3">email</th><th class="py-2.5 px-3">issued_at</th><th class="py-2.5 px-3">expires_at</th><th class="py-2.5 px-3">status</th><th class="py-2.5 px-3">action</th></tr></thead><tbody class="divide-y divide-db-border/60 text-[12.5px]">' +
             items.map(function (s) {
               var st = s.revoked ? '<span class="px-2 py-0.5 rounded-full bg-db-err/15 text-db-err text-[11px]">Revoked</span>' : '<span class="px-2 py-0.5 rounded-full bg-db-ok/15 text-db-ok text-[11px]">Active</span>';
@@ -460,9 +474,9 @@ globalThis.tailwind.config = {
         var revBtn = e.target.closest('[data-revoke]');
         if (revBtn) {
           var jti = revBtn.getAttribute('data-revoke');
-          await api('/api/admin?collection=sessions&id=' + encodeURIComponent(jti), { method: 'DELETE' });
+          await api('/api/admin?collection=' + encodeURIComponent(activeCol) + '&id=' + encodeURIComponent(jti), { method: 'DELETE' });
           toast('Revoked JWT session ' + jti.slice(0, 10) + '…', 'ok');
-          loadCol('sessions');
+          loadCol(activeCol);
         }
       });
 
