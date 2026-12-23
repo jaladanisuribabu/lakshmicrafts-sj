@@ -1,6 +1,6 @@
-/* lakshmicrafts.sj — Clean Navigation Enhancer, Mobile Menu & localStorage State Bridge
- * Handles: live Cart badge, signed-in user name, 3-line menu drawer toggle, reduced-motion
- * preference, and client-side localStorage persistence for Auth/Orders/Cart.
+/* lakshmicrafts.sj — Clean Navigation Enhancer, Embed Sync & localStorage State Bridge
+ * Handles: live Cart badge, signed-in user name, 3-line menu drawer outside-click/Escape,
+ * seamless ?embed=1 mode for combined hub pages, reduced-motion preference, and localStorage state.
  * Does NOT modify any page's 3D canvas effects, .card-3d transforms, Tailwind config,
  * typography, colors, or existing inline scripts.
  */
@@ -10,6 +10,66 @@
   window.__LC_STUDIO_NAV_LOADED__ = true;
 
   var path = (window.location.pathname || '').replace(/\\/g, '/');
+  var params = new URLSearchParams(window.location.search || '');
+  var isEmbed = params.get('embed') === '1';
+
+  // ---- Seamless Embed Mode (used by combined Services, Proofs & Reviews, Cart & Pay pages) ----
+  if (isEmbed) {
+    var embedStyle = document.createElement('style');
+    embedStyle.textContent = [
+      'header, footer, nav[aria-label="Client Mobile Navigation"], [aria-label="Booking progress"], [aria-label="Next step"], [aria-label="How It Works"] { display: none !important; }',
+      'html, body { background: transparent !important; overflow-y: hidden !important; min-height: 0 !important; }',
+      '[data-stitch-vh] { min-height: 0 !important; padding-bottom: 0 !important; }',
+      'main { padding-top: 20px !important; padding-bottom: 24px !important; }'
+    ].join('\n');
+    document.head.appendChild(embedStyle);
+
+    function postHeight() {
+      try {
+        var h = Math.max(
+          document.body ? document.body.scrollHeight : 0,
+          document.documentElement ? document.documentElement.scrollHeight : 0
+        );
+        if (window.parent && window.parent !== window && h > 50) {
+          window.parent.postMessage({
+            type: 'lc-embed-height',
+            src: window.location.pathname + window.location.search,
+            height: h + 8
+          }, '*');
+        }
+      } catch (e) {}
+    }
+
+    // Make internal navigation break out of iframe to the top window cleanly
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || /^javascript:/i.test(href) || /^mailto:/i.test(href) || /^tel:/i.test(href)) return;
+      if (a.target === '_blank') return;
+      a.setAttribute('target', '_top');
+    });
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', postHeight);
+    } else {
+      postHeight();
+    }
+    window.addEventListener('load', function () {
+      postHeight();
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 1000);
+    });
+    if (window.ResizeObserver) {
+      try {
+        var ro = new ResizeObserver(postHeight);
+        if (document.body) ro.observe(document.body);
+        else document.addEventListener('DOMContentLoaded', function () { ro.observe(document.body); });
+      } catch (e) {}
+    }
+    // Periodic check for dynamic accordions/tabs/receipt panels
+    setInterval(postHeight, 700);
+  }
 
   function readStore(key, fallback) {
     try {
@@ -55,10 +115,18 @@
     document.querySelectorAll('[data-lc-auth-label]').forEach(function (el) {
       if (user && user.name) {
         var shortName = user.name.trim().split(/\s+/)[0];
-        if (shortName.length > 10) shortName = shortName.slice(0, 10) + '…';
+        if (shortName.length > 14) shortName = shortName.slice(0, 14) + '…';
         el.textContent = shortName;
       } else {
-        el.textContent = 'Sign In';
+        el.textContent = 'Sign In / OTP';
+      }
+    });
+
+    document.querySelectorAll('[data-lc-auth-sub]').forEach(function (el) {
+      if (user && user.name) {
+        el.textContent = 'Signed in' + (user.identifier ? ' · ' + user.identifier : '');
+      } else {
+        el.textContent = 'Access proofs, orders & OTP login';
       }
     });
 
@@ -85,8 +153,6 @@
         toggle.setAttribute('aria-expanded', 'false');
       }
     }
-    // Primary click toggle is inline on #lc-hdr-menu-btn so it works even without JS cache refresh.
-    // Here we only handle outside click, Escape key, and anchor link auto-close.
     drawer.addEventListener('click', function (e) {
       if (e.target && e.target.closest && e.target.closest('a[href*="#"], [data-lc-drawer-close]')) {
         setOpen(false);
@@ -196,13 +262,12 @@
     }
   }
 
-  // Inject clean scrollbar helper for horizontal tab bars
   var style = document.createElement('style');
-  style.textContent = '.lc-no-scrollbar::-webkit-scrollbar{display:none}.lc-no-scrollbar{-ms-overflow-style:none;scrollbar-width:none}';
+  style.textContent = '.lc-no-scrollbar::-webkit-scrollbar{display:none!important;height:0!important;width:0!important}.lc-no-scrollbar{-ms-overflow-style:none;scrollbar-width:none}';
   document.head.appendChild(style);
 
   function mount() {
-    wireMenuToggle();
+    if (!isEmbed) wireMenuToggle();
     wireStateListeners();
     syncHeaderBadges();
   }

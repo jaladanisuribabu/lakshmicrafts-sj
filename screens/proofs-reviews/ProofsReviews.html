@@ -1,0 +1,307 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>lakshmicrafts.sj — My Proofs & Client Reviews</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#EDE7DF',
+        'on-primary': '#140706',
+        'primary-container': '#381815',
+        'on-primary-container': '#EDE7DF',
+        'secondary': '#FF6E35',
+        'on-secondary': '#140706',
+        'secondary-container': '#4E100A',
+        'on-secondary-container': '#EDE7DF',
+        'ember': '#FF6E35',
+        'on-ember': '#140706',
+        'crimson': '#4E100A',
+        'on-crimson': '#EDE7DF',
+        'background': '#0C0303',
+        'on-background': '#EDE7DF',
+        'surface': '#140706',
+        'on-surface': '#EDE7DF',
+        'surface-container-lowest': '#0C0303',
+        'surface-container-low': '#1A0908',
+        'surface-container': '#240D0B',
+        'surface-container-high': '#301310',
+        'surface-container-highest': '#3D1916',
+        'on-surface-variant': '#D2C7BE',
+        'outline': '#A88A80',
+        'outline-variant': '#4A2A27',
+        'success': '#6EE7B7',
+        'on-success': '#062E1F',
+        'warning': '#FBBF24',
+        'on-warning': '#2E1C02',
+        'error': '#FCA5A5',
+        'on-error': '#3B0808',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Newsreader"', 'sans-serif'],
+        'headline': ['"Newsreader"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.1px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '400' }],
+        'display-md': ['42px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '400' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '500' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '300' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;</script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+    .lc-no-scrollbar::-webkit-scrollbar{display:none!important;height:0!important;width:0!important}
+    .lc-embed-frame { width: 100%; border: 0; background: transparent; display: block; overflow: hidden; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-background">
+    <header class="sticky top-0 z-30 bg-background/95 backdrop-blur-md shadow-lg">
+      <div class="max-w-7xl mx-auto px-4 lg:px-8 py-2.5 lg:py-3 flex items-center justify-between gap-4">
+        <a href="../studio-home/StudioHome.html" class="inline-flex items-center gap-2.5 text-on-surface hover:opacity-85 transition-opacity shrink-0">
+          <svg class="w-4 h-4 text-on-surface shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5C12.7 7.6 16.4 11.3 22.5 12C16.4 12.7 12.7 16.4 12 22.5C11.3 16.4 7.6 12.7 1.5 12C7.6 11.3 11.3 7.6 12 1.5Z"></path></svg>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">lakshmicrafts.sj</span>
+        </a>
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="../cart-pay/CartPay.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-full bg-primary text-on-primary font-label text-label-sm lg:text-label-md shrink-0 whitespace-nowrap transition-transform hover:-translate-y-0.5">
+            <span>Cart &amp; Pay</span>
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_forward</span>
+          </a>
+          <button id="lc-hdr-menu-btn" type="button" aria-expanded="false" aria-controls="lc-hdr-mobile-drawer" aria-label="Account, Settings and Help" title="Sign In, Settings &amp; Help" class="inline-flex items-center justify-center w-9 h-9 rounded-full border transition-colors border-outline-variant text-on-surface bg-surface-container-low hover:border-ember hover:text-ember cursor-pointer relative z-50" onclick="(function(b){var d=document.getElementById('lc-hdr-mobile-drawer');if(!d)return;var open=d.hasAttribute('hidden');if(open){d.removeAttribute('hidden');b.setAttribute('aria-expanded','true');}else{d.setAttribute('hidden','');b.setAttribute('aria-expanded','false');}})(this)">
+            <span class="material-symbols-outlined text-[19px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+      <nav aria-label="Client Pages Navigation" class="w-full border-b-[3px] border-ember bg-[#160706] pt-1.5">
+        <div class="max-w-7xl mx-auto px-4 lg:px-8 flex items-end gap-1 overflow-x-auto lc-no-scrollbar" style="scrollbar-width:none;-ms-overflow-style:none;">
+          <a href="../studio-home/StudioHome.html" class="inline-flex items-center justify-center whitespace-nowrap shrink-0 rounded-t-lg px-5 py-2.5 text-[13px] font-label font-medium bg-[#341411] text-on-surface border border-b-0 border-outline-variant hover:bg-[#4E100A] hover:border-ember/70 transition-colors"><span>Home</span></a>
+          <a href="../services/Services.html" class="inline-flex items-center justify-center whitespace-nowrap shrink-0 rounded-t-lg px-5 py-2.5 text-[13px] font-label font-medium bg-[#341411] text-on-surface border border-b-0 border-outline-variant hover:bg-[#4E100A] hover:border-ember/70 transition-colors"><span>Services</span></a>
+          <a href="../proofs-reviews/ProofsReviews.html" aria-current="page" class="inline-flex items-center justify-center whitespace-nowrap shrink-0 rounded-t-lg px-5 py-2.5 text-[13px] font-label font-semibold bg-ember text-on-ember border border-b-0 border-ember shadow-[0_-2px_12px_rgba(255,110,53,0.28)]"><span>Proofs & Reviews</span></a>
+          <a href="../cart-pay/CartPay.html" class="inline-flex items-center justify-center whitespace-nowrap shrink-0 rounded-t-lg px-5 py-2.5 text-[13px] font-label font-medium bg-[#341411] text-on-surface border border-b-0 border-outline-variant hover:bg-[#4E100A] hover:border-ember/70 transition-colors"><span>Cart & Pay</span><span data-lc-cart-badge hidden class="ml-1.5 px-1.5 py-0.5 rounded-full bg-background/90 text-ember text-[9px] font-bold leading-none"></span></a>
+        </div>
+      </nav>
+      <div id="lc-hdr-mobile-drawer" hidden class="border-b border-outline-variant bg-[#0C0303] relative z-50 px-4 lg:px-8 py-5 shadow-2xl">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-6">
+          <div class="md:col-span-4 flex flex-col gap-2.5">
+            <span class="font-label text-label-sm uppercase tracking-wider text-ember">Account</span>
+            <a href="../auth-portal/AuthPortal.html" class="flex items-center gap-3 px-4 py-3.5 rounded-xl border border-ember/60 bg-surface-container hover:border-ember transition-colors">
+              <span class="w-9 h-9 rounded-lg bg-crimson/70 flex items-center justify-center text-ember shrink-0"><span class="material-symbols-outlined text-[20px]">login</span></span>
+              <div>
+                <div class="font-label text-label-md text-on-surface" data-lc-auth-label>Sign In / OTP</div>
+                <div class="font-body text-[11px] text-on-surface-variant" data-lc-auth-sub>Access proofs, orders &amp; OTP login</div>
+              </div>
+            </a>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <a href="../studio-home/StudioHome.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface-variant hover:text-on-surface hover:border-ember text-center">Home</a>
+              <a href="../services/Services.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface-variant hover:text-on-surface hover:border-ember text-center">Services</a>
+              <a href="../proofs-reviews/ProofsReviews.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface-variant hover:text-on-surface hover:border-ember text-center">Proofs &amp; Reviews</a>
+              <a href="../cart-pay/CartPay.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface-variant hover:text-on-surface hover:border-ember text-center">Cart &amp; Pay</a>
+            </div>
+          </div>
+          <div class="md:col-span-8 flex flex-col gap-2.5">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm uppercase tracking-wider text-ember">Settings &amp; Help</span>
+              <a href="../client-settings/ClientSettings.html" class="font-label text-label-sm text-on-surface-variant hover:text-ember">Open Full Settings &rarr;</a>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <a href="../client-settings/ClientSettings.html#profile" class="flex items-center gap-3 px-3.5 py-3 rounded-xl border border-outline-variant bg-surface-container-low hover:border-ember transition-colors"><span class="material-symbols-outlined text-ember text-[19px]">person</span><div><div class="font-label text-label-sm text-on-surface">Profile Details</div><div class="font-body text-[11px] text-outline">Name, phone, delivery address</div></div></a>
+              <a href="../client-settings/ClientSettings.html#preferences" class="flex items-center gap-3 px-3.5 py-3 rounded-xl border border-outline-variant bg-surface-container-low hover:border-ember transition-colors"><span class="material-symbols-outlined text-ember text-[19px]">tune</span><div><div class="font-label text-label-sm text-on-surface">Website Settings</div><div class="font-body text-[11px] text-outline">Language, alerts, 3D motion</div></div></a>
+              <a href="../client-settings/ClientSettings.html#security" class="flex items-center gap-3 px-3.5 py-3 rounded-xl border border-outline-variant bg-surface-container-low hover:border-ember transition-colors"><span class="material-symbols-outlined text-ember text-[19px]">shield</span><div><div class="font-label text-label-sm text-on-surface">Login &amp; Security</div><div class="font-body text-[11px] text-outline">Email, password, OTP 2FA</div></div></a>
+              <a href="../client-settings/ClientSettings.html#support" class="flex items-center gap-3 px-3.5 py-3 rounded-xl border border-outline-variant bg-surface-container-low hover:border-ember transition-colors"><span class="material-symbols-outlined text-ember text-[19px]">support_agent</span><div><div class="font-label text-label-sm text-on-surface">Help &amp; Support</div><div class="font-body text-[11px] text-outline">FAQs, WhatsApp, tickets</div></div></a>
+            </div>
+            <div class="flex items-center justify-between pt-2 mt-auto border-t border-outline-variant/60 font-body text-body-sm text-outline">
+              <a href="../proofs-reviews-mobile/ProofsReviewsMobile.html" class="hover:text-on-surface">Switch to Mobile View</a>
+              <a href="../admin-dashboard/AdminDashboard.html" class="hover:text-ember">Staff Portal</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl mx-auto px-3 lg:px-6 pt-6 pb-8 w-full flex flex-col gap-6">
+      <!-- Combined Section Header & Filter Pills -->
+      <section class="mx-2 lg:mx-2 rounded-2xl border border-outline-variant bg-surface-container-low p-5 lg:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex flex-col gap-1">
+          <span class="font-label text-[11px] uppercase tracking-wider text-ember">Proofing Workspace + Social Proof</span>
+          <h1 class="font-display text-display-md-mobile lg:text-[36px] lg:leading-[42px] text-on-surface">My Proofs &amp; Client Reviews</h1>
+          <p class="font-body text-body-sm text-on-surface-variant">Upload briefs, review 48-hour album proofs, and read verified reviews from 140+ couples and brands.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0" role="tablist" aria-label="View sections">
+          <button type="button" data-hub-view="both" class="hub-pill px-4 py-2 rounded-full bg-ember text-on-ember font-label text-label-sm cursor-pointer">Show Both</button>
+          <button type="button" data-hub-view="proofs" class="hub-pill px-4 py-2 rounded-full border border-outline-variant bg-surface-container text-on-surface-variant hover:text-on-surface hover:border-ember font-label text-label-sm cursor-pointer">My Proofs</button>
+          <button type="button" data-hub-view="reviews" class="hub-pill px-4 py-2 rounded-full border border-outline-variant bg-surface-container text-on-surface-variant hover:text-on-surface hover:border-ember font-label text-label-sm cursor-pointer">Client Reviews</button>
+        </div>
+      </section>
+
+      <!-- Section 1 -->
+      <section id="proofs" class="hub-section scroll-mt-32 flex flex-col gap-2">
+        <div class="mx-2 px-4 py-2 rounded-xl border border-outline-variant bg-surface-container flex items-center justify-between">
+          <span class="font-label text-label-sm uppercase tracking-wider text-ember">Part 1 &middot; My Proofs</span>
+          <a href="#reviews" class="font-label text-label-sm text-on-surface-variant hover:text-ember">Jump to Client Reviews &darr;</a>
+        </div>
+        <iframe id="frame-1" class="lc-embed-frame" src="../order-proofing/OrderProofing.html?embed=1" title="My Proofs" style="height:1350px;" scrolling="no"></iframe>
+      </section>
+
+      <div class="mx-2 border-t border-outline-variant/80"></div>
+
+      <!-- Section 2 -->
+      <section id="reviews" class="hub-section scroll-mt-32 flex flex-col gap-2">
+        <div class="mx-2 px-4 py-2 rounded-xl border border-outline-variant bg-surface-container flex items-center justify-between">
+          <span class="font-label text-label-sm uppercase tracking-wider text-ember">Part 2 &middot; Client Reviews</span>
+          <a href="#proofs" class="font-label text-label-sm text-on-surface-variant hover:text-ember">Back to My Proofs &uarr;</a>
+        </div>
+        <iframe id="frame-2" class="lc-embed-frame" src="../client-reviews/ClientReviews.html?embed=1" title="Client Reviews" style="height:1450px;" scrolling="no"></iframe>
+      </section>
+    </main>
+
+    <footer class="relative z-10 border-t border-outline-variant bg-background mt-10">
+      <div class="max-w-7xl mx-auto px-5 lg:px-8 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="flex flex-col gap-3">
+          <a href="../studio-home/StudioHome.html" class="inline-flex items-center gap-2.5 text-on-surface w-fit">
+            <svg class="w-4 h-4 text-ember shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5C12.7 7.6 16.4 11.3 22.5 12C16.4 12.7 12.7 16.4 12 22.5C11.3 16.4 7.6 12.7 1.5 12C7.6 11.3 11.3 7.6 12 1.5Z"></path></svg>
+            <span class="font-headline text-headline-sm text-on-surface">lakshmicrafts.sj</span>
+          </a>
+          <p class="font-body text-body-sm text-on-surface-variant max-w-xs">
+            Heirloom wedding album design, portrait &amp; product retouching, campaign posters, and monthly creative retainers — priced clearly in INR.
+          </p>
+        </div>
+        <div class="flex flex-col gap-2.5">
+          <h3 class="font-label text-label-sm uppercase tracking-wider text-ember">Navigation</h3>
+          <a href="../studio-home/StudioHome.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface w-fit">Home</a>
+          <a href="../services/Services.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface w-fit">Services (Works &amp; Pricing)</a>
+          <a href="../proofs-reviews/ProofsReviews.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface w-fit">Proofs &amp; Reviews</a>
+          <a href="../cart-pay/CartPay.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface w-fit">Cart &amp; Payments</a>
+        </div>
+        <div class="flex flex-col gap-2.5">
+          <h3 class="font-label text-label-sm uppercase tracking-wider text-ember">Quick Sections</h3>
+          <a href="../services/Services.html#works" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface w-fit">Editing Showcase</a>
+          <a href="../services/Services.html#pricing" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface w-fit">INR Rate Card</a>
+          <a href="../proofs-reviews/ProofsReviews.html#proofs" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface w-fit">Client Proofing</a>
+          <a href="../cart-pay/CartPay.html#payments" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface w-fit">UPI &amp; Razorpay Pay</a>
+        </div>
+        <div class="flex flex-col gap-2.5">
+          <h3 class="font-label text-label-sm uppercase tracking-wider text-ember">Account &amp; Support</h3>
+          <a href="../auth-portal/AuthPortal.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface w-fit">Sign In / OTP</a>
+          <a href="../client-settings/ClientSettings.html#profile" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface w-fit">Profile &amp; Settings</a>
+          <a href="../client-settings/ClientSettings.html#security" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface w-fit">Login &amp; Security</a>
+          <a href="../client-settings/ClientSettings.html#support" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface w-fit">Help &amp; Support</a>
+        </div>
+      </div>
+      <div class="border-t border-outline-variant/60">
+        <div class="max-w-7xl mx-auto px-5 lg:px-8 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+          <span class="font-body text-body-sm text-on-surface-variant">&copy; 2026 lakshmicrafts.sj &mdash; Crafted in the Darkroom.</span>
+          <div class="flex items-center gap-5">
+            <a href="../proofs-reviews-mobile/ProofsReviewsMobile.html" class="font-body text-body-sm text-outline hover:text-on-surface">Mobile View</a>
+            <a href="../admin-dashboard/AdminDashboard.html" class="font-body text-body-sm text-outline hover:text-ember">Staff Portal</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var f1 = document.getElementById('frame-1');
+      var f2 = document.getElementById('frame-2');
+      var s1 = document.getElementById('proofs');
+      var s2 = document.getElementById('reviews');
+      var pills = document.querySelectorAll('.hub-pill');
+
+      // Auto-resize seamless embedded frames to exact content height
+      window.addEventListener('message', function (ev) {
+        var d = ev.data;
+        if (!d || d.type !== 'lc-embed-height' || !d.height) return;
+        var frames = [f1, f2];
+        for (var i = 0; i < frames.length; i++) {
+          try {
+            if (frames[i] && ev.source === frames[i].contentWindow) {
+              frames[i].style.height = Math.max(360, Number(d.height)) + 'px';
+            }
+          } catch (e) {}
+        }
+      });
+
+      function setView(mode) {
+        pills.forEach(function (p) {
+          var active = p.getAttribute('data-hub-view') === mode;
+          p.className = active
+            ? 'hub-pill px-4 py-2 rounded-full bg-ember text-on-ember font-label text-label-sm cursor-pointer'
+            : 'hub-pill px-4 py-2 rounded-full border border-outline-variant bg-surface-container text-on-surface-variant hover:text-on-surface hover:border-ember font-label text-label-sm cursor-pointer';
+        });
+        if (mode === 'both') {
+          s1.hidden = false; s2.hidden = false;
+        } else if (mode === 'proofs') {
+          s1.hidden = false; s2.hidden = true;
+        } else {
+          s1.hidden = true; s2.hidden = false;
+        }
+      }
+
+      pills.forEach(function (p) {
+        p.addEventListener('click', function () {
+          setView(p.getAttribute('data-hub-view'));
+        });
+      });
+
+      // Handle hash jump cleanly (#pricing, #reviews, #payments, etc.)
+      if (window.location.hash === '#reviews') {
+        setTimeout(function () { s2.scrollIntoView({ behavior: 'smooth' }); }, 250);
+      }
+    })();
+  </script>
+  <script src="../../js/studio-nav.js?v=5" defer></script>
+</body></html>

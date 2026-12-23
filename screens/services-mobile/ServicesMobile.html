@@ -1,0 +1,256 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>lakshmicrafts.sj — Services & INR Pricing (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#EDE7DF',
+        'on-primary': '#140706',
+        'primary-container': '#381815',
+        'on-primary-container': '#EDE7DF',
+        'secondary': '#FF6E35',
+        'on-secondary': '#140706',
+        'secondary-container': '#4E100A',
+        'on-secondary-container': '#EDE7DF',
+        'ember': '#FF6E35',
+        'on-ember': '#140706',
+        'crimson': '#4E100A',
+        'on-crimson': '#EDE7DF',
+        'background': '#0C0303',
+        'on-background': '#EDE7DF',
+        'surface': '#140706',
+        'on-surface': '#EDE7DF',
+        'surface-container-lowest': '#0C0303',
+        'surface-container-low': '#1A0908',
+        'surface-container': '#240D0B',
+        'surface-container-high': '#301310',
+        'surface-container-highest': '#3D1916',
+        'on-surface-variant': '#D2C7BE',
+        'outline': '#A88A80',
+        'outline-variant': '#4A2A27',
+        'success': '#6EE7B7',
+        'on-success': '#062E1F',
+        'warning': '#FBBF24',
+        'on-warning': '#2E1C02',
+        'error': '#FCA5A5',
+        'on-error': '#3B0808',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Newsreader"', 'sans-serif'],
+        'headline': ['"Newsreader"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.1px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '400' }],
+        'display-md': ['42px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '400' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '500' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '300' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;</script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+    .lc-no-scrollbar::-webkit-scrollbar{display:none!important;height:0!important;width:0!important}
+    .lc-embed-frame { width: 100%; border: 0; background: transparent; display: block; overflow: hidden; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-background pb-16">
+    <header class="sticky top-0 z-30 bg-background/95 backdrop-blur-md shadow-lg">
+      <div class="px-3.5 py-2.5 flex items-center justify-between gap-2">
+        <a href="../studio-home-mobile/StudioHomeMobile.html" class="inline-flex items-center gap-1.5 text-on-surface shrink-0">
+          <svg class="w-4 h-4 text-on-surface shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5C12.7 7.6 16.4 11.3 22.5 12C16.4 12.7 12.7 16.4 12 22.5C11.3 16.4 7.6 12.7 1.5 12C7.6 11.3 11.3 7.6 12 1.5Z"></path></svg>
+          <span class="font-headline text-[17px] leading-none text-on-surface">lakshmicrafts.sj</span>
+        </a>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <a href="../services-mobile/ServicesMobile.html" class="inline-flex items-center justify-center gap-1 h-8 px-3 rounded-full bg-primary text-on-primary font-label text-label-sm whitespace-nowrap"><span>Services</span><span class="material-symbols-outlined text-[13px]">arrow_forward</span></a>
+          <button id="lc-hdr-menu-btn" type="button" aria-expanded="false" aria-controls="lc-hdr-mobile-drawer" aria-label="Account, Settings and Help" class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-outline-variant bg-surface-container-low text-on-surface hover:border-ember cursor-pointer relative z-50" onclick="(function(b){var d=document.getElementById('lc-hdr-mobile-drawer');if(!d)return;var open=d.hasAttribute('hidden');if(open){d.removeAttribute('hidden');b.setAttribute('aria-expanded','true');}else{d.setAttribute('hidden','');b.setAttribute('aria-expanded','false');}})(this)">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+      <nav aria-label="Client Pages Navigation" class="w-full border-b-[3px] border-ember bg-[#160706] pt-1.5">
+        <div class="px-2.5 flex items-end gap-1 overflow-x-auto lc-no-scrollbar" style="scrollbar-width:none;-ms-overflow-style:none;">
+          <a href="../studio-home-mobile/StudioHomeMobile.html" class="inline-flex items-center justify-center whitespace-nowrap shrink-0 rounded-t-lg px-3 py-2 text-[11px] flex-1 font-label font-medium bg-[#341411] text-on-surface border border-b-0 border-outline-variant hover:bg-[#4E100A] hover:border-ember/70 transition-colors"><span>Home</span></a>
+          <a href="../services-mobile/ServicesMobile.html" aria-current="page" class="inline-flex items-center justify-center whitespace-nowrap shrink-0 rounded-t-lg px-3 py-2 text-[11px] flex-1 font-label font-semibold bg-ember text-on-ember border border-b-0 border-ember shadow-[0_-2px_12px_rgba(255,110,53,0.28)]"><span>Services</span></a>
+          <a href="../proofs-reviews-mobile/ProofsReviewsMobile.html" class="inline-flex items-center justify-center whitespace-nowrap shrink-0 rounded-t-lg px-3 py-2 text-[11px] flex-1 font-label font-medium bg-[#341411] text-on-surface border border-b-0 border-outline-variant hover:bg-[#4E100A] hover:border-ember/70 transition-colors"><span>Proofs & Reviews</span></a>
+          <a href="../cart-pay-mobile/CartPayMobile.html" class="inline-flex items-center justify-center whitespace-nowrap shrink-0 rounded-t-lg px-3 py-2 text-[11px] flex-1 font-label font-medium bg-[#341411] text-on-surface border border-b-0 border-outline-variant hover:bg-[#4E100A] hover:border-ember/70 transition-colors"><span>Cart & Pay</span><span data-lc-cart-badge hidden class="ml-1.5 px-1.5 py-0.5 rounded-full bg-background/90 text-ember text-[9px] font-bold leading-none"></span></a>
+        </div>
+      </nav>
+      <div id="lc-hdr-mobile-drawer" hidden class="border-b border-outline-variant bg-[#0C0303] relative z-50 px-4 py-4 flex flex-col gap-3">
+        <div>
+          <span class="block font-label text-[10px] uppercase tracking-wider text-ember mb-2">Account</span>
+          <a href="../auth-portal-mobile/AuthPortalMobile.html" class="flex items-center gap-3 px-3.5 py-3 rounded-xl border border-ember/60 bg-surface-container">
+            <span class="material-symbols-outlined text-ember text-[18px]">login</span>
+            <div>
+              <div class="font-label text-label-sm text-on-surface" data-lc-auth-label>Sign In / OTP</div>
+              <div class="font-body text-[11px] text-on-surface-variant" data-lc-auth-sub>Access proofs, orders &amp; OTP login</div>
+            </div>
+          </a>
+        </div>
+        <div>
+          <span class="block font-label text-[10px] uppercase tracking-wider text-ember mb-2">Settings &amp; Help</span>
+          <div class="grid grid-cols-2 gap-2">
+            <a href="../client-settings-mobile/ClientSettingsMobile.html#profile" class="flex items-center gap-2 px-3 py-2.5 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface"><span class="material-symbols-outlined text-ember text-[15px]">person</span><span>Profile</span></a>
+            <a href="../client-settings-mobile/ClientSettingsMobile.html#preferences" class="flex items-center gap-2 px-3 py-2.5 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface"><span class="material-symbols-outlined text-ember text-[15px]">tune</span><span>Website</span></a>
+            <a href="../client-settings-mobile/ClientSettingsMobile.html#security" class="flex items-center gap-2 px-3 py-2.5 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface"><span class="material-symbols-outlined text-ember text-[15px]">shield</span><span>Login Details</span></a>
+            <a href="../client-settings-mobile/ClientSettingsMobile.html#support" class="flex items-center gap-2 px-3 py-2.5 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface"><span class="material-symbols-outlined text-ember text-[15px]">support_agent</span><span>Help &amp; Support</span></a>
+          </div>
+        </div>
+        <div class="flex items-center justify-between pt-2 border-t border-outline-variant/60 text-[11px] text-outline">
+          <a href="../services/Services.html" class="hover:text-on-surface">Desktop View</a>
+          <a href="../admin-dashboard-mobile/AdminDashboardMobile.html" class="hover:text-ember">Staff Portal</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 px-2 pt-4 pb-24 w-full flex flex-col gap-6">
+      <!-- Combined Section Header & Filter Pills -->
+      <section class="mx-2 lg:mx-2 rounded-2xl border border-outline-variant bg-surface-container-low p-5 lg:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex flex-col gap-1">
+          <span class="font-label text-[11px] uppercase tracking-wider text-ember">All Editing Works + Rate Card</span>
+          <h1 class="font-display text-display-md-mobile lg:text-[36px] lg:leading-[42px] text-on-surface">Services &amp; INR Pricing</h1>
+          <p class="font-body text-body-sm text-on-surface-variant">All editing services and transparent INR packages in one place.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0" role="tablist" aria-label="View sections">
+          <button type="button" data-hub-view="both" class="hub-pill px-4 py-2 rounded-full bg-ember text-on-ember font-label text-label-sm cursor-pointer">Show Both</button>
+          <button type="button" data-hub-view="works" class="hub-pill px-4 py-2 rounded-full border border-outline-variant bg-surface-container text-on-surface-variant hover:text-on-surface hover:border-ember font-label text-label-sm cursor-pointer">Editing Works</button>
+          <button type="button" data-hub-view="pricing" class="hub-pill px-4 py-2 rounded-full border border-outline-variant bg-surface-container text-on-surface-variant hover:text-on-surface hover:border-ember font-label text-label-sm cursor-pointer">INR Pricing</button>
+        </div>
+      </section>
+
+      <!-- Section 1 -->
+      <section id="works" class="hub-section scroll-mt-32 flex flex-col gap-2">
+        <div class="mx-2 px-4 py-2 rounded-xl border border-outline-variant bg-surface-container flex items-center justify-between">
+          <span class="font-label text-label-sm uppercase tracking-wider text-ember">Part 1 &middot; Editing Works</span>
+          <a href="#pricing" class="font-label text-label-sm text-on-surface-variant hover:text-ember">Jump to INR Pricing &darr;</a>
+        </div>
+        <iframe id="frame-1" class="lc-embed-frame" src="../editing-showcase-mobile/EditingShowcaseMobile.html?embed=1" title="Editing Works" style="height:1800px;" scrolling="no"></iframe>
+      </section>
+
+      <div class="mx-2 border-t border-outline-variant/80"></div>
+
+      <!-- Section 2 -->
+      <section id="pricing" class="hub-section scroll-mt-32 flex flex-col gap-2">
+        <div class="mx-2 px-4 py-2 rounded-xl border border-outline-variant bg-surface-container flex items-center justify-between">
+          <span class="font-label text-label-sm uppercase tracking-wider text-ember">Part 2 &middot; INR Pricing</span>
+          <a href="#works" class="font-label text-label-sm text-on-surface-variant hover:text-ember">Back to Editing Works &uarr;</a>
+        </div>
+        <iframe id="frame-2" class="lc-embed-frame" src="../services-pricing-mobile/ServicesPricingMobile.html?embed=1" title="INR Pricing" style="height:1800px;" scrolling="no"></iframe>
+      </section>
+    </main>
+
+    <nav class="fixed bottom-0 inset-x-0 z-40 border-t border-outline-variant bg-surface-container-low/95 backdrop-blur-md px-2 py-1 grid grid-cols-4 gap-1" aria-label="Client Mobile Navigation">
+      <a href="../studio-home-mobile/StudioHomeMobile.html" class="relative flex flex-col items-center justify-center gap-0.5 py-1.5 text-on-surface-variant"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span><span class="font-label text-[10px] leading-tight whitespace-nowrap">Home</span></a>
+      <a href="../services-mobile/ServicesMobile.html" aria-current="page" class="relative flex flex-col items-center justify-center gap-0.5 py-1.5 text-ember"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">design_services</span><span class="font-label text-[10px] leading-tight whitespace-nowrap">Services</span></a>
+      <a href="../proofs-reviews-mobile/ProofsReviewsMobile.html" class="relative flex flex-col items-center justify-center gap-0.5 py-1.5 text-on-surface-variant"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">rate_review</span><span class="font-label text-[10px] leading-tight whitespace-nowrap">Proofs</span></a>
+      <a href="../cart-pay-mobile/CartPayMobile.html" class="relative flex flex-col items-center justify-center gap-0.5 py-1.5 text-on-surface-variant"><span data-lc-cart-badge hidden class="absolute top-0.5 right-[24%] px-1 min-w-[14px] h-[14px] rounded-full bg-ember text-on-ember text-[9px] font-bold flex items-center justify-center leading-none"></span><span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span><span class="font-label text-[10px] leading-tight whitespace-nowrap">Cart & Pay</span></a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      var f1 = document.getElementById('frame-1');
+      var f2 = document.getElementById('frame-2');
+      var s1 = document.getElementById('works');
+      var s2 = document.getElementById('pricing');
+      var pills = document.querySelectorAll('.hub-pill');
+
+      // Auto-resize seamless embedded frames to exact content height
+      window.addEventListener('message', function (ev) {
+        var d = ev.data;
+        if (!d || d.type !== 'lc-embed-height' || !d.height) return;
+        var frames = [f1, f2];
+        for (var i = 0; i < frames.length; i++) {
+          try {
+            if (frames[i] && ev.source === frames[i].contentWindow) {
+              frames[i].style.height = Math.max(360, Number(d.height)) + 'px';
+            }
+          } catch (e) {}
+        }
+      });
+
+      function setView(mode) {
+        pills.forEach(function (p) {
+          var active = p.getAttribute('data-hub-view') === mode;
+          p.className = active
+            ? 'hub-pill px-4 py-2 rounded-full bg-ember text-on-ember font-label text-label-sm cursor-pointer'
+            : 'hub-pill px-4 py-2 rounded-full border border-outline-variant bg-surface-container text-on-surface-variant hover:text-on-surface hover:border-ember font-label text-label-sm cursor-pointer';
+        });
+        if (mode === 'both') {
+          s1.hidden = false; s2.hidden = false;
+        } else if (mode === 'works') {
+          s1.hidden = false; s2.hidden = true;
+        } else {
+          s1.hidden = true; s2.hidden = false;
+        }
+      }
+
+      pills.forEach(function (p) {
+        p.addEventListener('click', function () {
+          setView(p.getAttribute('data-hub-view'));
+        });
+      });
+
+      // Handle hash jump cleanly (#pricing, #reviews, #payments, etc.)
+      if (window.location.hash === '#pricing') {
+        setTimeout(function () { s2.scrollIntoView({ behavior: 'smooth' }); }, 250);
+      }
+    })();
+  </script>
+  <script src="../../js/studio-nav.js?v=5" defer></script>
+</body></html>
