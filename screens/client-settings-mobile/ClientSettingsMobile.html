@@ -1,0 +1,320 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>lakshmicrafts.sj — Settings &amp; Help (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#EDE7DF', 'on-primary': '#140706', 'primary-container': '#381815', 'on-primary-container': '#EDE7DF',
+        'secondary': '#FF6E35', 'on-secondary': '#140706', 'secondary-container': '#4E100A', 'on-secondary-container': '#EDE7DF',
+        'ember': '#FF6E35', 'on-ember': '#140706', 'crimson': '#4E100A', 'on-crimson': '#EDE7DF',
+        'background': '#0C0303', 'on-background': '#EDE7DF', 'surface': '#140706', 'on-surface': '#EDE7DF',
+        'surface-container-lowest': '#0C0303', 'surface-container-low': '#1A0908', 'surface-container': '#240D0B',
+        'surface-container-high': '#301310', 'surface-container-highest': '#3D1916',
+        'on-surface-variant': '#D2C7BE', 'outline': '#A88A80', 'outline-variant': '#4A2A27',
+        'success': '#6EE7B7', 'on-success': '#062E1F', 'warning': '#FBBF24', 'on-warning': '#2E1C02', 'error': '#FCA5A5', 'on-error': '#3B0808',
+      },
+      borderRadius: { 'sm': '6px', 'DEFAULT': '12px', 'md': '16px', 'lg': '20px', 'xl': '24px', 'full': '9999px' },
+      fontFamily: { 'display': ['"Newsreader"', 'sans-serif'], 'headline': ['"Newsreader"', 'sans-serif'], 'title': ['"Inter"', 'sans-serif'], 'body': ['"Inter"', 'sans-serif'], 'label': ['"Inter"', 'sans-serif'] },
+      fontSize: {
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '500' }],
+        'body-sm': ['13px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1px', fontWeight: '600' }],
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+    .card-3d { position: relative; transition: border-color 0.2s ease; }
+    .toggle-track { transition: background-color 0.18s ease, border-color 0.18s ease; }
+    .toggle-thumb { transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1); }
+    input:checked + .toggle-track { background-color: #FF6E35; border-color: #FF6E35; }
+    input:checked + .toggle-track .toggle-thumb { transform: translateX(20px); background-color: #140706; }
+    details[open] .faq-chev { transform: rotate(180deg); }
+    .faq-chev { transition: transform 0.2s ease; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-background pb-20">
+
+    <!-- HEADER_PLACEHOLDER -->
+    <header class="sticky top-0 z-30 border-b border-outline-variant bg-background/95 backdrop-blur-md">
+      <div class="px-4 py-3 flex items-center justify-between gap-2">
+        <a href="../studio-home-mobile/StudioHomeMobile.html" class="inline-flex items-center gap-2 text-on-surface shrink-0">
+          <svg class="w-4 h-4 text-on-surface shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5C12.7 7.6 16.4 11.3 22.5 12C16.4 12.7 12.7 16.4 12 22.5C11.3 16.4 7.6 12.7 1.5 12C7.6 11.3 11.3 7.6 12 1.5Z"></path></svg>
+          <span data-design-text-token="headline-sm" class="font-headline text-[18px] leading-none text-on-surface">lakshmicrafts.sj</span>
+        </a>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <a href="../auth-portal-mobile/AuthPortalMobile.html" aria-label="Sign In" class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-outline-variant bg-surface-container-low text-on-surface-variant hover:text-ember hover:border-ember">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">person</span>
+          </a>
+          <a href="../services-pricing-mobile/ServicesPricingMobile.html" class="inline-flex items-center justify-center gap-1 h-8 px-3 rounded-full bg-primary text-on-primary font-label text-label-sm whitespace-nowrap">
+            <span>Book</span>
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_forward</span>
+          </a>
+          <button id="lc-hdr-menu-btn" type="button" aria-expanded="false" aria-controls="lc-hdr-mobile-drawer" aria-label="Menu and settings" class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-ember text-ember bg-surface-container">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+      <div id="lc-hdr-mobile-drawer" hidden class="border-t border-outline-variant bg-surface-container-lowest px-4 py-4 flex flex-col gap-3">
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-label text-[10px] uppercase tracking-wider text-ember">Settings &amp; Account</span>
+            <a href="../client-settings-mobile/ClientSettingsMobile.html" class="font-label text-[11px] text-on-surface-variant hover:text-ember">Open All &rarr;</a>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <a href="../client-settings-mobile/ClientSettingsMobile.html#profile" class="flex items-center gap-2 px-3 py-2.5 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface"><span class="material-symbols-outlined text-ember text-[16px]">person</span><span>Profile</span></a>
+            <a href="../client-settings-mobile/ClientSettingsMobile.html#preferences" class="flex items-center gap-2 px-3 py-2.5 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface"><span class="material-symbols-outlined text-ember text-[16px]">tune</span><span>Website</span></a>
+            <a href="../client-settings-mobile/ClientSettingsMobile.html#security" class="flex items-center gap-2 px-3 py-2.5 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface"><span class="material-symbols-outlined text-ember text-[16px]">shield</span><span>Login Details</span></a>
+            <a href="../client-settings-mobile/ClientSettingsMobile.html#support" class="flex items-center gap-2 px-3 py-2.5 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface"><span class="material-symbols-outlined text-ember text-[16px]">support_agent</span><span>Help &amp; Support</span></a>
+          </div>
+        </div>
+        <div>
+          <span class="block font-label text-[10px] uppercase tracking-wider text-ember mb-2">Browse Studio</span>
+          <div class="grid grid-cols-2 gap-2 text-center">
+            <a href="../studio-home-mobile/StudioHomeMobile.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface">Home</a>
+            <a href="../editing-showcase-mobile/EditingShowcaseMobile.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface">Our Work</a>
+            <a href="../services-pricing-mobile/ServicesPricingMobile.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface">Pricing (INR)</a>
+            <a href="../client-reviews-mobile/ClientReviewsMobile.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface">Reviews</a>
+            <a href="../order-proofing-mobile/OrderProofingMobile.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface">My Proofs</a>
+            <a href="../order-cart-mobile/OrderCartMobile.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface">Order Cart</a>
+            <a href="../payments-mobile/PaymentsMobile.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface">UPI Payment</a>
+            <a href="../auth-portal-mobile/AuthPortalMobile.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface">Sign In (OTP)</a>
+          </div>
+        </div>
+        <div class="flex items-center justify-between pt-2 border-t border-outline-variant/60 text-[11px] text-outline">
+          <a href="../client-settings/ClientSettings.html" class="hover:text-on-surface">Desktop View</a>
+          <a href="../admin-dashboard-mobile/AdminDashboardMobile.html" class="hover:text-ember">Staff Portal</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 px-4 py-6 flex flex-col gap-5">
+
+      <!-- 3D Header -->
+      <section id="stage-3d-header" class="relative overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-low p-5 flex items-center gap-4">
+        <canvas id="ambient-3d-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-45" aria-hidden="true"></canvas>
+        <div id="m-avatar-preview" class="relative z-10 w-14 h-14 rounded-2xl bg-crimson border border-ember/50 flex items-center justify-center font-headline text-headline-sm text-on-surface shrink-0">LC</div>
+        <div class="relative z-10 flex flex-col gap-0.5">
+          <span class="font-label text-[10px] uppercase tracking-wider text-ember">Account &amp; Preferences</span>
+          <h1 class="font-display text-display-md-mobile text-on-surface leading-tight">Settings &amp; Help</h1>
+          <span id="m-session-text" class="font-body text-body-sm text-on-surface-variant">Guest Session</span>
+        </div>
+      </section>
+
+      <!-- Section Anchor Pills -->
+      <div class="flex items-center gap-2 overflow-x-auto lc-no-scrollbar pb-1">
+        <a href="#profile" class="px-3.5 py-2 rounded-full bg-ember text-on-ember font-label text-label-sm whitespace-nowrap shrink-0">Profile</a>
+        <a href="#preferences" class="px-3.5 py-2 rounded-full border border-outline-variant bg-surface-container-low text-on-surface-variant font-label text-label-sm whitespace-nowrap shrink-0">Website</a>
+        <a href="#security" class="px-3.5 py-2 rounded-full border border-outline-variant bg-surface-container-low text-on-surface-variant font-label text-label-sm whitespace-nowrap shrink-0">Login</a>
+        <a href="#support" class="px-3.5 py-2 rounded-full border border-outline-variant bg-surface-container-low text-on-surface-variant font-label text-label-sm whitespace-nowrap shrink-0">Help</a>
+      </div>
+
+      <!-- 1. Profile -->
+      <section id="profile" class="card-3d scroll-mt-20 rounded-2xl border border-outline-variant bg-surface-container-low p-5 flex flex-col gap-4">
+        <h2 class="font-headline text-headline-sm text-on-surface flex items-center gap-2"><span class="material-symbols-outlined text-ember text-[20px]">person</span><span>Profile Details</span></h2>
+        <form id="m-profile-form" class="flex flex-col gap-3">
+          <input id="m-prof-name" type="text" placeholder="Full Name" class="h-11 px-4 rounded-xl bg-surface-container border border-outline-variant text-on-surface placeholder-outline focus:border-ember focus:ring-0">
+          <input id="m-prof-studio" type="text" placeholder="Studio / Brand (optional)" class="h-11 px-4 rounded-xl bg-surface-container border border-outline-variant text-on-surface placeholder-outline focus:border-ember focus:ring-0">
+          <input id="m-prof-phone" type="tel" placeholder="WhatsApp / Mobile Number" class="h-11 px-4 rounded-xl bg-surface-container border border-outline-variant text-on-surface placeholder-outline focus:border-ember focus:ring-0">
+          <input id="m-prof-email" type="email" placeholder="Email Address" class="h-11 px-4 rounded-xl bg-surface-container border border-outline-variant text-on-surface placeholder-outline focus:border-ember focus:ring-0">
+          <textarea id="m-prof-address" rows="2" placeholder="City &amp; Album Delivery Address" class="p-3.5 rounded-xl bg-surface-container border border-outline-variant text-on-surface placeholder-outline focus:border-ember focus:ring-0"></textarea>
+          <span id="m-profile-status" class="font-body text-body-sm text-success" role="status"></span>
+          <button type="submit" class="h-11 rounded-full bg-primary text-on-primary font-label text-label-md">Save Profile</button>
+        </form>
+      </section>
+
+      <!-- 2. Website Settings -->
+      <section id="preferences" class="card-3d scroll-mt-20 rounded-2xl border border-outline-variant bg-surface-container-low p-5 flex flex-col gap-4">
+        <h2 class="font-headline text-headline-sm text-on-surface flex items-center gap-2"><span class="material-symbols-outlined text-ember text-[20px]">tune</span><span>Website Settings</span></h2>
+        <form id="m-prefs-form" class="flex flex-col gap-3">
+          <select id="m-pref-lang" class="h-11 px-3.5 rounded-xl bg-surface-container border border-outline-variant text-on-surface focus:border-ember focus:ring-0">
+            <option value="English">Language: English</option>
+            <option value="Telugu">Language: Telugu (తెలుగు)</option>
+            <option value="Hindi">Language: Hindi (हिन्दी)</option>
+          </select>
+          <select id="m-pref-currency" class="h-11 px-3.5 rounded-xl bg-surface-container border border-outline-variant text-on-surface focus:border-ember focus:ring-0">
+            <option value="INR">Currency: INR (₹)</option>
+            <option value="USD">Currency: USD ($ Reference)</option>
+          </select>
+          <div class="rounded-xl border border-outline-variant bg-surface-container divide-y divide-outline-variant/60">
+            <label class="flex items-center justify-between gap-3 p-3.5 cursor-pointer">
+              <span class="font-body text-body-sm text-on-surface">WhatsApp Proof Alerts</span>
+              <span class="relative inline-flex shrink-0"><input id="m-pref-wa" type="checkbox" checked class="sr-only"><span class="toggle-track w-11 h-6 rounded-full bg-surface-container-highest border border-outline-variant block p-0.5"><span class="toggle-thumb w-[18px] h-[18px] rounded-full bg-on-surface block"></span></span></span>
+            </label>
+            <label class="flex items-center justify-between gap-3 p-3.5 cursor-pointer">
+              <span class="font-body text-body-sm text-on-surface">Email Receipts</span>
+              <span class="relative inline-flex shrink-0"><input id="m-pref-email" type="checkbox" checked class="sr-only"><span class="toggle-track w-11 h-6 rounded-full bg-surface-container-highest border border-outline-variant block p-0.5"><span class="toggle-thumb w-[18px] h-[18px] rounded-full bg-on-surface block"></span></span></span>
+            </label>
+            <label class="flex items-center justify-between gap-3 p-3.5 cursor-pointer">
+              <span class="font-body text-body-sm text-on-surface">Reduce 3D Motion</span>
+              <span class="relative inline-flex shrink-0"><input id="m-pref-reduced" type="checkbox" class="sr-only"><span class="toggle-track w-11 h-6 rounded-full bg-surface-container-highest border border-outline-variant block p-0.5"><span class="toggle-thumb w-[18px] h-[18px] rounded-full bg-on-surface block"></span></span></span>
+            </label>
+          </div>
+          <span id="m-prefs-status" class="font-body text-body-sm text-success" role="status"></span>
+          <button type="submit" class="h-11 rounded-full bg-primary text-on-primary font-label text-label-md">Save Settings</button>
+        </form>
+      </section>
+
+      <!-- 3. Login Details & Security -->
+      <section id="security" class="card-3d scroll-mt-20 rounded-2xl border border-outline-variant bg-surface-container-low p-5 flex flex-col gap-4">
+        <h2 class="font-headline text-headline-sm text-on-surface flex items-center gap-2"><span class="material-symbols-outlined text-ember text-[20px]">lock</span><span>Login &amp; Security</span></h2>
+        <div class="flex gap-2">
+          <a href="../auth-portal-mobile/AuthPortalMobile.html" class="flex-1 h-10 rounded-full bg-primary text-on-primary font-label text-label-sm flex items-center justify-center">Sign In / OTP</a>
+          <button id="m-signout-btn" type="button" class="flex-1 h-10 rounded-full border border-outline-variant bg-surface-container text-on-surface-variant font-label text-label-sm">Sign Out</button>
+        </div>
+        <form id="m-sec-form" class="flex flex-col gap-3">
+          <input id="m-sec-id" type="text" placeholder="Login Email or Mobile" class="h-11 px-4 rounded-xl bg-surface-container border border-outline-variant text-on-surface placeholder-outline focus:border-ember focus:ring-0">
+          <input id="m-sec-pw" type="password" placeholder="New Password (8+ chars)" class="h-11 px-4 rounded-xl bg-surface-container border border-outline-variant text-on-surface placeholder-outline focus:border-ember focus:ring-0">
+          <label class="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-outline-variant bg-surface-container cursor-pointer">
+            <span class="font-body text-body-sm text-on-surface">Two-Step OTP Verification</span>
+            <span class="relative inline-flex shrink-0"><input id="m-sec-otp" type="checkbox" checked class="sr-only"><span class="toggle-track w-11 h-6 rounded-full bg-surface-container-highest border border-outline-variant block p-0.5"><span class="toggle-thumb w-[18px] h-[18px] rounded-full bg-on-surface block"></span></span></span>
+          </label>
+          <span id="m-sec-status" class="font-body text-body-sm text-success" role="status"></span>
+          <button type="submit" class="h-11 rounded-full bg-primary text-on-primary font-label text-label-md">Update Login Details</button>
+        </form>
+      </section>
+
+      <!-- 4. Help & Support -->
+      <section id="support" class="card-3d scroll-mt-20 rounded-2xl border border-outline-variant bg-surface-container-low p-5 flex flex-col gap-4">
+        <h2 class="font-headline text-headline-sm text-on-surface flex items-center gap-2"><span class="material-symbols-outlined text-ember text-[20px]">support_agent</span><span>Help &amp; Support</span></h2>
+        <div class="grid grid-cols-2 gap-2.5">
+          <a href="https://wa.me/919820144510?text=Hi%20lakshmicrafts.sj%2C%20I%20need%20help." target="_blank" rel="noopener noreferrer" class="rounded-xl border border-outline-variant bg-surface-container p-3.5 flex flex-col gap-1">
+            <span class="material-symbols-outlined text-ember text-[20px]">chat</span>
+            <span class="font-label text-label-sm text-on-surface">WhatsApp</span>
+          </a>
+          <a href="mailto:hello@lakshmicrafts.sj" class="rounded-xl border border-outline-variant bg-surface-container p-3.5 flex flex-col gap-1">
+            <span class="material-symbols-outlined text-ember text-[20px]">mail</span>
+            <span class="font-label text-label-sm text-on-surface">Email Studio</span>
+          </a>
+        </div>
+        <details class="rounded-xl border border-outline-variant bg-surface-container px-4 py-3">
+          <summary class="flex items-center justify-between cursor-pointer font-title text-[14px] text-on-surface list-none"><span>How fast is the first proof?</span><span class="material-symbols-outlined faq-chev text-ember text-[18px]">expand_more</span></summary>
+          <p class="font-body text-body-sm text-on-surface-variant mt-2">48 hours after booking deposit. Rush 24h turnaround is available in Cart.</p>
+        </details>
+        <details class="rounded-xl border border-outline-variant bg-surface-container px-4 py-3">
+          <summary class="flex items-center justify-between cursor-pointer font-title text-[14px] text-on-surface list-none"><span>Any fees on UPI payments?</span><span class="material-symbols-outlined faq-chev text-ember text-[18px]">expand_more</span></summary>
+          <p class="font-body text-body-sm text-on-surface-variant mt-2">Zero fee on Google Pay, PhonePe, and Paytm with instant receipts.</p>
+        </details>
+        <form id="m-sup-form" class="flex flex-col gap-3">
+          <select id="m-sup-topic" class="h-11 px-3.5 rounded-xl bg-surface-container border border-outline-variant text-on-surface focus:border-ember focus:ring-0">
+            <option>Order or Proof Revision</option>
+            <option>Payment / UPI Receipt</option>
+            <option>Login / OTP Issue</option>
+            <option>Album Print &amp; Delivery</option>
+          </select>
+          <textarea id="m-sup-msg" rows="3" required placeholder="How can we help?" class="p-3.5 rounded-xl bg-surface-container border border-outline-variant text-on-surface placeholder-outline focus:border-ember focus:ring-0"></textarea>
+          <span id="m-sup-status" class="font-body text-body-sm text-success" role="status"></span>
+          <button type="submit" class="h-11 rounded-full bg-primary text-on-primary font-label text-label-md">Send Support Request</button>
+        </form>
+        <div id="m-tickets-list" class="flex flex-col gap-2"></div>
+      </section>
+
+    </main>
+
+    <!-- BOTTOM_NAV_PLACEHOLDER -->
+    <nav class="fixed bottom-0 inset-x-0 z-40 border-t border-outline-variant bg-surface-container-low/95 backdrop-blur-md px-1 py-1 grid grid-cols-5 gap-0.5" aria-label="Client Mobile Navigation">
+      <a href="../studio-home-mobile/StudioHomeMobile.html" class="relative flex flex-col items-center justify-center gap-0.5 py-1.5 text-on-surface-variant"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span><span class="font-label text-[10px] leading-tight">Home</span></a>
+      <a href="../editing-showcase-mobile/EditingShowcaseMobile.html" class="relative flex flex-col items-center justify-center gap-0.5 py-1.5 text-on-surface-variant"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">photo_library</span><span class="font-label text-[10px] leading-tight">Work</span></a>
+      <a href="../services-pricing-mobile/ServicesPricingMobile.html" class="relative flex flex-col items-center justify-center gap-0.5 py-1.5 text-on-surface-variant"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">sell</span><span class="font-label text-[10px] leading-tight">Pricing</span></a>
+      <a href="../order-cart-mobile/OrderCartMobile.html" class="relative flex flex-col items-center justify-center gap-0.5 py-1.5 text-on-surface-variant"><span data-lc-cart-badge hidden class="absolute top-0.5 right-[22%] px-1 min-w-[14px] h-[14px] rounded-full bg-ember text-on-ember text-[9px] font-bold flex items-center justify-center leading-none"></span><span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span><span class="font-label text-[10px] leading-tight">Cart</span></a>
+      <a href="../order-proofing-mobile/OrderProofingMobile.html" class="relative flex flex-col items-center justify-center gap-0.5 py-1.5 text-on-surface-variant"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">rate_review</span><span class="font-label text-[10px] leading-tight">Proofs</span></a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      function rj(k, fb) { try { var r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch (e) { return fb; } }
+      function wj(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+      function hydrate() {
+        var prof = rj('lc_profile', {}), user = rj('lc_user', null), prefs = rj('lc_settings', { lang: 'English', currency: 'INR', wa: true, email: true, reduced: false, otp2fa: true });
+        var nm = prof.name || (user && user.name) || '';
+        document.getElementById('m-prof-name').value = nm;
+        document.getElementById('m-prof-studio').value = prof.studio || '';
+        document.getElementById('m-prof-phone').value = prof.phone || '';
+        document.getElementById('m-prof-email').value = prof.email || '';
+        document.getElementById('m-prof-address').value = prof.address || '';
+        var av = document.getElementById('m-avatar-preview');
+        if (nm) { var ps = nm.trim().split(/\s+/); av.textContent = (ps[0][0] + (ps[1] ? ps[1][0] : (ps[0][1] || ''))).toUpperCase(); } else { av.textContent = 'LC'; }
+        document.getElementById('m-session-text').textContent = user ? ('Signed in as ' + user.name) : 'Guest Session';
+        document.getElementById('m-pref-lang').value = prefs.lang || 'English';
+        document.getElementById('m-pref-currency').value = prefs.currency || 'INR';
+        document.getElementById('m-pref-wa').checked = prefs.wa !== false;
+        document.getElementById('m-pref-email').checked = prefs.email !== false;
+        document.getElementById('m-pref-reduced').checked = !!prefs.reduced;
+        document.getElementById('m-sec-otp').checked = prefs.otp2fa !== false;
+        document.getElementById('m-sec-id').value = (user && user.identifier) || prof.email || prof.phone || '';
+        var list = rj('lc_tickets', []);
+        document.getElementById('m-tickets-list').innerHTML = list.map(function (t) {
+          return '<div class="rounded-xl border border-outline-variant bg-surface-container px-3.5 py-2.5"><div class="font-label text-[11px] text-ember">' + t.id + ' · ' + t.topic + '</div><div class="font-body text-body-sm text-on-surface mt-0.5">' + t.message.replace(/</g, '&lt;') + '</div></div>';
+        }).join('');
+      }
+      document.getElementById('m-profile-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var prof = { name: document.getElementById('m-prof-name').value.trim(), studio: document.getElementById('m-prof-studio').value.trim(), phone: document.getElementById('m-prof-phone').value.trim(), email: document.getElementById('m-prof-email').value.trim(), address: document.getElementById('m-prof-address').value.trim() };
+        wj('lc_profile', prof);
+        if (prof.name && window.LCStudioStore) window.LCStudioStore.setUser({ name: prof.name, identifier: prof.email || prof.phone || '', verifiedAt: new Date().toISOString() });
+        document.getElementById('m-profile-status').textContent = 'Profile saved.'; hydrate();
+      });
+      document.getElementById('m-prefs-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var p = Object.assign({}, rj('lc_settings', {}), { lang: document.getElementById('m-pref-lang').value, currency: document.getElementById('m-pref-currency').value, wa: document.getElementById('m-pref-wa').checked, email: document.getElementById('m-pref-email').checked, reduced: document.getElementById('m-pref-reduced').checked });
+        wj('lc_settings', p); window.__LC_REDUCED_MOTION__ = p.reduced;
+        document.getElementById('m-prefs-status').textContent = 'Settings saved.';
+      });
+      document.getElementById('m-sec-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var pw = document.getElementById('m-sec-pw').value;
+        if (pw && pw.length < 8) { document.getElementById('m-sec-status').textContent = 'Password needs 8+ characters.'; return; }
+        var p = rj('lc_settings', {}); p.otp2fa = document.getElementById('m-sec-otp').checked; wj('lc_settings', p);
+        var id = document.getElementById('m-sec-id').value.trim();
+        if (id && window.LCStudioStore) { var c = window.LCStudioStore.getUser() || {}; window.LCStudioStore.setUser({ name: c.name || id.split('@')[0], identifier: id, verifiedAt: new Date().toISOString() }); }
+        document.getElementById('m-sec-pw').value = '';
+        document.getElementById('m-sec-status').textContent = 'Login details updated.'; hydrate();
+      });
+      document.getElementById('m-signout-btn').addEventListener('click', function () { if (window.LCStudioStore) window.LCStudioStore.clearUser(); hydrate(); document.getElementById('m-sec-status').textContent = 'Signed out.'; });
+      document.getElementById('m-sup-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var msg = document.getElementById('m-sup-msg').value.trim(); if (!msg) return;
+        var list = rj('lc_tickets', []), id = '#SUP-' + (401 + list.length);
+        list.unshift({ id: id, topic: document.getElementById('m-sup-topic').value, message: msg, createdAt: new Date().toISOString() });
+        wj('lc_tickets', list.slice(0, 20)); document.getElementById('m-sup-msg').value = '';
+        document.getElementById('m-sup-status').textContent = 'Ticket submitted (' + id + ').'; hydrate();
+      });
+      hydrate();
+
+      var stage = document.getElementById('stage-3d-header'), canvas = document.getElementById('ambient-3d-canvas');
+      window.__LC_REDUCED_MOTION__ = !!rj('lc_settings', {}).reduced;
+      if (stage && canvas) {
+        var ctx = canvas.getContext('2d'), w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var pts = Array.from({ length: 18 }, function (_, i) { return { x: Math.random(), y: Math.random(), vy: -0.0002 - Math.random() * 0.0003, size: 1.5 + Math.random() * 2, alpha: 0.25 + Math.random() * 0.45 }; });
+        function resize() { var r = stage.getBoundingClientRect(); w = r.width; h = r.height; canvas.width = w * dpr; canvas.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+        resize(); window.addEventListener('resize', resize);
+        (function tick() {
+          ctx.clearRect(0, 0, w, h);
+          if (!window.__LC_REDUCED_MOTION__) {
+            pts.forEach(function (p) { p.y += p.vy; if (p.y < -0.05) p.y = 1.05; ctx.globalAlpha = p.alpha; ctx.fillStyle = '#FF6E35'; ctx.beginPath(); ctx.arc(p.x * w, p.y * h, p.size, 0, Math.PI * 2); ctx.fill(); });
+          }
+          requestAnimationFrame(tick);
+        })();
+      }
+    })();
+  </script>
+  <script src="../../js/studio-nav.js" defer></script>
+</body></html>

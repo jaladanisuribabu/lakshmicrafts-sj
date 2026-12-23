@@ -141,23 +141,38 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span>Book</span>
             <span class="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_forward</span>
           </a>
-          <button id="lc-hdr-menu-btn" type="button" aria-expanded="false" aria-controls="lc-hdr-mobile-drawer" aria-label="More pages" class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-outline-variant bg-surface-container-low text-on-surface hover:border-ember">
-            <span class="material-symbols-outlined text-[17px]" aria-hidden="true">menu</span>
+          <button id="lc-hdr-menu-btn" type="button" aria-expanded="false" aria-controls="lc-hdr-mobile-drawer" aria-label="Menu and settings" class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-outline-variant bg-surface-container-low text-on-surface hover:border-ember">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu</span>
           </button>
         </div>
       </div>
-      <div id="lc-hdr-mobile-drawer" hidden class="border-t border-outline-variant bg-surface-container-lowest px-4 py-3.5">
-        <div class="grid grid-cols-2 gap-2 text-center">
-          <a href="../studio-home-mobile/StudioHomeMobile.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface">Home</a>
-          <a href="../editing-showcase-mobile/EditingShowcaseMobile.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface">Our Work</a>
-          <a href="../services-pricing-mobile/ServicesPricingMobile.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface">Pricing (INR)</a>
-          <a href="../client-reviews-mobile/ClientReviewsMobile.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface">Client Reviews</a>
-          <a href="../order-proofing-mobile/OrderProofingMobile.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface">My Proofs</a>
-          <a href="../order-cart-mobile/OrderCartMobile.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface">Order Cart</a>
-          <a href="../payments-mobile/PaymentsMobile.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface">UPI Payment</a>
-          <a href="../auth-portal-mobile/AuthPortalMobile.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface">Sign In (OTP)</a>
+      <div id="lc-hdr-mobile-drawer" hidden class="border-t border-outline-variant bg-surface-container-lowest px-4 py-4 flex flex-col gap-3">
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-label text-[10px] uppercase tracking-wider text-ember">Settings &amp; Account</span>
+            <a href="../client-settings-mobile/ClientSettingsMobile.html" class="font-label text-[11px] text-on-surface-variant hover:text-ember">Open All &rarr;</a>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <a href="../client-settings-mobile/ClientSettingsMobile.html#profile" class="flex items-center gap-2 px-3 py-2.5 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface"><span class="material-symbols-outlined text-ember text-[16px]">person</span><span>Profile</span></a>
+            <a href="../client-settings-mobile/ClientSettingsMobile.html#preferences" class="flex items-center gap-2 px-3 py-2.5 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface"><span class="material-symbols-outlined text-ember text-[16px]">tune</span><span>Website</span></a>
+            <a href="../client-settings-mobile/ClientSettingsMobile.html#security" class="flex items-center gap-2 px-3 py-2.5 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface"><span class="material-symbols-outlined text-ember text-[16px]">shield</span><span>Login Details</span></a>
+            <a href="../client-settings-mobile/ClientSettingsMobile.html#support" class="flex items-center gap-2 px-3 py-2.5 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface"><span class="material-symbols-outlined text-ember text-[16px]">support_agent</span><span>Help &amp; Support</span></a>
+          </div>
         </div>
-        <div class="flex items-center justify-between pt-3 mt-3 border-t border-outline-variant/60 text-[11px] text-outline">
+        <div>
+          <span class="block font-label text-[10px] uppercase tracking-wider text-ember mb-2">Browse Studio</span>
+          <div class="grid grid-cols-2 gap-2 text-center">
+            <a href="../studio-home-mobile/StudioHomeMobile.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface">Home</a>
+            <a href="../editing-showcase-mobile/EditingShowcaseMobile.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface">Our Work</a>
+            <a href="../services-pricing-mobile/ServicesPricingMobile.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface">Pricing (INR)</a>
+            <a href="../client-reviews-mobile/ClientReviewsMobile.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface">Reviews</a>
+            <a href="../order-proofing-mobile/OrderProofingMobile.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface">My Proofs</a>
+            <a href="../order-cart-mobile/OrderCartMobile.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface">Order Cart</a>
+            <a href="../payments-mobile/PaymentsMobile.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface">UPI Payment</a>
+            <a href="../auth-portal-mobile/AuthPortalMobile.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface">Sign In (OTP)</a>
+          </div>
+        </div>
+        <div class="flex items-center justify-between pt-2 border-t border-outline-variant/60 text-[11px] text-outline">
           <a href="../client-reviews/ClientReviews.html" class="hover:text-on-surface">Desktop View</a>
           <a href="../admin-dashboard-mobile/AdminDashboardMobile.html" class="hover:text-ember">Staff Portal</a>
         </div>

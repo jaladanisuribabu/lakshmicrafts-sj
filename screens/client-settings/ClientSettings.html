@@ -1,0 +1,837 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>lakshmicrafts.sj — Settings, Account &amp; Help</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#EDE7DF',
+        'on-primary': '#140706',
+        'primary-container': '#381815',
+        'on-primary-container': '#EDE7DF',
+        'secondary': '#FF6E35',
+        'on-secondary': '#140706',
+        'secondary-container': '#4E100A',
+        'on-secondary-container': '#EDE7DF',
+        'ember': '#FF6E35',
+        'on-ember': '#140706',
+        'crimson': '#4E100A',
+        'on-crimson': '#EDE7DF',
+        'background': '#0C0303',
+        'on-background': '#EDE7DF',
+        'surface': '#140706',
+        'on-surface': '#EDE7DF',
+        'surface-container-lowest': '#0C0303',
+        'surface-container-low': '#1A0908',
+        'surface-container': '#240D0B',
+        'surface-container-high': '#301310',
+        'surface-container-highest': '#3D1916',
+        'on-surface-variant': '#D2C7BE',
+        'outline': '#A88A80',
+        'outline-variant': '#4A2A27',
+        'success': '#6EE7B7',
+        'on-success': '#062E1F',
+        'warning': '#FBBF24',
+        'on-warning': '#2E1C02',
+        'error': '#FCA5A5',
+        'on-error': '#3B0808',
+      },
+      borderRadius: { 'sm': '6px', 'DEFAULT': '12px', 'md': '16px', 'lg': '20px', 'xl': '24px', 'full': '9999px' },
+      spacing: { 'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px', 'gutter-lg': '24px', 'gutter-xl': '32px', 'section': '56px', 'page-margin': '24px' },
+      fontFamily: {
+        'display': ['"Newsreader"', 'sans-serif'],
+        'headline': ['"Newsreader"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.1px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '400' }],
+        'display-md': ['42px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '400' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '500' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '300' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1px', fontWeight: '600' }],
+      },
+      transitionDuration: { 'state-change': '180ms', 'surface-enter': '280ms' },
+      transitionTimingFunction: { 'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)', 'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)' },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+    .card-3d {
+      position: relative;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+    }
+    .card-3d::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 110, 53, 0.14), transparent 65%);
+    }
+    .card-3d:hover::after { opacity: 1; }
+    .toggle-track { transition: background-color 0.18s ease, border-color 0.18s ease; }
+    .toggle-thumb { transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1); }
+    input:checked + .toggle-track { background-color: #FF6E35; border-color: #FF6E35; }
+    input:checked + .toggle-track .toggle-thumb { transform: translateX(20px); background-color: #140706; }
+    details[open] .faq-chev { transform: rotate(180deg); }
+    .faq-chev { transition: transform 0.2s ease; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-background">
+
+    <!-- HEADER_PLACEHOLDER -->
+    <header class="sticky top-0 z-30 border-b border-outline-variant bg-background/95 backdrop-blur-md">
+      <div class="max-w-7xl mx-auto px-4 lg:px-8 py-3.5 lg:py-4 flex items-center justify-between gap-4 lg:gap-6">
+        <a href="../studio-home/StudioHome.html" class="inline-flex items-center gap-2.5 text-on-surface hover:opacity-85 transition-opacity duration-state-change shrink-0">
+          <svg class="w-4 h-4 text-on-surface shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5C12.7 7.6 16.4 11.3 22.5 12C16.4 12.7 12.7 16.4 12 22.5C11.3 16.4 7.6 12.7 1.5 12C7.6 11.3 11.3 7.6 12 1.5Z"></path></svg>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">lakshmicrafts.sj</span>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-7" aria-label="Primary Navigation">
+          <a href="../studio-home/StudioHome.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">Home</a>
+          <a href="../editing-showcase/EditingShowcase.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">Our Work</a>
+          <a href="../services-pricing/ServicesPricing.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">Pricing</a>
+          <a href="../client-reviews/ClientReviews.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">Reviews</a>
+          <a href="../order-proofing/OrderProofing.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">My Proofs</a>
+        </nav>
+
+        <div class="flex items-center gap-2 lg:gap-2.5 shrink-0">
+          <a href="../order-cart/OrderCart.html" aria-label="Order Cart" class="relative inline-flex items-center justify-center gap-1.5 h-9 lg:h-10 px-3 lg:px-3.5 rounded-full border font-label text-label-md transition-colors duration-state-change whitespace-nowrap border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-ember bg-surface-container-low">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">shopping_bag</span>
+            <span class="hidden sm:inline">Cart</span>
+            <span data-lc-cart-badge hidden class="px-1.5 py-0.5 rounded-full bg-ember text-on-ember text-[10px] font-semibold leading-none"></span>
+          </a>
+          <a href="../auth-portal/AuthPortal.html" class="hidden sm:inline-flex items-center gap-1.5 h-9 lg:h-10 px-3.5 rounded-full border font-label text-label-md transition-colors duration-state-change whitespace-nowrap border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-ember bg-surface-container-low">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">person</span>
+            <span data-lc-auth-label>Sign In</span>
+          </a>
+          <a href="../order-proofing/OrderProofing.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-1.5 h-9 lg:h-10 px-4 lg:px-5 rounded-full bg-primary text-on-primary font-label text-label-md lg:text-label-lg shrink-0 whitespace-nowrap transition-transform duration-state-change ease-state-change hover:-translate-y-0.5">
+            <span>My Proofs</span>
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+          </a>
+          <button id="lc-hdr-menu-btn" type="button" aria-expanded="false" aria-controls="lc-hdr-mobile-drawer" aria-label="Open menu and settings" title="Menu &amp; Settings" class="inline-flex items-center justify-center w-9 h-9 lg:w-10 lg:h-10 rounded-full border transition-colors border-ember text-ember bg-surface-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menu & Settings Drawer (visible on both Desktop and Tablet when clicking the 3 lines) -->
+      <div id="lc-hdr-mobile-drawer" hidden class="border-t border-outline-variant bg-surface-container-lowest/98 px-4 lg:px-8 py-5 shadow-2xl">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-6">
+          <div class="md:col-span-6 flex flex-col gap-2.5">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm uppercase tracking-wider text-ember">Settings &amp; Account</span>
+              <a href="../client-settings/ClientSettings.html" class="font-label text-label-sm text-on-surface-variant hover:text-ember transition-colors">Open All Settings &rarr;</a>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <a href="../client-settings/ClientSettings.html#profile" class="flex items-center gap-3 px-3.5 py-3 rounded-xl border border-outline-variant bg-surface-container-low hover:border-ember transition-colors">
+                <span class="material-symbols-outlined text-ember text-[19px]" aria-hidden="true">person</span>
+                <div><div class="font-label text-label-md text-on-surface">Profile Details</div><div class="font-body text-[11px] text-outline">Name, phone, delivery address</div></div>
+              </a>
+              <a href="../client-settings/ClientSettings.html#preferences" class="flex items-center gap-3 px-3.5 py-3 rounded-xl border border-outline-variant bg-surface-container-low hover:border-ember transition-colors">
+                <span class="material-symbols-outlined text-ember text-[19px]" aria-hidden="true">tune</span>
+                <div><div class="font-label text-label-md text-on-surface">Website Settings</div><div class="font-body text-[11px] text-outline">Language, alerts, 3D motion</div></div>
+              </a>
+              <a href="../client-settings/ClientSettings.html#security" class="flex items-center gap-3 px-3.5 py-3 rounded-xl border border-outline-variant bg-surface-container-low hover:border-ember transition-colors">
+                <span class="material-symbols-outlined text-ember text-[19px]" aria-hidden="true">shield</span>
+                <div><div class="font-label text-label-md text-on-surface">Login &amp; Security</div><div class="font-body text-[11px] text-outline">Email, password, OTP 2FA</div></div>
+              </a>
+              <a href="../client-settings/ClientSettings.html#support" class="flex items-center gap-3 px-3.5 py-3 rounded-xl border border-outline-variant bg-surface-container-low hover:border-ember transition-colors">
+                <span class="material-symbols-outlined text-ember text-[19px]" aria-hidden="true">support_agent</span>
+                <div><div class="font-label text-label-md text-on-surface">Help &amp; Support</div><div class="font-body text-[11px] text-outline">FAQs, WhatsApp, tickets</div></div>
+              </a>
+            </div>
+          </div>
+
+          <div class="md:col-span-6 flex flex-col gap-2.5">
+            <span class="font-label text-label-sm uppercase tracking-wider text-ember">Browse Studio</span>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <a href="../studio-home/StudioHome.html" class="px-3 py-2.5 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface-variant hover:text-on-surface hover:border-ember transition-colors">Home</a>
+              <a href="../editing-showcase/EditingShowcase.html" class="px-3 py-2.5 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface-variant hover:text-on-surface hover:border-ember transition-colors">Our Work</a>
+              <a href="../services-pricing/ServicesPricing.html" class="px-3 py-2.5 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface-variant hover:text-on-surface hover:border-ember transition-colors">Pricing (INR)</a>
+              <a href="../client-reviews/ClientReviews.html" class="px-3 py-2.5 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface-variant hover:text-on-surface hover:border-ember transition-colors">Reviews</a>
+              <a href="../order-proofing/OrderProofing.html" class="px-3 py-2.5 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface-variant hover:text-on-surface hover:border-ember transition-colors">My Proofs</a>
+              <a href="../order-cart/OrderCart.html" class="px-3 py-2.5 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface-variant hover:text-on-surface hover:border-ember transition-colors">Order Cart</a>
+              <a href="../payments/Payments.html" class="px-3 py-2.5 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface-variant hover:text-on-surface hover:border-ember transition-colors">UPI Payment</a>
+              <a href="../auth-portal/AuthPortal.html" class="px-3 py-2.5 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface-variant hover:text-on-surface hover:border-ember transition-colors">Sign In (OTP)</a>
+            </div>
+            <div class="flex items-center justify-between pt-2 mt-auto border-t border-outline-variant/60 font-body text-body-sm text-outline">
+              <a href="../client-settings-mobile/ClientSettingsMobile.html" class="hover:text-on-surface transition-colors">Switch to Mobile View</a>
+              <a href="../admin-dashboard/AdminDashboard.html" class="hover:text-ember transition-colors">Staff Portal</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl mx-auto px-5 lg:px-8 py-10 lg:py-12 w-full flex flex-col gap-10">
+
+      <!-- 3D Atmospheric Header -->
+      <section id="stage-3d-header" class="relative overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-low p-6 lg:p-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <canvas id="ambient-3d-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-50" aria-hidden="true"></canvas>
+        <div class="relative z-10 flex items-center gap-5">
+          <div id="avatar-preview" class="w-16 h-16 lg:w-20 lg:h-20 rounded-2xl bg-crimson border border-ember/50 flex items-center justify-center font-headline text-headline-lg text-on-surface shrink-0">LC</div>
+          <div class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md uppercase text-ember">Account &amp; Preferences</span>
+            <h1 class="font-display text-display-md-mobile lg:text-display-md text-on-surface">Settings &amp; Help Center</h1>
+            <p class="font-body text-body-md text-on-surface-variant max-w-prose">
+              Manage your client profile, website preferences, login &amp; OTP security, and reach our studio team anytime.
+            </p>
+          </div>
+        </div>
+        <div class="relative z-10 flex flex-wrap gap-2 shrink-0">
+          <span id="session-pill" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface-variant">
+            <span class="w-2 h-2 rounded-full bg-warning" id="session-dot"></span>
+            <span id="session-pill-text">Guest Session</span>
+          </span>
+        </div>
+      </section>
+
+      <!-- Main Layout: Sidebar Tabs + 4 Settings Sections -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Sticky Section Nav -->
+        <aside class="lg:col-span-3 lg:sticky lg:top-24 flex flex-col gap-2">
+          <a href="#profile" class="settings-nav flex items-center gap-3 px-4 py-3 rounded-xl border border-ember bg-surface-container text-on-surface font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[19px] text-ember" aria-hidden="true">person</span>
+            <span>Profile Details</span>
+          </a>
+          <a href="#preferences" class="settings-nav flex items-center gap-3 px-4 py-3 rounded-xl border border-outline-variant bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:border-ember font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[19px] text-ember" aria-hidden="true">tune</span>
+            <span>Website Settings</span>
+          </a>
+          <a href="#security" class="settings-nav flex items-center gap-3 px-4 py-3 rounded-xl border border-outline-variant bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:border-ember font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[19px] text-ember" aria-hidden="true">shield</span>
+            <span>Login &amp; Security</span>
+          </a>
+          <a href="#support" class="settings-nav flex items-center gap-3 px-4 py-3 rounded-xl border border-outline-variant bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:border-ember font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[19px] text-ember" aria-hidden="true">support_agent</span>
+            <span>Help &amp; Support</span>
+          </a>
+
+          <div class="mt-4 rounded-xl border border-outline-variant bg-surface-container-low p-4 flex flex-col gap-2">
+            <span class="font-label text-label-sm uppercase text-ember">Quick Links</span>
+            <a href="../order-proofing/OrderProofing.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface flex items-center justify-between">
+              <span>My Proofs &amp; Orders</span><span class="material-symbols-outlined text-[15px]">chevron_right</span>
+            </a>
+            <a href="../order-cart/OrderCart.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface flex items-center justify-between">
+              <span>Order Cart</span><span class="material-symbols-outlined text-[15px]">chevron_right</span>
+            </a>
+            <a href="../payments/Payments.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface flex items-center justify-between">
+              <span>UPI &amp; Receipts</span><span class="material-symbols-outlined text-[15px]">chevron_right</span>
+            </a>
+          </div>
+        </aside>
+
+        <!-- Right Content Column -->
+        <div class="lg:col-span-9 flex flex-col gap-8">
+
+          <!-- 1. PROFILE SECTION -->
+          <section id="profile" class="card-3d scroll-mt-24 rounded-2xl border border-outline-variant bg-surface-container-low p-6 lg:p-8 flex flex-col gap-6">
+            <div class="flex items-start justify-between gap-4 border-b border-outline-variant pb-4">
+              <div>
+                <span class="font-label text-label-sm uppercase text-ember">Section 01</span>
+                <h2 class="font-headline text-headline-md text-on-surface mt-0.5">Profile Details</h2>
+                <p class="font-body text-body-sm text-on-surface-variant mt-1">Used for proofs, GST invoices, WhatsApp updates, and album shipping.</p>
+              </div>
+              <span class="material-symbols-outlined text-ember text-[26px]" aria-hidden="true">badge</span>
+            </div>
+
+            <form id="profile-form" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-sm uppercase text-on-surface-variant">Full Name</span>
+                <input id="prof-name" type="text" placeholder="e.g. Ananya Sharma" class="h-11 px-4 rounded-xl bg-surface-container border border-outline-variant text-on-surface placeholder-outline focus:border-ember focus:ring-0">
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-sm uppercase text-on-surface-variant">Studio / Brand (Optional)</span>
+                <input id="prof-studio" type="text" placeholder="e.g. Sharma Weddings" class="h-11 px-4 rounded-xl bg-surface-container border border-outline-variant text-on-surface placeholder-outline focus:border-ember focus:ring-0">
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-sm uppercase text-on-surface-variant">WhatsApp / Mobile Number</span>
+                <input id="prof-phone" type="tel" placeholder="+91 98201 44510" class="h-11 px-4 rounded-xl bg-surface-container border border-outline-variant text-on-surface placeholder-outline focus:border-ember focus:ring-0">
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-sm uppercase text-on-surface-variant">Email Address</span>
+                <input id="prof-email" type="email" placeholder="you@example.com" class="h-11 px-4 rounded-xl bg-surface-container border border-outline-variant text-on-surface placeholder-outline focus:border-ember focus:ring-0">
+              </label>
+              <label class="flex flex-col gap-1.5 sm:col-span-2">
+                <span class="font-label text-label-sm uppercase text-on-surface-variant">City &amp; Album Delivery Address</span>
+                <textarea id="prof-address" rows="2" placeholder="Street, City, State, PIN code (for printed heirloom albums)" class="p-3.5 rounded-xl bg-surface-container border border-outline-variant text-on-surface placeholder-outline focus:border-ember focus:ring-0"></textarea>
+              </label>
+              <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-3 pt-2">
+                <span id="profile-status" class="font-body text-body-sm text-success" role="status"></span>
+                <button type="submit" class="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-primary text-on-primary font-label text-label-lg hover:-translate-y-0.5 transition-transform">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">save</span>
+                  <span>Save Profile</span>
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- 2. WEBSITE SETTINGS -->
+          <section id="preferences" class="card-3d scroll-mt-24 rounded-2xl border border-outline-variant bg-surface-container-low p-6 lg:p-8 flex flex-col gap-6">
+            <div class="flex items-start justify-between gap-4 border-b border-outline-variant pb-4">
+              <div>
+                <span class="font-label text-label-sm uppercase text-ember">Section 02</span>
+                <h2 class="font-headline text-headline-md text-on-surface mt-0.5">Website Settings &amp; Alerts</h2>
+                <p class="font-body text-body-sm text-on-surface-variant mt-1">Customize how you view the studio and receive proof/order notifications.</p>
+              </div>
+              <span class="material-symbols-outlined text-ember text-[26px]" aria-hidden="true">tune</span>
+            </div>
+
+            <form id="prefs-form" class="flex flex-col gap-5">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-sm uppercase text-on-surface-variant">Preferred Language</span>
+                  <select id="pref-lang" class="h-11 px-3.5 rounded-xl bg-surface-container border border-outline-variant text-on-surface focus:border-ember focus:ring-0">
+                    <option value="English">English</option>
+                    <option value="Telugu">Telugu (తెలుగు)</option>
+                    <option value="Hindi">Hindi (हिन्दी)</option>
+                  </select>
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-sm uppercase text-on-surface-variant">Display Currency</span>
+                  <select id="pref-currency" class="h-11 px-3.5 rounded-xl bg-surface-container border border-outline-variant text-on-surface focus:border-ember focus:ring-0">
+                    <option value="INR">INR (₹ Indian Rupee)</option>
+                    <option value="USD">USD ($ Reference)</option>
+                  </select>
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-sm uppercase text-on-surface-variant">Layout View</span>
+                  <select id="pref-layout" class="h-11 px-3.5 rounded-xl bg-surface-container border border-outline-variant text-on-surface focus:border-ember focus:ring-0">
+                    <option value="auto">Auto (Responsive)</option>
+                    <option value="desktop">Desktop View</option>
+                    <option value="mobile">Mobile View</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="flex flex-col divide-y divide-outline-variant/60 rounded-xl border border-outline-variant bg-surface-container">
+                <label class="flex items-center justify-between gap-4 p-4 cursor-pointer">
+                  <div>
+                    <div class="font-title text-title-md text-on-surface">WhatsApp Proof Ready Alerts</div>
+                    <div class="font-body text-body-sm text-on-surface-variant">Get notified on WhatsApp as soon as your 48-hour draft proof is uploaded.</div>
+                  </div>
+                  <span class="relative inline-flex items-center shrink-0">
+                    <input id="pref-wa" type="checkbox" checked class="sr-only">
+                    <span class="toggle-track w-11 h-6 rounded-full bg-surface-container-highest border border-outline-variant block p-0.5"><span class="toggle-thumb w-4.5 h-4.5 w-[18px] h-[18px] rounded-full bg-on-surface block"></span></span>
+                  </span>
+                </label>
+                <label class="flex items-center justify-between gap-4 p-4 cursor-pointer">
+                  <div>
+                    <div class="font-title text-title-md text-on-surface">Email Invoices &amp; Receipts</div>
+                    <div class="font-body text-body-sm text-on-surface-variant">Automatically email PDF receipts for every UPI or Razorpay payment.</div>
+                  </div>
+                  <span class="relative inline-flex items-center shrink-0">
+                    <input id="pref-email" type="checkbox" checked class="sr-only">
+                    <span class="toggle-track w-11 h-6 rounded-full bg-surface-container-highest border border-outline-variant block p-0.5"><span class="toggle-thumb w-[18px] h-[18px] rounded-full bg-on-surface block"></span></span>
+                  </span>
+                </label>
+                <label class="flex items-center justify-between gap-4 p-4 cursor-pointer">
+                  <div>
+                    <div class="font-title text-title-md text-on-surface">Reduce 3D Motion Effects</div>
+                    <div class="font-body text-body-sm text-on-surface-variant">Pauses ambient canvas particles and card tilt animations for calmer browsing.</div>
+                  </div>
+                  <span class="relative inline-flex items-center shrink-0">
+                    <input id="pref-reduced" type="checkbox" class="sr-only">
+                    <span class="toggle-track w-11 h-6 rounded-full bg-surface-container-highest border border-outline-variant block p-0.5"><span class="toggle-thumb w-[18px] h-[18px] rounded-full bg-on-surface block"></span></span>
+                  </span>
+                </label>
+                <label class="flex items-center justify-between gap-4 p-4 cursor-pointer">
+                  <div>
+                    <div class="font-title text-title-md text-on-surface">Festive &amp; Wedding Season Offers</div>
+                    <div class="font-body text-body-sm text-on-surface-variant">Occasional discounts on album reprints and monthly retainers.</div>
+                  </div>
+                  <span class="relative inline-flex items-center shrink-0">
+                    <input id="pref-promos" type="checkbox" class="sr-only">
+                    <span class="toggle-track w-11 h-6 rounded-full bg-surface-container-highest border border-outline-variant block p-0.5"><span class="toggle-thumb w-[18px] h-[18px] rounded-full bg-on-surface block"></span></span>
+                  </span>
+                </label>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <button id="reset-prefs-btn" type="button" class="font-label text-label-md text-outline hover:text-on-surface transition-colors">Reset to defaults</button>
+                <div class="flex items-center gap-3">
+                  <span id="prefs-status" class="font-body text-body-sm text-success" role="status"></span>
+                  <button type="submit" class="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-primary text-on-primary font-label text-label-lg hover:-translate-y-0.5 transition-transform">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+                    <span>Save Settings</span>
+                  </button>
+                </div>
+              </div>
+            </form>
+          </section>
+
+          <!-- 3. LOGIN DETAILS & SECURITY -->
+          <section id="security" class="card-3d scroll-mt-24 rounded-2xl border border-outline-variant bg-surface-container-low p-6 lg:p-8 flex flex-col gap-6">
+            <div class="flex items-start justify-between gap-4 border-b border-outline-variant pb-4">
+              <div>
+                <span class="font-label text-label-sm uppercase text-ember">Section 03</span>
+                <h2 class="font-headline text-headline-md text-on-surface mt-0.5">Login Details &amp; Security</h2>
+                <p class="font-body text-body-sm text-on-surface-variant mt-1">Update your sign-in identifier, password, OTP protection, and active session.</p>
+              </div>
+              <span class="material-symbols-outlined text-ember text-[26px]" aria-hidden="true">lock</span>
+            </div>
+
+            <div class="rounded-xl border border-outline-variant bg-surface-container p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div class="font-label text-label-sm uppercase text-outline">Active Session</div>
+                <div id="sec-session-info" class="font-title text-title-md text-on-surface mt-0.5">Browsing as Guest</div>
+                <div class="font-body text-body-sm text-on-surface-variant">Settings and demo OTP sessions are stored locally in this browser.</div>
+              </div>
+              <div class="flex flex-wrap gap-2 shrink-0">
+                <a href="../auth-portal/AuthPortal.html" class="inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-primary text-on-primary font-label text-label-md">
+                  <span>Sign In / OTP</span>
+                </a>
+                <button id="signout-btn" type="button" class="inline-flex items-center gap-1.5 h-10 px-4 rounded-full border border-outline-variant bg-surface-container-low text-on-surface-variant hover:text-error hover:border-error font-label text-label-md transition-colors">
+                  <span>Sign Out</span>
+                </button>
+              </div>
+            </div>
+
+            <form id="security-form" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label class="flex flex-col gap-1.5 sm:col-span-2">
+                <span class="font-label text-label-sm uppercase text-on-surface-variant">Login Email or Mobile Number</span>
+                <input id="sec-login-id" type="text" placeholder="ananya.vikram@example.com or +91 98201 44510" class="h-11 px-4 rounded-xl bg-surface-container border border-outline-variant text-on-surface placeholder-outline focus:border-ember focus:ring-0">
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-sm uppercase text-on-surface-variant">New Password</span>
+                <input id="sec-new-pw" type="password" placeholder="At least 8 characters" class="h-11 px-4 rounded-xl bg-surface-container border border-outline-variant text-on-surface placeholder-outline focus:border-ember focus:ring-0">
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-sm uppercase text-on-surface-variant">Confirm New Password</span>
+                <input id="sec-confirm-pw" type="password" placeholder="Re-enter password" class="h-11 px-4 rounded-xl bg-surface-container border border-outline-variant text-on-surface placeholder-outline focus:border-ember focus:ring-0">
+              </label>
+              <label class="flex items-center justify-between gap-4 p-4 rounded-xl border border-outline-variant bg-surface-container sm:col-span-2 cursor-pointer">
+                <div>
+                  <div class="font-title text-title-md text-on-surface">Two-Step OTP Verification</div>
+                  <div class="font-body text-body-sm text-on-surface-variant">Require a 6-digit OTP whenever signing into your Proofing Vault.</div>
+                </div>
+                <span class="relative inline-flex items-center shrink-0">
+                  <input id="sec-otp-2fa" type="checkbox" checked class="sr-only">
+                  <span class="toggle-track w-11 h-6 rounded-full bg-surface-container-highest border border-outline-variant block p-0.5"><span class="toggle-thumb w-[18px] h-[18px] rounded-full bg-on-surface block"></span></span>
+                </span>
+              </label>
+              <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-3 pt-1">
+                <button id="clear-data-btn" type="button" class="font-label text-label-md text-error/85 hover:text-error transition-colors">Clear saved browser data</button>
+                <div class="flex items-center gap-3">
+                  <span id="sec-status" class="font-body text-body-sm text-success" role="status"></span>
+                  <button type="submit" class="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-primary text-on-primary font-label text-label-lg hover:-translate-y-0.5 transition-transform">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">security</span>
+                    <span>Update Login Details</span>
+                  </button>
+                </div>
+              </div>
+            </form>
+          </section>
+
+          <!-- 4. HELP & SUPPORT -->
+          <section id="support" class="card-3d scroll-mt-24 rounded-2xl border border-outline-variant bg-surface-container-low p-6 lg:p-8 flex flex-col gap-6">
+            <div class="flex items-start justify-between gap-4 border-b border-outline-variant pb-4">
+              <div>
+                <span class="font-label text-label-sm uppercase text-ember">Section 04</span>
+                <h2 class="font-headline text-headline-md text-on-surface mt-0.5">Help &amp; Support</h2>
+                <p class="font-body text-body-sm text-on-surface-variant mt-1">Need help with an album spread, payment, or revision? We reply quickly.</p>
+              </div>
+              <span class="material-symbols-outlined text-ember text-[26px]" aria-hidden="true">support_agent</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <a href="https://wa.me/919820144510?text=Hi%20lakshmicrafts.sj%2C%20I%20need%20help%20with%20my%20order." target="_blank" rel="noopener noreferrer" class="rounded-xl border border-outline-variant bg-surface-container p-4 flex flex-col gap-1.5 hover:border-ember transition-colors">
+                <span class="material-symbols-outlined text-ember text-[22px]" aria-hidden="true">chat</span>
+                <span class="font-title text-title-md text-on-surface">WhatsApp Support</span>
+                <span class="font-body text-body-sm text-on-surface-variant">Fast replies for active orders &amp; proofs.</span>
+              </a>
+              <a href="mailto:hello@lakshmicrafts.sj?subject=Studio%20Support%20Request" class="rounded-xl border border-outline-variant bg-surface-container p-4 flex flex-col gap-1.5 hover:border-ember transition-colors">
+                <span class="material-symbols-outlined text-ember text-[22px]" aria-hidden="true">mail</span>
+                <span class="font-title text-title-md text-on-surface">Email Studio</span>
+                <span class="font-body text-body-sm text-on-surface-variant">hello@lakshmicrafts.sj</span>
+              </a>
+              <div class="rounded-xl border border-outline-variant bg-surface-container p-4 flex flex-col gap-1.5">
+                <span class="material-symbols-outlined text-ember text-[22px]" aria-hidden="true">schedule</span>
+                <span class="font-title text-title-md text-on-surface">Studio Hours</span>
+                <span class="font-body text-body-sm text-on-surface-variant">Mon – Sat · 10 AM – 8 PM IST</span>
+              </div>
+            </div>
+
+            <!-- FAQs -->
+            <div class="flex flex-col gap-2">
+              <h3 class="font-label text-label-sm uppercase text-ember mb-1">Frequently Asked Questions</h3>
+              <details class="rounded-xl border border-outline-variant bg-surface-container px-4 py-3">
+                <summary class="flex items-center justify-between cursor-pointer font-title text-title-md text-on-surface list-none">
+                  <span>How fast will I get my first proof?</span>
+                  <span class="material-symbols-outlined faq-chev text-ember text-[20px]">expand_more</span>
+                </summary>
+                <p class="font-body text-body-sm text-on-surface-variant mt-2">First rough proofs are delivered within 48 hours of booking deposit and photo upload. Rush 24-hour delivery can be toggled inside your Order Cart.</p>
+              </details>
+              <details class="rounded-xl border border-outline-variant bg-surface-container px-4 py-3">
+                <summary class="flex items-center justify-between cursor-pointer font-title text-title-md text-on-surface list-none">
+                  <span>Are there extra fees for UPI payments?</span>
+                  <span class="material-symbols-outlined faq-chev text-ember text-[20px]">expand_more</span>
+                </summary>
+                <p class="font-body text-body-sm text-on-surface-variant mt-2">Zero convenience fee on Google Pay, PhonePe, and Paytm UPI. Instant PDF invoice and proof tracking link are sent via WhatsApp and email.</p>
+              </details>
+              <details class="rounded-xl border border-outline-variant bg-surface-container px-4 py-3">
+                <summary class="flex items-center justify-between cursor-pointer font-title text-title-md text-on-surface list-none">
+                  <span>How do I request changes to an album spread?</span>
+                  <span class="material-symbols-outlined faq-chev text-ember text-[20px]">expand_more</span>
+                </summary>
+                <p class="font-body text-body-sm text-on-surface-variant mt-2">Open <strong>My Proofs</strong> from the top navigation bar, click the spread you want to refine, drop a comment pin, and our editors update it in the next revision round.</p>
+              </details>
+            </div>
+
+            <!-- Support Ticket Form -->
+            <form id="support-form" class="rounded-xl border border-outline-variant bg-surface-container p-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="sm:col-span-2">
+                <h3 class="font-headline text-headline-sm text-on-surface">Raise a Support Ticket</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Send us a message and get a tracked ticket ID right away.</p>
+              </div>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-sm uppercase text-on-surface-variant">Topic</span>
+                <select id="sup-topic" class="h-11 px-3.5 rounded-xl bg-surface-container-low border border-outline-variant text-on-surface focus:border-ember focus:ring-0">
+                  <option>Order or Proof Revision</option>
+                  <option>Payment / UPI Receipt</option>
+                  <option>Login / OTP Issue</option>
+                  <option>Album Print &amp; Delivery</option>
+                  <option>Custom Quote / Other</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-sm uppercase text-on-surface-variant">Order ID (Optional)</span>
+                <input id="sup-order" type="text" placeholder="e.g. #LC-2045" class="h-11 px-4 rounded-xl bg-surface-container-low border border-outline-variant text-on-surface placeholder-outline focus:border-ember focus:ring-0">
+              </label>
+              <label class="flex flex-col gap-1.5 sm:col-span-2">
+                <span class="font-label text-label-sm uppercase text-on-surface-variant">How can we help?</span>
+                <textarea id="sup-msg" rows="3" required placeholder="Describe your question or change request..." class="p-3.5 rounded-xl bg-surface-container-low border border-outline-variant text-on-surface placeholder-outline focus:border-ember focus:ring-0"></textarea>
+              </label>
+              <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-3">
+                <span id="sup-status" class="font-body text-body-sm text-success" role="status"></span>
+                <button type="submit" class="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-primary text-on-primary font-label text-label-lg hover:-translate-y-0.5 transition-transform">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+                  <span>Send Support Request</span>
+                </button>
+              </div>
+            </form>
+
+            <!-- Recent Tickets -->
+            <div id="tickets-wrap" class="flex flex-col gap-2" hidden>
+              <h3 class="font-label text-label-sm uppercase text-ember">Your Recent Support Requests</h3>
+              <div id="tickets-list" class="flex flex-col gap-2"></div>
+            </div>
+          </section>
+
+        </div>
+      </div>
+
+    </main>
+
+    <!-- FOOTER_PLACEHOLDER -->
+    <footer class="relative z-10 border-t border-outline-variant bg-background mt-10">
+      <div class="max-w-7xl mx-auto px-5 lg:px-8 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="flex flex-col gap-3">
+          <a href="../studio-home/StudioHome.html" class="inline-flex items-center gap-2.5 text-on-surface w-fit">
+            <svg class="w-4 h-4 text-ember shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5C12.7 7.6 16.4 11.3 22.5 12C16.4 12.7 12.7 16.4 12 22.5C11.3 16.4 7.6 12.7 1.5 12C7.6 11.3 11.3 7.6 12 1.5Z"></path></svg>
+            <span class="font-headline text-headline-sm text-on-surface">lakshmicrafts.sj</span>
+          </a>
+          <p class="font-body text-body-sm text-on-surface-variant max-w-xs">
+            Heirloom wedding album design, portrait &amp; product retouching, campaign posters, and monthly creative retainers — priced clearly in INR.
+          </p>
+        </div>
+        <div class="flex flex-col gap-2.5">
+          <h3 class="font-label text-label-sm uppercase tracking-wider text-ember">Explore</h3>
+          <a href="../studio-home/StudioHome.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors w-fit">Home</a>
+          <a href="../editing-showcase/EditingShowcase.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors w-fit">Our Work &amp; Showcase</a>
+          <a href="../services-pricing/ServicesPricing.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors w-fit">Services &amp; INR Pricing</a>
+          <a href="../client-reviews/ClientReviews.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors w-fit">Client Reviews &amp; Instagram</a>
+        </div>
+        <div class="flex flex-col gap-2.5">
+          <h3 class="font-label text-label-sm uppercase tracking-wider text-ember">How to Order</h3>
+          <a href="../services-pricing/ServicesPricing.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors w-fit">1. Choose a Package</a>
+          <a href="../order-proofing/OrderProofing.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors w-fit">2. Share Brief &amp; Review Proof</a>
+          <a href="../order-cart/OrderCart.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors w-fit">3. Check Order Cart</a>
+          <a href="../payments/Payments.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors w-fit">4. Pay via UPI or Razorpay</a>
+        </div>
+        <div class="flex flex-col gap-2.5">
+          <h3 class="font-label text-label-sm uppercase tracking-wider text-ember">Account &amp; Support</h3>
+          <a href="../client-settings/ClientSettings.html#profile" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors w-fit">Profile &amp; Settings</a>
+          <a href="../client-settings/ClientSettings.html#security" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors w-fit">Login &amp; Security</a>
+          <a href="../client-settings/ClientSettings.html#support" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors w-fit">Help &amp; Support</a>
+          <a href="../auth-portal/AuthPortal.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors w-fit">Sign In / OTP</a>
+        </div>
+      </div>
+      <div class="border-t border-outline-variant/60">
+        <div class="max-w-7xl mx-auto px-5 lg:px-8 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+          <span class="font-body text-body-sm text-on-surface-variant">&copy; 2026 lakshmicrafts.sj &mdash; Crafted in the Darkroom.</span>
+          <div class="flex items-center gap-5">
+            <a href="../client-settings-mobile/ClientSettingsMobile.html" class="font-body text-body-sm text-outline hover:text-on-surface transition-colors">Mobile View</a>
+            <a href="../admin-dashboard/AdminDashboard.html" class="font-body text-body-sm text-outline hover:text-ember transition-colors">Staff Portal</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      function readJSON(k, fb) { try { var r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch (e) { return fb; } }
+      function writeJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+      // Initials helper
+      function updateAvatar(name) {
+        var el = document.getElementById('avatar-preview');
+        if (!el) return;
+        var clean = (name || '').trim();
+        if (!clean) { el.textContent = 'LC'; return; }
+        var parts = clean.split(/\s+/);
+        el.textContent = (parts[0][0] + (parts[1] ? parts[1][0] : (parts[0][1] || ''))).toUpperCase();
+      }
+
+      // Load saved profile, settings, and session
+      function hydrate() {
+        var prof = readJSON('lc_profile', {});
+        var user = readJSON('lc_user', null);
+        var prefs = readJSON('lc_settings', { lang: 'English', currency: 'INR', layout: 'auto', wa: true, email: true, reduced: false, promos: false, otp2fa: true });
+
+        var displayName = prof.name || (user && user.name) || '';
+        document.getElementById('prof-name').value = displayName;
+        document.getElementById('prof-studio').value = prof.studio || '';
+        document.getElementById('prof-phone').value = prof.phone || '';
+        document.getElementById('prof-email').value = prof.email || (user && user.identifier && user.identifier.indexOf('@') > -1 ? user.identifier : '');
+        document.getElementById('prof-address').value = prof.address || '';
+        updateAvatar(displayName);
+
+        document.getElementById('pref-lang').value = prefs.lang || 'English';
+        document.getElementById('pref-currency').value = prefs.currency || 'INR';
+        document.getElementById('pref-layout').value = prefs.layout || 'auto';
+        document.getElementById('pref-wa').checked = prefs.wa !== false;
+        document.getElementById('pref-email').checked = prefs.email !== false;
+        document.getElementById('pref-reduced').checked = !!prefs.reduced;
+        document.getElementById('pref-promos').checked = !!prefs.promos;
+        document.getElementById('sec-otp-2fa').checked = prefs.otp2fa !== false;
+        document.getElementById('sec-login-id').value = (user && user.identifier) || prof.email || prof.phone || '';
+
+        var pillText = document.getElementById('session-pill-text');
+        var pillDot = document.getElementById('session-dot');
+        var secInfo = document.getElementById('sec-session-info');
+        if (user) {
+          pillText.textContent = 'Signed in as ' + (user.name || 'Client');
+          pillDot.className = 'w-2 h-2 rounded-full bg-success';
+          secInfo.textContent = 'Signed in as ' + (user.name || 'Client') + (user.identifier ? ' (' + user.identifier + ')' : '');
+        } else {
+          pillText.textContent = 'Guest Session';
+          pillDot.className = 'w-2 h-2 rounded-full bg-warning';
+          secInfo.textContent = 'Browsing as Guest (sign in with OTP to sync your vault)';
+        }
+
+        renderTickets();
+      }
+
+      // Save Profile
+      document.getElementById('profile-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var prof = {
+          name: document.getElementById('prof-name').value.trim(),
+          studio: document.getElementById('prof-studio').value.trim(),
+          phone: document.getElementById('prof-phone').value.trim(),
+          email: document.getElementById('prof-email').value.trim(),
+          address: document.getElementById('prof-address').value.trim(),
+          updatedAt: new Date().toISOString()
+        };
+        writeJSON('lc_profile', prof);
+        updateAvatar(prof.name);
+        if (prof.name && window.LCStudioStore) {
+          var existing = window.LCStudioStore.getUser() || {};
+          window.LCStudioStore.setUser({ name: prof.name, identifier: existing.identifier || prof.email || prof.phone || '', verifiedAt: existing.verifiedAt || new Date().toISOString() });
+        }
+        hydrate();
+        document.getElementById('profile-status').textContent = 'Profile saved.';
+      });
+
+      // Save Website Settings
+      document.getElementById('prefs-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var existing = readJSON('lc_settings', {});
+        var next = Object.assign({}, existing, {
+          lang: document.getElementById('pref-lang').value,
+          currency: document.getElementById('pref-currency').value,
+          layout: document.getElementById('pref-layout').value,
+          wa: document.getElementById('pref-wa').checked,
+          email: document.getElementById('pref-email').checked,
+          reduced: document.getElementById('pref-reduced').checked,
+          promos: document.getElementById('pref-promos').checked
+        });
+        writeJSON('lc_settings', next);
+        window.__LC_REDUCED_MOTION__ = next.reduced;
+        document.getElementById('prefs-status').textContent = 'Website settings saved.';
+      });
+
+      document.getElementById('reset-prefs-btn').addEventListener('click', function () {
+        writeJSON('lc_settings', { lang: 'English', currency: 'INR', layout: 'auto', wa: true, email: true, reduced: false, promos: false, otp2fa: true });
+        window.__LC_REDUCED_MOTION__ = false;
+        hydrate();
+        document.getElementById('prefs-status').textContent = 'Reset to defaults.';
+      });
+
+      // Save Login Details & Password
+      document.getElementById('security-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var st = document.getElementById('sec-status');
+        var loginId = document.getElementById('sec-login-id').value.trim();
+        var np = document.getElementById('sec-new-pw').value;
+        var cp = document.getElementById('sec-confirm-pw').value;
+        if ((np || cp) && np.length < 8) { st.className = 'font-body text-body-sm text-error'; st.textContent = 'Password must be at least 8 characters.'; return; }
+        if (np !== cp) { st.className = 'font-body text-body-sm text-error'; st.textContent = 'Passwords do not match.'; return; }
+        var prefs = readJSON('lc_settings', {});
+        prefs.otp2fa = document.getElementById('sec-otp-2fa').checked;
+        writeJSON('lc_settings', prefs);
+        if (loginId && window.LCStudioStore) {
+          var cur = window.LCStudioStore.getUser() || {};
+          var prof = readJSON('lc_profile', {});
+          window.LCStudioStore.setUser({ name: cur.name || prof.name || loginId.split('@')[0], identifier: loginId, verifiedAt: new Date().toISOString() });
+        }
+        document.getElementById('sec-new-pw').value = '';
+        document.getElementById('sec-confirm-pw').value = '';
+        st.className = 'font-body text-body-sm text-success';
+        st.textContent = 'Login details & security updated.';
+        hydrate();
+      });
+
+      document.getElementById('signout-btn').addEventListener('click', function () {
+        if (window.LCStudioStore) window.LCStudioStore.clearUser();
+        hydrate();
+        var st = document.getElementById('sec-status');
+        st.className = 'font-body text-body-sm text-on-surface-variant';
+        st.textContent = 'Signed out from this browser.';
+      });
+
+      document.getElementById('clear-data-btn').addEventListener('click', function () {
+        if (!confirm('Clear all saved profile, settings, cart, and support tickets in this browser?')) return;
+        ['lc_profile', 'lc_settings', 'lc_user', 'lc_orders', 'lc_cart_state', 'lc_tickets'].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
+        hydrate();
+        var st = document.getElementById('sec-status');
+        st.className = 'font-body text-body-sm text-on-surface-variant';
+        st.textContent = 'Local browser data cleared.';
+      });
+
+      // Support Tickets
+      function renderTickets() {
+        var list = readJSON('lc_tickets', []);
+        var wrap = document.getElementById('tickets-wrap');
+        var box = document.getElementById('tickets-list');
+        if (!list.length) { wrap.hidden = true; return; }
+        wrap.hidden = false;
+        box.innerHTML = list.map(function (t) {
+          return '<div class="rounded-xl border border-outline-variant bg-surface-container px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">' +
+            '<div><span class="font-label text-label-sm text-ember">' + t.id + ' · ' + t.topic + '</span>' +
+            (t.orderId ? ' <span class="font-label text-label-sm text-outline">(' + t.orderId + ')</span>' : '') +
+            '<p class="font-body text-body-sm text-on-surface mt-0.5">' + t.message.replace(/</g, '&lt;') + '</p></div>' +
+            '<span class="px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant font-label text-[11px] text-success shrink-0">Open</span></div>';
+        }).join('');
+      }
+
+      document.getElementById('support-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var msg = document.getElementById('sup-msg').value.trim();
+        if (!msg) return;
+        var list = readJSON('lc_tickets', []);
+        var id = '#SUP-' + (401 + list.length);
+        list.unshift({ id: id, topic: document.getElementById('sup-topic').value, orderId: document.getElementById('sup-order').value.trim(), message: msg, createdAt: new Date().toISOString() });
+        writeJSON('lc_tickets', list.slice(0, 20));
+        document.getElementById('sup-msg').value = '';
+        document.getElementById('sup-order').value = '';
+        document.getElementById('sup-status').textContent = 'Request submitted (' + id + '). Our team will reply shortly.';
+        renderTickets();
+      });
+
+      // Highlight active sidebar tab
+      document.querySelectorAll('.settings-nav').forEach(function (link) {
+        link.addEventListener('click', function () {
+          document.querySelectorAll('.settings-nav').forEach(function (l) {
+            l.className = 'settings-nav flex items-center gap-3 px-4 py-3 rounded-xl border border-outline-variant bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:border-ember font-label text-label-lg transition-colors';
+          });
+          link.className = 'settings-nav flex items-center gap-3 px-4 py-3 rounded-xl border border-ember bg-surface-container text-on-surface font-label text-label-lg transition-colors';
+        });
+      });
+
+      hydrate();
+
+      // 3D Card Tilt + Ambient Canvas
+      var prefsInit = readJSON('lc_settings', {});
+      window.__LC_REDUCED_MOTION__ = !!prefsInit.reduced;
+      document.querySelectorAll('.card-3d').forEach(function (card) {
+        card.addEventListener('pointermove', function (e) {
+          if (window.__LC_REDUCED_MOTION__) return;
+          var rect = card.getBoundingClientRect();
+          var x = e.clientX - rect.left, y = e.clientY - rect.top;
+          card.style.setProperty('--mx', x + 'px');
+          card.style.setProperty('--my', y + 'px');
+          card.style.transform = 'perspective(1100px) rotateX(' + (-((y / rect.height) - 0.5) * 3).toFixed(2) + 'deg) rotateY(' + (((x / rect.width) - 0.5) * 3).toFixed(2) + 'deg)';
+        });
+        card.addEventListener('pointerleave', function () {
+          card.style.transform = 'perspective(1100px) rotateX(0deg) rotateY(0deg)';
+        });
+      });
+
+      var stage = document.getElementById('stage-3d-header');
+      var canvas = document.getElementById('ambient-3d-canvas');
+      if (stage && canvas) {
+        var ctx = canvas.getContext('2d');
+        var w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var particles = Array.from({ length: 28 }, function (_, i) {
+          return { x: Math.random(), y: Math.random(), z: 0.35 + Math.random() * 0.9, vx: (Math.random() - 0.5) * 0.00025, vy: -0.00018 - Math.random() * 0.0003, size: 1.5 + Math.random() * 2.5, isGlyph: i % 5 === 0, glyph: ['✦', '+', '·'][i % 3], alpha: 0.25 + Math.random() * 0.5 };
+        });
+        function resize() {
+          var rect = stage.getBoundingClientRect();
+          w = rect.width; h = rect.height; canvas.width = w * dpr; canvas.height = h * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        resize(); window.addEventListener('resize', resize);
+        function tick() {
+          ctx.clearRect(0, 0, w, h);
+          if (!window.__LC_REDUCED_MOTION__) {
+            particles.forEach(function (p) {
+              p.x += p.vx * p.z; p.y += p.vy * p.z;
+              if (p.y < -0.05) p.y = 1.05; if (p.x < -0.05) p.x = 1.05; if (p.x > 1.05) p.x = -0.05;
+              ctx.save(); ctx.globalAlpha = p.alpha;
+              if (p.isGlyph) { ctx.fillStyle = '#FF6E35'; ctx.font = Math.round(10 * p.z) + 'px Inter, sans-serif'; ctx.fillText(p.glyph, p.x * w, p.y * h); }
+              else { ctx.fillStyle = p.z > 0.85 ? '#FF6E35' : '#EDE7DF'; ctx.beginPath(); ctx.arc(p.x * w, p.y * h, p.size * p.z, 0, Math.PI * 2); ctx.fill(); }
+              ctx.restore();
+            });
+          }
+          requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      }
+    })();
+  </script>
+  <script src="../../js/studio-nav.js" defer></script>
+</body></html>

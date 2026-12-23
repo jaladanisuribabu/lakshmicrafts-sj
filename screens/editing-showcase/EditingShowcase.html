@@ -161,21 +161,57 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span>See Pricing</span>
             <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
           </a>
-          <button id="lc-hdr-menu-btn" type="button" aria-expanded="false" aria-controls="lc-hdr-mobile-drawer" aria-label="Toggle navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border border-outline-variant bg-surface-container-low text-on-surface hover:border-ember transition-colors">
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu</span>
+          <button id="lc-hdr-menu-btn" type="button" aria-expanded="false" aria-controls="lc-hdr-mobile-drawer" aria-label="Open menu and settings" title="Menu &amp; Settings" class="inline-flex items-center justify-center w-9 h-9 lg:w-10 lg:h-10 rounded-full border transition-colors border-outline-variant text-on-surface bg-surface-container-low hover:border-ember hover:text-ember">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
           </button>
         </div>
       </div>
-      <div id="lc-hdr-mobile-drawer" hidden class="lg:hidden border-t border-outline-variant bg-surface-container-lowest/98 px-4 py-4">
-        <div class="max-w-7xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-2">
-          <a href="../studio-home/StudioHome.html" class="px-3.5 py-2.5 rounded-xl border font-label text-label-md transition-colors border-outline-variant bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:border-ember">Home</a>
-          <a href="../editing-showcase/EditingShowcase.html" class="px-3.5 py-2.5 rounded-xl border font-label text-label-md transition-colors border-ember bg-surface-container text-on-surface">Our Work</a>
-          <a href="../services-pricing/ServicesPricing.html" class="px-3.5 py-2.5 rounded-xl border font-label text-label-md transition-colors border-outline-variant bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:border-ember">Pricing</a>
-          <a href="../client-reviews/ClientReviews.html" class="px-3.5 py-2.5 rounded-xl border font-label text-label-md transition-colors border-outline-variant bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:border-ember">Reviews</a>
-          <a href="../order-proofing/OrderProofing.html" class="px-3.5 py-2.5 rounded-xl border font-label text-label-md transition-colors border-outline-variant bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:border-ember">My Proofs</a>
-          <a href="../order-cart/OrderCart.html" class="px-3.5 py-2.5 rounded-xl border border-outline-variant bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:border-ember font-label text-label-md transition-colors">Order Cart</a>
-          <a href="../payments/Payments.html" class="px-3.5 py-2.5 rounded-xl border border-outline-variant bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:border-ember font-label text-label-md transition-colors">Payments (UPI)</a>
-          <a href="../auth-portal/AuthPortal.html" class="px-3.5 py-2.5 rounded-xl border border-outline-variant bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:border-ember font-label text-label-md transition-colors">Sign In / OTP</a>
+
+      <!-- Menu & Settings Drawer (visible on both Desktop and Tablet when clicking the 3 lines) -->
+      <div id="lc-hdr-mobile-drawer" hidden class="border-t border-outline-variant bg-surface-container-lowest/98 px-4 lg:px-8 py-5 shadow-2xl">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-6">
+          <div class="md:col-span-6 flex flex-col gap-2.5">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm uppercase tracking-wider text-ember">Settings &amp; Account</span>
+              <a href="../client-settings/ClientSettings.html" class="font-label text-label-sm text-on-surface-variant hover:text-ember transition-colors">Open All Settings &rarr;</a>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <a href="../client-settings/ClientSettings.html#profile" class="flex items-center gap-3 px-3.5 py-3 rounded-xl border border-outline-variant bg-surface-container-low hover:border-ember transition-colors">
+                <span class="material-symbols-outlined text-ember text-[19px]" aria-hidden="true">person</span>
+                <div><div class="font-label text-label-md text-on-surface">Profile Details</div><div class="font-body text-[11px] text-outline">Name, phone, delivery address</div></div>
+              </a>
+              <a href="../client-settings/ClientSettings.html#preferences" class="flex items-center gap-3 px-3.5 py-3 rounded-xl border border-outline-variant bg-surface-container-low hover:border-ember transition-colors">
+                <span class="material-symbols-outlined text-ember text-[19px]" aria-hidden="true">tune</span>
+                <div><div class="font-label text-label-md text-on-surface">Website Settings</div><div class="font-body text-[11px] text-outline">Language, alerts, 3D motion</div></div>
+              </a>
+              <a href="../client-settings/ClientSettings.html#security" class="flex items-center gap-3 px-3.5 py-3 rounded-xl border border-outline-variant bg-surface-container-low hover:border-ember transition-colors">
+                <span class="material-symbols-outlined text-ember text-[19px]" aria-hidden="true">shield</span>
+                <div><div class="font-label text-label-md text-on-surface">Login &amp; Security</div><div class="font-body text-[11px] text-outline">Email, password, OTP 2FA</div></div>
+              </a>
+              <a href="../client-settings/ClientSettings.html#support" class="flex items-center gap-3 px-3.5 py-3 rounded-xl border border-outline-variant bg-surface-container-low hover:border-ember transition-colors">
+                <span class="material-symbols-outlined text-ember text-[19px]" aria-hidden="true">support_agent</span>
+                <div><div class="font-label text-label-md text-on-surface">Help &amp; Support</div><div class="font-body text-[11px] text-outline">FAQs, WhatsApp, tickets</div></div>
+              </a>
+            </div>
+          </div>
+
+          <div class="md:col-span-6 flex flex-col gap-2.5">
+            <span class="font-label text-label-sm uppercase tracking-wider text-ember">Browse Studio</span>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <a href="../studio-home/StudioHome.html" class="px-3 py-2.5 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface-variant hover:text-on-surface hover:border-ember transition-colors">Home</a>
+              <a href="../editing-showcase/EditingShowcase.html" class="px-3 py-2.5 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface-variant hover:text-on-surface hover:border-ember transition-colors">Our Work</a>
+              <a href="../services-pricing/ServicesPricing.html" class="px-3 py-2.5 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface-variant hover:text-on-surface hover:border-ember transition-colors">Pricing (INR)</a>
+              <a href="../client-reviews/ClientReviews.html" class="px-3 py-2.5 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface-variant hover:text-on-surface hover:border-ember transition-colors">Reviews</a>
+              <a href="../order-proofing/OrderProofing.html" class="px-3 py-2.5 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface-variant hover:text-on-surface hover:border-ember transition-colors">My Proofs</a>
+              <a href="../order-cart/OrderCart.html" class="px-3 py-2.5 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface-variant hover:text-on-surface hover:border-ember transition-colors">Order Cart</a>
+              <a href="../payments/Payments.html" class="px-3 py-2.5 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface-variant hover:text-on-surface hover:border-ember transition-colors">UPI Payment</a>
+              <a href="../auth-portal/AuthPortal.html" class="px-3 py-2.5 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface-variant hover:text-on-surface hover:border-ember transition-colors">Sign In (OTP)</a>
+            </div>
+            <div class="flex items-center justify-between pt-2 mt-auto border-t border-outline-variant/60 font-body text-body-sm text-outline">
+              <a href="../editing-showcase-mobile/EditingShowcaseMobile.html" class="hover:text-on-surface transition-colors">Switch to Mobile View</a>
+              <a href="../admin-dashboard/AdminDashboard.html" class="hover:text-ember transition-colors">Staff Portal</a>
+            </div>
+          </div>
         </div>
       </div>
     </header>
@@ -390,7 +426,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             Heirloom wedding album design, portrait &amp; product retouching, campaign posters, and monthly creative retainers — priced clearly in INR.
           </p>
         </div>
-
         <div class="flex flex-col gap-2.5">
           <h3 class="font-label text-label-sm uppercase tracking-wider text-ember">Explore</h3>
           <a href="../studio-home/StudioHome.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors w-fit">Home</a>
@@ -398,7 +433,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <a href="../services-pricing/ServicesPricing.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors w-fit">Services &amp; INR Pricing</a>
           <a href="../client-reviews/ClientReviews.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors w-fit">Client Reviews &amp; Instagram</a>
         </div>
-
         <div class="flex flex-col gap-2.5">
           <h3 class="font-label text-label-sm uppercase tracking-wider text-ember">How to Order</h3>
           <a href="../services-pricing/ServicesPricing.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors w-fit">1. Choose a Package</a>
@@ -406,13 +440,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <a href="../order-cart/OrderCart.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors w-fit">3. Check Order Cart</a>
           <a href="../payments/Payments.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors w-fit">4. Pay via UPI or Razorpay</a>
         </div>
-
         <div class="flex flex-col gap-2.5">
-          <h3 class="font-label text-label-sm uppercase tracking-wider text-ember">Client Account &amp; Trust</h3>
-          <a href="../auth-portal/AuthPortal.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors w-fit">Sign In / Create Account (OTP)</a>
-          <span class="font-body text-body-sm text-outline">48-hour first rough proof</span>
-          <span class="font-body text-body-sm text-outline">Zero-fee UPI &middot; Razorpay secured</span>
-          <span class="font-body text-body-sm text-outline">Instant WhatsApp &amp; Email receipts</span>
+          <h3 class="font-label text-label-sm uppercase tracking-wider text-ember">Account &amp; Support</h3>
+          <a href="../client-settings/ClientSettings.html#profile" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors w-fit">Profile &amp; Settings</a>
+          <a href="../client-settings/ClientSettings.html#security" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors w-fit">Login &amp; Security</a>
+          <a href="../client-settings/ClientSettings.html#support" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors w-fit">Help &amp; Support</a>
+          <a href="../auth-portal/AuthPortal.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors w-fit">Sign In / OTP</a>
         </div>
       </div>
       <div class="border-t border-outline-variant/60">

@@ -13,6 +13,8 @@
     { "source": "/reviews", "destination": "/screens/client-reviews/ClientReviews.html", "permanent": false },
     { "source": "/cart", "destination": "/screens/order-cart/OrderCart.html", "permanent": false },
     { "source": "/payments", "destination": "/screens/payments/Payments.html", "permanent": false },
+    { "source": "/settings", "destination": "/screens/client-settings/ClientSettings.html", "permanent": false },
+    { "source": "/support", "destination": "/screens/client-settings/ClientSettings.html#support", "permanent": false },
     { "source": "/admin", "destination": "/screens/admin-dashboard/AdminDashboard.html", "permanent": false },
     { "source": "/hero", "destination": "/hero-standalone/index.html", "permanent": false }
   ],

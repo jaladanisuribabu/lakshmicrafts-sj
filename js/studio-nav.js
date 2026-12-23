@@ -16,7 +16,8 @@
       { key: 'auth-portal', name: 'Client Login & Sign Up (OTP)', d: '../auth-portal/AuthPortal.html', m: '../auth-portal-mobile/AuthPortalMobile.html' },
       { key: 'client-reviews', name: 'Client Reviews & Instagram', d: '../client-reviews/ClientReviews.html', m: '../client-reviews-mobile/ClientReviewsMobile.html' },
       { key: 'order-cart', name: 'Order Cart', d: '../order-cart/OrderCart.html', m: '../order-cart-mobile/OrderCartMobile.html' },
-      { key: 'payments', name: 'Razorpay & UPI Payments', d: '../payments/Payments.html', m: '../payments-mobile/PaymentsMobile.html' }
+      { key: 'payments', name: 'Razorpay & UPI Payments', d: '../payments/Payments.html', m: '../payments-mobile/PaymentsMobile.html' },
+      { key: 'client-settings', name: 'Settings & Help Center', d: '../client-settings/ClientSettings.html', m: '../client-settings-mobile/ClientSettingsMobile.html' }
     ],
     admin: [
       { key: 'admin-dashboard', name: 'Admin Overview', d: '../admin-dashboard/AdminDashboard.html', m: '../admin-dashboard-mobile/AdminDashboardMobile.html' },
@@ -101,17 +102,39 @@
     var toggle = document.getElementById('lc-hdr-menu-btn');
     var drawer = document.getElementById('lc-hdr-mobile-drawer');
     if (!toggle || !drawer) return;
-    toggle.addEventListener('click', function () {
-      var isHidden = drawer.hasAttribute('hidden');
-      if (isHidden) {
+    function setOpen(openState) {
+      if (openState) {
         drawer.removeAttribute('hidden');
         toggle.setAttribute('aria-expanded', 'true');
       } else {
         drawer.setAttribute('hidden', '');
         toggle.setAttribute('aria-expanded', 'false');
       }
+    }
+    toggle.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setOpen(drawer.hasAttribute('hidden'));
+    });
+    drawer.addEventListener('click', function (e) {
+      if (e.target && e.target.closest && e.target.closest('a[href*="#"]')) {
+        setOpen(false);
+      }
+    });
+    document.addEventListener('click', function (e) {
+      if (!drawer.hasAttribute('hidden') && !drawer.contains(e.target) && !toggle.contains(e.target)) {
+        setOpen(false);
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !drawer.hasAttribute('hidden')) setOpen(false);
     });
   }
+
+  // Apply saved reduced-motion setting immediately
+  try {
+    var savedPrefs = readStore('lc_settings', {});
+    if (savedPrefs && savedPrefs.reduced) window.__LC_REDUCED_MOTION__ = true;
+  } catch (e) {}
 
   function wireStateListeners() {
     var signupForm = document.getElementById('panel-signup');
@@ -286,14 +309,14 @@
       '<div class="lc-dock-head">' +
         '<div>' +
           '<h2 class="lc-dock-title">lakshmicrafts.sj — Studio Directory</h2>' +
-          '<p class="lc-dock-sub">Owner quick switcher across all 30 screens. Shortcut: <strong>Alt + G</strong></p>' +
+          '<p class="lc-dock-sub">Owner quick switcher across all 32 screens. Shortcut: <strong>Alt + G</strong></p>' +
         '</div>' +
         '<button type="button" class="lc-dock-close" id="lc-dock-close" aria-label="Close directory">&times;</button>' +
       '</div>' +
       '<div class="lc-dock-bar">' +
         '<div class="lc-dock-pills">' +
-          '<button type="button" class="lc-dock-pill' + (viewMode === 'd' ? ' is-active' : '') + '" id="lc-mode-d">Desktop (15)</button>' +
-          '<button type="button" class="lc-dock-pill' + (viewMode === 'm' ? ' is-active' : '') + '" id="lc-mode-m">Mobile (15)</button>' +
+          '<button type="button" class="lc-dock-pill' + (viewMode === 'd' ? ' is-active' : '') + '" id="lc-mode-d">Desktop (16)</button>' +
+          '<button type="button" class="lc-dock-pill' + (viewMode === 'm' ? ' is-active' : '') + '" id="lc-mode-m">Mobile (16)</button>' +
           '<a class="lc-dock-pill" href="../../index.html?directory=1">Full Sitemap</a>' +
           '<a class="lc-dock-pill" href="../../hero-standalone/index.html">Standalone Hero</a>' +
         '</div>' +
