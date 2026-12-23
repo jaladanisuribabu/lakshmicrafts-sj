@@ -1,0 +1,571 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyConsole — lakshmicrafts.sj Database</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'db-bg': '#070B12',
+        'db-panel': '#0E1522',
+        'db-card': '#131C2D',
+        'db-border': '#22304A',
+        'db-accent': '#38BDF8',
+        'db-accent-dim': '#0C2D42',
+        'db-text': '#E6EEF8',
+        'db-muted': '#8CA0BF',
+        'db-ok': '#34D399',
+        'db-warn': '#FBBF24',
+        'db-err': '#F87171',
+      },
+      fontFamily: {
+        'sans': ['"Inter"', 'system-ui', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+      },
+    },
+  },
+};
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+  </style>
+</head>
+<body class="bg-db-bg text-db-text font-sans antialiased min-h-screen">
+
+  <!-- STANDALONE LOGIN SCREEN (Unauthenticated) -->
+  <div id="auth-screen" class="min-h-screen flex items-center justify-center p-5">
+    <div class="w-full max-w-md rounded-2xl border border-db-border bg-db-panel p-7 shadow-2xl flex flex-col gap-6">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-db-accent-dim border border-db-accent/50 flex items-center justify-center text-db-accent">
+          <span class="material-symbols-outlined text-[22px]">database</span>
+        </div>
+        <div>
+          <h1 class="text-[18px] font-bold tracking-tight text-db-text">MyConsole DB</h1>
+          <p class="text-[12px] text-db-muted">lakshmicrafts.sj &middot; Standalone Database App</p>
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-db-border bg-db-card/70 px-3.5 py-2.5 text-[12px] text-db-muted flex items-center gap-2">
+        <span class="material-symbols-outlined text-db-accent text-[16px] shrink-0">lock</span>
+        <span>Protected by per-login HS256 JWT authentication.</span>
+      </div>
+
+      <form id="db-login-form" class="flex flex-col gap-4" autocomplete="on">
+        <label class="flex flex-col gap-1.5">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-db-muted">Admin Email</span>
+          <input id="db-email" type="email" required autocomplete="username" placeholder="Enter admin email" class="h-11 px-3.5 rounded-xl bg-db-bg border border-db-border text-db-text placeholder-db-muted/60 text-[14px] focus:border-db-accent focus:ring-0">
+        </label>
+        <label class="flex flex-col gap-1.5">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-db-muted">Password</span>
+          <input id="db-password" type="password" required autocomplete="current-password" placeholder="Enter admin password" class="h-11 px-3.5 rounded-xl bg-db-bg border border-db-border text-db-text placeholder-db-muted/60 text-[14px] focus:border-db-accent focus:ring-0">
+        </label>
+        <p id="db-login-err" class="text-[12.5px] text-db-err min-h-[18px]" role="alert"></p>
+        <button id="db-login-btn" type="submit" class="h-11 rounded-xl bg-db-accent text-db-bg font-semibold text-[14px] hover:opacity-90 transition-opacity cursor-pointer">
+          Connect &amp; Issue JWT Token
+        </button>
+      </form>
+      <p class="text-[11px] text-center text-db-muted">Separate from Admin Studio &middot; Private Vercel Blob Storage</p>
+    </div>
+  </div>
+
+  <!-- STANDALONE MYCONSOLE DATABASE WORKSPACE (Authenticated) -->
+  <div id="console-app" hidden class="min-h-screen flex flex-col">
+
+    <!-- Top Console Bar -->
+    <header class="sticky top-0 z-30 h-14 border-b border-db-border bg-db-panel/95 backdrop-blur-md px-4 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="sidebar-toggle" type="button" aria-label="Toggle tables sidebar" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg border border-db-border bg-db-card text-db-text">
+          <span class="material-symbols-outlined text-[19px]">menu</span>
+        </button>
+        <div class="flex items-center gap-2 shrink-0">
+          <span class="material-symbols-outlined text-db-accent text-[21px]">database</span>
+          <span class="font-bold text-[15px] tracking-tight">MyConsole</span>
+          <span class="hidden sm:inline px-2 py-0.5 rounded-md bg-db-card border border-db-border font-mono text-[10px] text-db-muted">prod / iad1</span>
+        </div>
+        <span class="hidden md:inline text-db-border">|</span>
+        <span id="hdr-status" class="hidden md:inline text-[12px] text-db-ok truncate">Connected</span>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-db-card border border-db-ok/40 text-[11px] text-db-ok">
+          <span class="w-1.5 h-1.5 rounded-full bg-db-ok"></span>
+          <span id="hdr-email">Admin</span>
+        </span>
+        <button id="copy-jwt-btn" type="button" class="h-8 px-3 rounded-lg border border-db-border bg-db-card text-[11.5px] text-db-muted hover:text-db-text hover:border-db-accent cursor-pointer">Copy JWT</button>
+        <button id="logout-btn" type="button" class="h-8 px-3 rounded-lg border border-db-err/40 bg-db-card text-[11.5px] text-db-err hover:bg-db-err/10 cursor-pointer">Logout</button>
+      </div>
+    </header>
+
+    <div class="flex-1 flex min-h-0 relative">
+
+      <!-- Left Database Schema Sidebar -->
+      <aside id="db-sidebar" class="fixed lg:static inset-y-14 lg:inset-y-auto left-0 z-20 w-64 shrink-0 border-r border-db-border bg-db-panel p-3.5 flex flex-col gap-4 overflow-y-auto transform -translate-x-full lg:translate-x-0 transition-transform duration-150">
+        <div class="flex flex-col gap-1">
+          <span class="px-2.5 pb-1 text-[10px] font-semibold uppercase tracking-widest text-db-muted">Workspace</span>
+          <button type="button" data-col="overview" class="nav-col flex items-center justify-between px-3 py-2 rounded-lg text-[13px] font-medium bg-db-accent-dim text-db-accent border border-db-accent/40 cursor-pointer">
+            <span class="flex items-center gap-2"><span class="material-symbols-outlined text-[17px]">analytics</span>Overview</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <span class="px-2.5 pb-1 text-[10px] font-semibold uppercase tracking-widest text-db-muted">Collections (Tables)</span>
+          <button type="button" data-col="pricing" class="nav-col flex items-center justify-between px-3 py-2 rounded-lg text-[13px] text-db-muted hover:text-db-text hover:bg-db-card cursor-pointer">
+            <span class="flex items-center gap-2"><span class="material-symbols-outlined text-[17px]">table_chart</span>pricing</span>
+            <span id="cnt-pricing" class="font-mono text-[11px] px-1.5 py-0.5 rounded bg-db-bg text-db-muted">-</span>
+          </button>
+          <button type="button" data-col="samples" class="nav-col flex items-center justify-between px-3 py-2 rounded-lg text-[13px] text-db-muted hover:text-db-text hover:bg-db-card cursor-pointer">
+            <span class="flex items-center gap-2"><span class="material-symbols-outlined text-[17px]">image</span>samples</span>
+            <span id="cnt-samples" class="font-mono text-[11px] px-1.5 py-0.5 rounded bg-db-bg text-db-muted">-</span>
+          </button>
+          <button type="button" data-col="orders" class="nav-col flex items-center justify-between px-3 py-2 rounded-lg text-[13px] text-db-muted hover:text-db-text hover:bg-db-card cursor-pointer">
+            <span class="flex items-center gap-2"><span class="material-symbols-outlined text-[17px]">receipt_long</span>orders</span>
+            <span id="cnt-orders" class="font-mono text-[11px] px-1.5 py-0.5 rounded bg-db-bg text-db-muted">-</span>
+          </button>
+          <button type="button" data-col="payments" class="nav-col flex items-center justify-between px-3 py-2 rounded-lg text-[13px] text-db-muted hover:text-db-text hover:bg-db-card cursor-pointer">
+            <span class="flex items-center gap-2"><span class="material-symbols-outlined text-[17px]">payments</span>payments</span>
+            <span id="cnt-payments" class="font-mono text-[11px] px-1.5 py-0.5 rounded bg-db-bg text-db-muted">-</span>
+          </button>
+          <button type="button" data-col="reviews" class="nav-col flex items-center justify-between px-3 py-2 rounded-lg text-[13px] text-db-muted hover:text-db-text hover:bg-db-card cursor-pointer">
+            <span class="flex items-center gap-2"><span class="material-symbols-outlined text-[17px]">star</span>reviews</span>
+            <span id="cnt-reviews" class="font-mono text-[11px] px-1.5 py-0.5 rounded bg-db-bg text-db-muted">-</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <span class="px-2.5 pb-1 text-[10px] font-semibold uppercase tracking-widest text-db-muted">Config &amp; Security</span>
+          <button type="button" data-col="api_keys" class="nav-col flex items-center justify-between px-3 py-2 rounded-lg text-[13px] text-db-muted hover:text-db-text hover:bg-db-card cursor-pointer">
+            <span class="flex items-center gap-2"><span class="material-symbols-outlined text-[17px]">key</span>api_keys</span>
+            <span id="cnt-api_keys" class="font-mono text-[11px] px-1.5 py-0.5 rounded bg-db-bg text-db-muted">-</span>
+          </button>
+          <button type="button" data-col="sessions" class="nav-col flex items-center justify-between px-3 py-2 rounded-lg text-[13px] text-db-muted hover:text-db-text hover:bg-db-card cursor-pointer">
+            <span class="flex items-center gap-2"><span class="material-symbols-outlined text-[17px]">shield</span>sessions &amp; auth</span>
+            <span id="cnt-sessions" class="font-mono text-[11px] px-1.5 py-0.5 rounded bg-db-bg text-db-muted">-</span>
+          </button>
+        </div>
+
+        <div class="mt-auto pt-3 border-t border-db-border flex flex-col gap-1.5 text-[11px] text-db-muted px-2">
+          <div>JWT ID: <code id="side-jti" class="text-db-accent font-mono"></code></div>
+          <div>Exp: <span id="side-exp" class="text-db-text"></span></div>
+          <a href="../screens/studio-home/StudioHome.html" target="_blank" rel="noopener noreferrer" class="mt-1 inline-flex items-center gap-1 text-db-muted hover:text-db-accent">
+            <span>View Client Site</span>
+            <span class="material-symbols-outlined text-[13px]">open_in_new</span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- Main Database Content Pane -->
+      <main class="flex-1 min-w-0 p-4 lg:p-6 flex flex-col gap-5 overflow-x-hidden">
+
+        <!-- Table Toolbar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-db-border pb-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 id="view-title" class="text-[22px] font-bold tracking-tight text-db-text">Database Overview</h1>
+              <span id="view-badge" class="hidden px-2 py-0.5 rounded-md bg-db-card border border-db-border font-mono text-[11px] text-db-accent"></span>
+            </div>
+            <p id="view-meta" class="text-[12.5px] text-db-muted mt-0.5">Live metrics from private Vercel Blob storage.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <div id="mode-switch" hidden class="inline-flex rounded-lg border border-db-border bg-db-panel p-0.5">
+              <button id="mode-table" type="button" class="px-3 py-1 rounded-md bg-db-accent text-db-bg text-[11.5px] font-semibold cursor-pointer">Table</button>
+              <button id="mode-json" type="button" class="px-3 py-1 rounded-md text-db-muted hover:text-db-text text-[11.5px] font-medium cursor-pointer">JSON</button>
+            </div>
+            <button id="btn-reveal" hidden type="button" class="h-8 px-3 rounded-lg border border-db-warn/50 bg-db-card text-db-warn text-[12px] cursor-pointer">Reveal Secrets</button>
+            <button id="btn-export" hidden type="button" class="h-8 px-3 rounded-lg border border-db-border bg-db-card text-db-muted hover:text-db-text text-[12px] cursor-pointer">Export JSON</button>
+            <button id="btn-add" hidden type="button" class="h-8 px-3.5 rounded-lg border border-db-accent/60 bg-db-accent-dim text-db-accent text-[12px] font-medium cursor-pointer">+ Insert Row</button>
+            <button id="btn-refresh" type="button" class="h-8 px-3 rounded-lg border border-db-border bg-db-card text-db-muted hover:text-db-text text-[12px] cursor-pointer">Refresh</button>
+            <button id="btn-save" hidden type="button" class="h-8 px-4 rounded-lg bg-db-accent text-db-bg font-semibold text-[12px] cursor-pointer">Commit Changes</button>
+          </div>
+        </div>
+
+        <div id="toast" class="text-[12.5px] min-h-[18px] text-db-ok" role="status"></div>
+
+        <!-- View Area -->
+        <div id="view-body" class="flex flex-col gap-3"></div>
+
+        <!-- Raw JSON Editor -->
+        <div id="json-wrap" hidden class="flex flex-col gap-2">
+          <div class="flex items-center justify-between text-[12px] text-db-muted">
+            <span>Direct JSON array editor &mdash; click <strong class="text-db-text">Commit Changes</strong> to validate &amp; save to the database.</span>
+            <button id="btn-format-json" type="button" class="text-db-accent hover:underline cursor-pointer">Format JSON</button>
+          </div>
+          <textarea id="json-editor" spellcheck="false" class="w-full min-h-[420px] p-4 rounded-xl bg-[#05080E] border border-db-border font-mono text-[12.5px] leading-relaxed text-db-text focus:border-db-accent focus:ring-0"></textarea>
+        </div>
+
+        <!-- Change Admin Password Form (on sessions view) -->
+        <form id="pw-form" hidden class="mt-3 rounded-2xl border border-db-border bg-db-panel p-5 grid grid-cols-1 md:grid-cols-3 gap-3 items-end">
+          <div class="md:col-span-3 pb-1 border-b border-db-border/60">
+            <h2 class="text-[15px] font-semibold text-db-text">Update Admin Password</h2>
+            <p class="text-[12px] text-db-muted">Re-hashes immediately with Node.js <code class="font-mono text-db-accent">scrypt</code> inside <code class="font-mono">db/admin_users.json</code>.</p>
+          </div>
+          <label class="flex flex-col gap-1"><span class="text-[11px] uppercase text-db-muted">Current Password</span><input id="pw-cur" type="password" required class="h-10 px-3 rounded-lg bg-db-bg border border-db-border text-[13px] text-db-text focus:border-db-accent focus:ring-0"></label>
+          <label class="flex flex-col gap-1"><span class="text-[11px] uppercase text-db-muted">New Password (8+ chars)</span><input id="pw-new" type="password" required minlength="8" class="h-10 px-3 rounded-lg bg-db-bg border border-db-border text-[13px] text-db-text focus:border-db-accent focus:ring-0"></label>
+          <button type="submit" class="h-10 px-5 rounded-lg bg-db-accent text-db-bg font-semibold text-[13px] cursor-pointer">Update Password</button>
+        </form>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var TOKEN_KEY = 'lc_admin_jwt';
+      var SESSION_KEY = 'lc_admin_session';
+      var activeCol = 'overview';
+      var viewMode = 'table';
+      var items = [];
+      var revealSecrets = false;
+
+      var authScreen = document.getElementById('auth-screen');
+      var consoleApp = document.getElementById('console-app');
+      var sidebar = document.getElementById('db-sidebar');
+      var viewBody = document.getElementById('view-body');
+      var jsonWrap = document.getElementById('json-wrap');
+      var jsonEditor = document.getElementById('json-editor');
+      var pwForm = document.getElementById('pw-form');
+      var toastEl = document.getElementById('toast');
+
+      function getToken() { try { return localStorage.getItem(TOKEN_KEY) || ''; } catch (e) { return ''; } }
+      function clearSession() { try { localStorage.removeItem(TOKEN_KEY); localStorage.removeItem(SESSION_KEY); } catch (e) {} }
+      function esc(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+      function toast(msg, kind) {
+        toastEl.textContent = msg;
+        toastEl.className = 'text-[12.5px] min-h-[18px] ' + (kind === 'err' ? 'text-db-err' : (kind === 'warn' ? 'text-db-warn' : 'text-db-ok'));
+      }
+
+      async function api(url, opts) {
+        opts = opts || {};
+        var headers = Object.assign({ 'Content-Type': 'application/json' }, opts.headers || {});
+        var tok = getToken();
+        if (tok) headers.Authorization = 'Bearer ' + tok;
+        var res = await fetch(url, Object.assign({}, opts, { headers: headers, cache: 'no-store' }));
+        var data = await res.json().catch(function () { return {}; });
+        if (!res.ok) {
+          var e = new Error(data.error || ('HTTP ' + res.status));
+          e.status = res.status;
+          if (res.status === 401 && url.indexOf('/api/admin') === 0) { clearSession(); showAuth(); }
+          throw e;
+        }
+        return data;
+      }
+
+      function showAuth() {
+        authScreen.hidden = false;
+        consoleApp.hidden = true;
+      }
+
+      function showConsole(sess) {
+        authScreen.hidden = true;
+        consoleApp.hidden = false;
+        document.getElementById('hdr-email').textContent = sess.email || 'Admin';
+        document.getElementById('side-jti').textContent = String(sess.jti || '').slice(0, 14) + '…';
+        document.getElementById('side-exp').textContent = sess.expiresAt ? new Date(sess.expiresAt).toLocaleString('en-IN') : '';
+        loadOverview();
+      }
+
+      function highlightSidebar(col) {
+        document.querySelectorAll('.nav-col').forEach(function (b) {
+          var on = b.getAttribute('data-col') === col;
+          b.className = on
+            ? 'nav-col flex items-center justify-between px-3 py-2 rounded-lg text-[13px] font-medium bg-db-accent-dim text-db-accent border border-db-accent/40 cursor-pointer'
+            : 'nav-col flex items-center justify-between px-3 py-2 rounded-lg text-[13px] text-db-muted hover:text-db-text hover:bg-db-card cursor-pointer';
+        });
+      }
+
+      function updateCounts(counts) {
+        Object.keys(counts || {}).forEach(function (k) {
+          var el = document.getElementById('cnt-' + k);
+          if (el) el.textContent = String(counts[k].count);
+        });
+      }
+
+      async function loadOverview() {
+        activeCol = 'overview';
+        highlightSidebar('overview');
+        document.getElementById('view-title').textContent = 'Database Overview';
+        document.getElementById('view-badge').classList.add('hidden');
+        document.getElementById('view-meta').textContent = 'Private Vercel Blob database collections & live record counts.';
+        document.getElementById('mode-switch').hidden = true;
+        document.getElementById('btn-reveal').hidden = true;
+        document.getElementById('btn-export').hidden = true;
+        document.getElementById('btn-add').hidden = true;
+        document.getElementById('btn-save').hidden = true;
+        jsonWrap.hidden = true;
+        pwForm.hidden = true;
+        viewBody.hidden = false;
+
+        try {
+          var ov = await api('/api/admin?collection=overview');
+          updateCounts(ov.counts);
+          var desc = {
+            pricing: 'Services, rates (INR), turnaround times & retainers synced live to clients',
+            samples: 'Portfolio sample image URLs, slot keys & alt text synced to client pages',
+            orders: 'Client bookings, deposit paid amounts & order status',
+            payments: 'UPI & Razorpay receipts and payment confirmations',
+            reviews: 'Verified client reviews synced from client portal',
+            api_keys: 'Masked server API keys, Razorpay, WhatsApp & studio contact settings',
+            sessions: 'Active/revoked HS256 JWT tokens & admin password management'
+          };
+          viewBody.innerHTML = '<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">' +
+            Object.keys(desc).map(function (name) {
+              var c = (ov.counts && ov.counts[name]) || { count: 0, updatedAt: null };
+              return '<button type="button" data-open-col="' + name + '" class="text-left rounded-2xl border border-db-border bg-db-panel hover:border-db-accent p-5 flex flex-col gap-2 transition-colors cursor-pointer">' +
+                '<div class="flex items-center justify-between"><span class="font-mono text-[13px] font-semibold text-db-accent">' + name + '</span><span class="px-2 py-0.5 rounded-full bg-db-card border border-db-border font-mono text-[11px] text-db-text">' + c.count + ' rows</span></div>' +
+                '<p class="text-[12.5px] text-db-muted leading-relaxed">' + desc[name] + '</p>' +
+                '<span class="text-[11px] text-db-muted/70 mt-auto pt-2 border-t border-db-border/50">Updated: ' + (c.updatedAt ? new Date(c.updatedAt).toLocaleString('en-IN') : '—') + '</span></button>';
+            }).join('') + '</div>';
+        } catch (err) {
+          toast(err.message, 'err');
+        }
+      }
+
+      async function loadCol(col) {
+        if (col === 'overview') return loadOverview();
+        activeCol = col;
+        highlightSidebar(col);
+        document.getElementById('view-title').textContent = col;
+        var badge = document.getElementById('view-badge');
+        badge.textContent = 'db/' + col + '.json';
+        badge.classList.remove('hidden');
+        document.getElementById('view-meta').textContent = 'Loading records...';
+        document.getElementById('mode-switch').hidden = (col === 'sessions');
+        document.getElementById('btn-reveal').hidden = (col !== 'api_keys');
+        document.getElementById('btn-export').hidden = false;
+        document.getElementById('btn-add').hidden = (col === 'sessions' || col === 'api_keys');
+        document.getElementById('btn-save').hidden = (col === 'sessions');
+        pwForm.hidden = (col !== 'sessions');
+
+        try {
+          var doc = await api('/api/admin?collection=' + encodeURIComponent(col) + (col === 'api_keys' && revealSecrets ? '&reveal=1' : ''));
+          items = Array.isArray(doc.items) ? doc.items : [];
+          var el = document.getElementById('cnt-' + col);
+          if (el) el.textContent = String(items.length);
+          document.getElementById('view-meta').textContent = items.length + ' rows · Last modified ' + (doc.updatedAt ? new Date(doc.updatedAt).toLocaleString('en-IN') : 'just now');
+          jsonEditor.value = JSON.stringify(items, null, 2);
+          renderMode();
+        } catch (err) {
+          toast(err.message, 'err');
+        }
+      }
+
+      function renderMode() {
+        var isJson = (viewMode === 'json' && activeCol !== 'sessions');
+        viewBody.hidden = isJson;
+        jsonWrap.hidden = !isJson;
+        document.getElementById('mode-table').className = isJson ? 'px-3 py-1 rounded-md text-db-muted hover:text-db-text text-[11.5px] font-medium cursor-pointer' : 'px-3 py-1 rounded-md bg-db-accent text-db-bg text-[11.5px] font-semibold cursor-pointer';
+        document.getElementById('mode-json').className = isJson ? 'px-3 py-1 rounded-md bg-db-accent text-db-bg text-[11.5px] font-semibold cursor-pointer' : 'px-3 py-1 rounded-md text-db-muted hover:text-db-text text-[11.5px] font-medium cursor-pointer';
+        if (isJson) {
+          jsonEditor.value = JSON.stringify(items, null, 2);
+        } else {
+          renderTable();
+        }
+      }
+
+      function cellInput(idx, field, val, type, cls) {
+        return '<input data-idx="' + idx + '" data-field="' + field + '" type="' + (type || 'text') + '" value="' + esc(val) + '" class="h-9 px-2.5 rounded-lg bg-db-bg border border-db-border text-db-text text-[12.5px] focus:border-db-accent focus:ring-0 ' + (cls || 'w-full') + '">';
+      }
+
+      function renderTable() {
+        if (!items.length) {
+          viewBody.innerHTML = '<div class="rounded-2xl border border-dashed border-db-border p-12 text-center text-db-muted text-[13px]">Collection is empty. Click <strong>+ Insert Row</strong> to add a record.</div>';
+          return;
+        }
+        if (activeCol === 'pricing') {
+          viewBody.innerHTML = '<div class="rounded-2xl border border-db-border bg-db-panel overflow-x-auto"><table class="w-full min-w-[820px] text-left border-collapse"><thead><tr class="text-[11px] font-mono uppercase text-db-muted border-b border-db-border bg-db-card/70"><th class="py-2.5 px-3">track</th><th class="py-2.5 px-3">category</th><th class="py-2.5 px-3">name</th><th class="py-2.5 px-3 w-28">price (₹)</th><th class="py-2.5 px-3 w-24">unit</th><th class="py-2.5 px-3 w-28">turnaround</th><th class="w-10"></th></tr></thead><tbody class="divide-y divide-db-border/60">' +
+            items.map(function (it, i) {
+              return '<tr class="hover:bg-db-card/40"><td class="p-2 w-16">' + cellInput(i,'track',it.track || 1,'number','w-16 text-center font-mono') + '</td>' +
+                '<td class="p-2">' + cellInput(i,'category',it.category) + '</td>' +
+                '<td class="p-2">' + cellInput(i,'name',it.name) + '</td>' +
+                '<td class="p-2">' + cellInput(i,'price',it.price,'number','w-full font-mono tabular-nums') + '</td>' +
+                '<td class="p-2">' + cellInput(i,'unit',it.unit || '') + '</td>' +
+                '<td class="p-2">' + cellInput(i,'turnaround',it.turnaround || '') + '</td>' +
+                '<td class="p-2"><button type="button" data-del="' + i + '" class="w-8 h-8 rounded-lg text-db-muted hover:text-db-err hover:bg-db-err/10 cursor-pointer">&times;</button></td></tr>';
+            }).join('') + '</tbody></table></div>';
+          return;
+        }
+        if (activeCol === 'samples') {
+          viewBody.innerHTML = '<div class="grid grid-cols-1 md:grid-cols-2 gap-4">' +
+            items.map(function (it, i) {
+              var prev = /^https?:|^data:/.test(it.url || '') ? it.url : ('..' + (it.url || ''));
+              return '<div class="rounded-2xl border border-db-border bg-db-panel p-4 flex flex-col gap-2.5">' +
+                '<div class="flex items-start gap-3"><img src="' + esc(prev) + '" alt="' + esc(it.alt) + '" class="w-24 h-20 object-cover rounded-lg border border-db-border bg-db-card shrink-0">' +
+                '<div class="flex-1 flex flex-col gap-1.5">' + cellInput(i,'title',it.title) + cellInput(i,'category',it.category) + '</div>' +
+                '<button type="button" data-del="' + i + '" class="w-8 h-8 rounded-lg text-db-muted hover:text-db-err hover:bg-db-err/10 cursor-pointer">&times;</button></div>' +
+                '<label class="text-[10.5px] font-mono text-db-muted">slot' + cellInput(i,'slot',it.slot || '','text','w-full font-mono mt-0.5') + '</label>' +
+                '<label class="text-[10.5px] font-mono text-db-muted">url' + cellInput(i,'url',it.url || '','text','w-full font-mono mt-0.5') + '</label>' +
+                '<label class="text-[10.5px] font-mono text-db-muted">alt' + cellInput(i,'alt',it.alt || '','text','w-full mt-0.5') + '</label></div>';
+            }).join('') + '</div>';
+          return;
+        }
+        if (activeCol === 'api_keys') {
+          viewBody.innerHTML = '<div class="flex flex-col gap-3">' + items.map(function (it, i) {
+            return '<div class="rounded-xl border border-db-border bg-db-panel p-4 grid grid-cols-1 md:grid-cols-12 gap-3 items-center">' +
+              '<div class="md:col-span-4"><div class="text-[13px] font-semibold text-db-text">' + esc(it.label || it.id) + (it.secret ? ' <span class="ml-1.5 px-1.5 py-0.5 rounded bg-db-err/15 text-db-err font-mono text-[10px]">SECRET</span>' : '') + '</div><div class="text-[11.5px] text-db-muted mt-0.5">' + esc(it.note || '') + '</div></div>' +
+              '<div class="md:col-span-8">' + cellInput(i,'value',it.value || '','text','w-full font-mono text-[12px]') + '</div></div>';
+          }).join('') + '</div>';
+          return;
+        }
+        if (activeCol === 'sessions') {
+          viewBody.innerHTML = '<div class="rounded-2xl border border-db-border bg-db-panel overflow-x-auto"><table class="w-full min-w-[700px] text-left border-collapse"><thead><tr class="text-[11px] font-mono uppercase text-db-muted border-b border-db-border bg-db-card/70"><th class="py-2.5 px-3">jti</th><th class="py-2.5 px-3">email</th><th class="py-2.5 px-3">issued_at</th><th class="py-2.5 px-3">expires_at</th><th class="py-2.5 px-3">status</th><th class="py-2.5 px-3">action</th></tr></thead><tbody class="divide-y divide-db-border/60 text-[12.5px]">' +
+            items.map(function (s) {
+              var st = s.revoked ? '<span class="px-2 py-0.5 rounded-full bg-db-err/15 text-db-err text-[11px]">Revoked</span>' : '<span class="px-2 py-0.5 rounded-full bg-db-ok/15 text-db-ok text-[11px]">Active</span>';
+              var btn = s.revoked ? '' : '<button type="button" data-revoke="' + esc(s.jti) + '" class="px-2.5 py-1 rounded-lg border border-db-err/40 text-db-err text-[11px] hover:bg-db-err/10 cursor-pointer">Revoke</button>';
+              return '<tr><td class="p-3 font-mono text-[11.5px] text-db-accent">' + esc(String(s.jti || '').slice(0, 18)) + '…</td><td class="p-3">' + esc(s.email) + '</td><td class="p-3 text-db-muted">' + esc(s.issuedAt ? new Date(s.issuedAt).toLocaleString('en-IN') : '') + '</td><td class="p-3 text-db-muted">' + esc(s.expiresAt ? new Date(s.expiresAt).toLocaleString('en-IN') : '') + '</td><td class="p-3">' + st + '</td><td class="p-3">' + btn + '</td></tr>';
+            }).join('') + '</tbody></table></div>';
+          return;
+        }
+        viewBody.innerHTML = items.map(function (it, i) {
+          var keys = Object.keys(it).filter(function (k) { return k !== 'id' && k !== 'createdAt' && k !== 'updatedAt'; });
+          return '<div class="rounded-xl border border-db-border bg-db-panel p-4 flex flex-col gap-2.5">' +
+            '<div class="flex items-center justify-between"><span class="font-mono text-[12px] font-semibold text-db-accent">' + esc(it.id) + '</span><button type="button" data-del="' + i + '" class="text-[12px] text-db-muted hover:text-db-err cursor-pointer">Delete</button></div>' +
+            '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">' +
+            keys.map(function (k) { return '<label class="flex flex-col gap-1 text-[10.5px] font-mono text-db-muted">' + esc(k) + cellInput(i, k, it[k], typeof it[k] === 'number' ? 'number' : 'text') + '</label>'; }).join('') +
+            '</div></div>';
+        }).join('');
+      }
+
+      // Events
+      document.getElementById('sidebar-toggle').addEventListener('click', function () {
+        sidebar.classList.toggle('-translate-x-full');
+      });
+
+      document.querySelectorAll('.nav-col').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          revealSecrets = false;
+          document.getElementById('btn-reveal').textContent = 'Reveal Secrets';
+          sidebar.classList.add('-translate-x-full');
+          loadCol(btn.getAttribute('data-col'));
+        });
+      });
+
+      viewBody.addEventListener('click', async function (e) {
+        var openCol = e.target.closest('[data-open-col]');
+        if (openCol) return loadCol(openCol.getAttribute('data-open-col'));
+        var delBtn = e.target.closest('[data-del]');
+        if (delBtn) {
+          items.splice(Number(delBtn.getAttribute('data-del')), 1);
+          renderTable();
+          toast('Row removed locally — click "Commit Changes" to persist.', 'warn');
+          return;
+        }
+        var revBtn = e.target.closest('[data-revoke]');
+        if (revBtn) {
+          var jti = revBtn.getAttribute('data-revoke');
+          await api('/api/admin?collection=sessions&id=' + encodeURIComponent(jti), { method: 'DELETE' });
+          toast('Revoked JWT session ' + jti.slice(0, 10) + '…', 'ok');
+          loadCol('sessions');
+        }
+      });
+
+      viewBody.addEventListener('input', function (e) {
+        var idx = e.target.getAttribute('data-idx'), field = e.target.getAttribute('data-field');
+        if (idx === null || !field) return;
+        items[Number(idx)][field] = e.target.type === 'number' ? Number(e.target.value || 0) : e.target.value;
+      });
+
+      document.getElementById('mode-table').addEventListener('click', function () {
+        if (viewMode === 'json') {
+          try { items = JSON.parse(jsonEditor.value); } catch (err) { return toast('Invalid JSON: ' + err.message, 'err'); }
+        }
+        viewMode = 'table'; renderMode();
+      });
+      document.getElementById('mode-json').addEventListener('click', function () { viewMode = 'json'; renderMode(); });
+      document.getElementById('btn-format-json').addEventListener('click', function () {
+        try { jsonEditor.value = JSON.stringify(JSON.parse(jsonEditor.value), null, 2); toast('JSON formatted.', 'ok'); }
+        catch (err) { toast('Invalid JSON: ' + err.message, 'err'); }
+      });
+
+      document.getElementById('btn-reveal').addEventListener('click', function () {
+        revealSecrets = !revealSecrets;
+        this.textContent = revealSecrets ? 'Hide Secrets' : 'Reveal Secrets';
+        loadCol('api_keys');
+      });
+
+      document.getElementById('btn-refresh').addEventListener('click', function () { loadCol(activeCol); });
+
+      document.getElementById('btn-export').addEventListener('click', function () {
+        var blob = new Blob([JSON.stringify(items, null, 2)], { type: 'application/json' });
+        var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = activeCol + '.json'; a.click();
+      });
+
+      document.getElementById('btn-add').addEventListener('click', function () {
+        var tpl = {
+          pricing:  { id: 'svc-' + Date.now(), track: 1, category: 'New Service', name: 'Custom Package', price: 1500, unit: '', turnaround: '48 hours' },
+          samples:  { id: 'img-' + Date.now(), slot: 'custom-slot', title: 'New Sample', category: 'Wedding Album', url: '/assets/samples/wedding-album-flatlay.jpg', alt: 'Sample image' },
+          orders:   { id: 'LC-' + Math.floor(2100 + Math.random() * 800), client: 'New Client', phone: '', email: '', service: 'Wedding Album', total: 6500, depositPaid: 0, status: 'Pending Deposit' },
+          payments: { id: 'RCPT-' + Math.floor(2100 + Math.random() * 800), orderId: '', client: 'New Client', method: 'UPI', amount: 3250, status: 'Paid' },
+          reviews:  { id: 'rev-' + Date.now(), name: 'Client Name', category: 'Wedding Album', rating: 5, comment: 'Great work!' }
+        };
+        items.unshift(tpl[activeCol] || { id: 'row-' + Date.now(), name: 'New Record' });
+        renderMode();
+        toast('New row added — edit and click "Commit Changes".', 'warn');
+      });
+
+      document.getElementById('btn-save').addEventListener('click', async function () {
+        if (viewMode === 'json') {
+          try {
+            var parsed = JSON.parse(jsonEditor.value);
+            if (!Array.isArray(parsed)) return toast('JSON root must be an array [...]', 'err');
+            items = parsed;
+          } catch (err) {
+            return toast('Invalid JSON: ' + err.message, 'err');
+          }
+        }
+        try {
+          var res = await api('/api/admin?collection=' + encodeURIComponent(activeCol), { method: 'PUT', body: JSON.stringify({ items: items }) });
+          toast('Committed ' + res.count + ' rows to db/' + activeCol + '.json!', 'ok');
+          loadCol(activeCol);
+        } catch (err) { toast(err.message, 'err'); }
+      });
+
+      pwForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        try {
+          await api('/api/auth?action=change-password', { method: 'POST', body: JSON.stringify({ currentPassword: document.getElementById('pw-cur').value, newPassword: document.getElementById('pw-new').value }) });
+          document.getElementById('pw-cur').value = ''; document.getElementById('pw-new').value = '';
+          toast('Admin password updated securely.', 'ok');
+        } catch (err) { toast(err.message, 'err'); }
+      });
+
+      document.getElementById('db-login-form').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var errEl = document.getElementById('db-login-err'), btn = document.getElementById('db-login-btn');
+        errEl.textContent = ''; btn.disabled = true; btn.textContent = 'Authenticating...';
+        try {
+          var sess = await api('/api/auth?action=login', { method: 'POST', body: JSON.stringify({ email: document.getElementById('db-email').value.trim(), password: document.getElementById('db-password').value }) });
+          localStorage.setItem(TOKEN_KEY, sess.token);
+          localStorage.setItem(SESSION_KEY, JSON.stringify(sess));
+          document.getElementById('db-password').value = '';
+          showConsole(sess);
+        } catch (err) { errEl.textContent = err.message || 'Authentication failed.'; }
+        finally { btn.disabled = false; btn.textContent = 'Connect & Issue JWT Token'; }
+      });
+
+      document.getElementById('copy-jwt-btn').addEventListener('click', function () {
+        var t = getToken();
+        if (t && navigator.clipboard) navigator.clipboard.writeText(t).then(function () { toast('JWT copied to clipboard.', 'ok'); });
+      });
+
+      document.getElementById('logout-btn').addEventListener('click', async function () {
+        try { await api('/api/auth?action=logout', { method: 'POST' }); } catch (e) {}
+        clearSession(); showAuth();
+      });
+
+      // Boot
+      if (getToken()) {
+        api('/api/auth?action=me').then(showConsole).catch(showAuth);
+      } else {
+        showAuth();
+      }
+    })();
+  </script>
+</body></html>

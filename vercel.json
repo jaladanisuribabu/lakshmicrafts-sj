@@ -20,6 +20,9 @@
     { "source": "/support", "destination": "/screens/client-settings/ClientSettings.html#support", "permanent": false },
     { "source": "/admin", "destination": "/screens/admin-dashboard/AdminDashboard.html", "permanent": false },
     { "source": "/admin-pricing", "destination": "/screens/admin-pricing/AdminPricing.html", "permanent": false },
+    { "source": "/db", "destination": "/db-console/index.html", "permanent": false },
+    { "source": "/database", "destination": "/db-console/index.html", "permanent": false },
+    { "source": "/console", "destination": "/db-console/index.html", "permanent": false },
     { "source": "/hero", "destination": "/hero-standalone/index.html", "permanent": false }
   ],
   "headers": [
