@@ -1,4 +1,4 @@
-/* lakshmicrafts.sj — Unified Navigation Enhancer, All-Pages Directory & localStorage State Bridge
+/* lakshmicrafts.sj — Clean Client Navigation Enhancer, Live Cart/Auth Sync & Owner Quick Switcher (Alt+G)
  * Does NOT modify any page's 3D canvas effects, .card-3d transforms, Tailwind config,
  * typography, colors, or existing inline scripts.
  */
@@ -10,7 +10,7 @@
   var SCREENS = {
     client: [
       { key: 'studio-home', name: 'Studio Home (3D Hero)', d: '../studio-home/StudioHome.html', m: '../studio-home-mobile/StudioHomeMobile.html' },
-      { key: 'editing-showcase', name: 'Wedding & Editing Showcase', d: '../editing-showcase/EditingShowcase.html', m: '../editing-showcase-mobile/EditingShowcaseMobile.html' },
+      { key: 'editing-showcase', name: 'Our Work & Showcase', d: '../editing-showcase/EditingShowcase.html', m: '../editing-showcase-mobile/EditingShowcaseMobile.html' },
       { key: 'services-pricing', name: 'Services & INR Pricing', d: '../services-pricing/ServicesPricing.html', m: '../services-pricing-mobile/ServicesPricingMobile.html' },
       { key: 'order-proofing', name: 'Order & Client Proofing', d: '../order-proofing/OrderProofing.html', m: '../order-proofing-mobile/OrderProofingMobile.html' },
       { key: 'auth-portal', name: 'Client Login & Sign Up (OTP)', d: '../auth-portal/AuthPortal.html', m: '../auth-portal-mobile/AuthPortalMobile.html' },
@@ -32,6 +32,7 @@
   var ALL = SCREENS.client.concat(SCREENS.admin);
   var path = (window.location.pathname || '').replace(/\\/g, '/');
   var isMobilePage = /-mobile\//i.test(path);
+  var isAdminPage = /\/admin-/i.test(path);
   var currentScreen = null;
   ALL.forEach(function (s) {
     if (path.indexOf('/' + s.key + '/') !== -1 || path.indexOf('/' + s.key + '-mobile/') !== -1) {
@@ -68,7 +69,6 @@
     getLastCart: function () { return readStore('lc_cart_state', null); }
   };
 
-  // Enhance unified header links with live auth name & cart badge
   function syncHeaderBadges() {
     var user = window.LCStudioStore.getUser();
     var cart = window.LCStudioStore.getLastCart();
@@ -97,7 +97,6 @@
     });
   }
 
-  // Wire responsive hamburger menu toggle on desktop headers when viewed on narrow screens
   function wireMobileMenuToggle() {
     var toggle = document.getElementById('lc-hdr-menu-btn');
     var drawer = document.getElementById('lc-hdr-mobile-drawer');
@@ -114,7 +113,6 @@
     });
   }
 
-  // Capture Auth sign-in/sign-up & Razorpay/UPI payment completion safely
   function wireStateListeners() {
     var signupForm = document.getElementById('panel-signup');
     if (signupForm) {
@@ -171,7 +169,7 @@
               status: 'Paid',
               paidAt: new Date().toISOString()
             });
-            showToast('Payment saved · ' + receiptId + ' logged to Studio Store');
+            showToast('Payment saved · ' + receiptId + ' — receipt sent on WhatsApp & Email');
           }
         }, 80);
       });
@@ -201,7 +199,7 @@
     }
   }
 
-  // ---- Scoped Styles for Floating Switcher & Scrollbar-free Mobile Strip ----
+  // ---- Scoped Styles ----
   var style = document.createElement('style');
   style.textContent = [
     '.lc-no-scrollbar::-webkit-scrollbar{display:none}',
@@ -242,12 +240,18 @@
   }
 
   var viewMode = isMobilePage ? 'm' : 'd';
-  var btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'lc-dock-btn' + (isMobilePage ? ' is-mobile' : '');
-  btn.setAttribute('aria-label', 'Open all studio pages');
-  btn.title = 'Browse all 30 screens (Alt+G)';
-  btn.innerHTML = '<span class="lc-dock-dot" aria-hidden="true"></span><span>All Pages</span>';
+
+  // Floating switcher button is shown ONLY on Admin pages so client-facing pages stay clean.
+  // Owner can still open the switcher on ANY page anytime via Alt + G.
+  var btn = null;
+  if (isAdminPage) {
+    btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'lc-dock-btn' + (isMobilePage ? ' is-mobile' : '');
+    btn.setAttribute('aria-label', 'Open all studio pages');
+    btn.title = 'Browse all 30 screens (Alt+G)';
+    btn.innerHTML = '<span class="lc-dock-dot" aria-hidden="true"></span><span>All Pages</span>';
+  }
 
   var backdrop = document.createElement('div');
   backdrop.className = 'lc-dock-backdrop';
@@ -281,8 +285,8 @@
     panel.innerHTML =
       '<div class="lc-dock-head">' +
         '<div>' +
-          '<h2 class="lc-dock-title">lakshmicrafts.sj — All 30 Screens</h2>' +
-          '<p class="lc-dock-sub">Jump directly to any client or admin screen. Shortcut: <strong>Alt + G</strong></p>' +
+          '<h2 class="lc-dock-title">lakshmicrafts.sj — Studio Directory</h2>' +
+          '<p class="lc-dock-sub">Owner quick switcher across all 30 screens. Shortcut: <strong>Alt + G</strong></p>' +
         '</div>' +
         '<button type="button" class="lc-dock-close" id="lc-dock-close" aria-label="Close directory">&times;</button>' +
       '</div>' +
@@ -316,7 +320,7 @@
   function open() { renderPanel(); backdrop.hidden = false; }
   function close() { backdrop.hidden = true; }
 
-  btn.addEventListener('click', open);
+  if (btn) btn.addEventListener('click', open);
   backdrop.addEventListener('click', function (e) { if (e.target === backdrop) close(); });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && !backdrop.hidden) close();
@@ -327,7 +331,7 @@
   });
 
   function mount() {
-    document.body.appendChild(btn);
+    if (btn) document.body.appendChild(btn);
     document.body.appendChild(backdrop);
     wireMobileMenuToggle();
     wireStateListeners();

@@ -133,56 +133,69 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- Top Navigation Shell -->
     <header class="sticky top-0 z-30 border-b border-outline-variant bg-background/95 backdrop-blur-md">
-      <div class="max-w-7xl mx-auto px-4 lg:px-8 py-3.5 lg:py-4 flex items-center justify-between gap-3 lg:gap-6">
+      <div class="max-w-7xl mx-auto px-4 lg:px-8 py-3.5 lg:py-4 flex items-center justify-between gap-4 lg:gap-6">
         <a href="../studio-home/StudioHome.html" class="inline-flex items-center gap-2.5 text-on-surface hover:opacity-85 transition-opacity duration-state-change shrink-0">
           <svg class="w-4 h-4 text-on-surface shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5C12.7 7.6 16.4 11.3 22.5 12C16.4 12.7 12.7 16.4 12 22.5C11.3 16.4 7.6 12.7 1.5 12C7.6 11.3 11.3 7.6 12 1.5Z"></path></svg>
           <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">lakshmicrafts.sj</span>
         </a>
 
-        <nav class="hidden xl:flex items-center gap-5" aria-label="Primary Navigation">
-          <a href="../studio-home/StudioHome.html" class="inline-flex items-center gap-1 font-label text-label-md lg:text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap"><span>Home</span></a>
-          <a href="../editing-showcase/EditingShowcase.html" class="inline-flex items-center gap-1 font-label text-label-md lg:text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap"><span>Showcase</span></a>
-          <a href="../services-pricing/ServicesPricing.html" aria-current="page" class="inline-flex items-center gap-1.5 font-label text-label-md lg:text-label-lg text-on-surface whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-ember" aria-hidden="true"></span><span>Pricing</span></a>
-          <a href="../order-proofing/OrderProofing.html" class="inline-flex items-center gap-1 font-label text-label-md lg:text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap"><span>Proofing</span></a>
-          <a href="../client-reviews/ClientReviews.html" class="inline-flex items-center gap-1 font-label text-label-md lg:text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap"><span>Reviews</span></a>
-          <a href="../order-cart/OrderCart.html" class="inline-flex items-center gap-1 font-label text-label-md lg:text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap"><span>Cart</span><span data-lc-cart-badge hidden class="ml-0.5 px-1.5 py-0.5 rounded-full bg-ember text-on-ember text-[10px] font-semibold leading-none"></span></a>
-          <a href="../payments/Payments.html" class="inline-flex items-center gap-1 font-label text-label-md lg:text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap"><span>Payments</span></a>
+        <nav class="hidden lg:flex items-center gap-7" aria-label="Primary Navigation">
+          <a href="../studio-home/StudioHome.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">Home</a>
+          <a href="../editing-showcase/EditingShowcase.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">Our Work</a>
+          <a href="../services-pricing/ServicesPricing.html" aria-current="page" class="inline-flex items-center gap-1.5 font-label text-label-lg text-on-surface whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-ember" aria-hidden="true"></span><span>Pricing</span></a>
+          <a href="../client-reviews/ClientReviews.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">Reviews</a>
+          <a href="../order-proofing/OrderProofing.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">My Proofs</a>
         </nav>
 
         <div class="flex items-center gap-2 lg:gap-2.5 shrink-0">
+          <a href="../order-cart/OrderCart.html" aria-label="Order Cart" class="relative inline-flex items-center justify-center gap-1.5 h-9 lg:h-10 px-3 lg:px-3.5 rounded-full border font-label text-label-md transition-colors duration-state-change whitespace-nowrap border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-ember bg-surface-container-low">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">shopping_bag</span>
+            <span class="hidden sm:inline">Cart</span>
+            <span data-lc-cart-badge hidden class="px-1.5 py-0.5 rounded-full bg-ember text-on-ember text-[10px] font-semibold leading-none"></span>
+          </a>
           <a href="../auth-portal/AuthPortal.html" class="hidden sm:inline-flex items-center gap-1.5 h-9 lg:h-10 px-3.5 rounded-full border font-label text-label-md transition-colors duration-state-change whitespace-nowrap border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-ember bg-surface-container-low">
             <span class="material-symbols-outlined text-[16px]" aria-hidden="true">person</span>
             <span data-lc-auth-label>Sign In</span>
           </a>
-          <a href="../admin-dashboard/AdminDashboard.html" title="Studio Admin Suite" class="hidden md:inline-flex items-center gap-1 h-9 lg:h-10 px-3 rounded-full border border-outline-variant bg-surface-container-low text-on-surface-variant hover:text-ember hover:border-ember font-label text-label-md transition-colors duration-state-change whitespace-nowrap">
-            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">admin_panel_settings</span>
-            <span>Admin</span>
-          </a>
-          <a href="../order-cart/OrderCart.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-1.5 h-9 lg:h-10 px-4 lg:px-5 rounded-full bg-primary text-on-primary font-label text-label-md lg:text-label-lg shrink-0 whitespace-nowrap transition-transform duration-state-change ease-state-change hover:-translate-y-0.5">
-            <span>Order Cart</span>
+          <a href="../order-proofing/OrderProofing.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-1.5 h-9 lg:h-10 px-4 lg:px-5 rounded-full bg-primary text-on-primary font-label text-label-md lg:text-label-lg shrink-0 whitespace-nowrap transition-transform duration-state-change ease-state-change hover:-translate-y-0.5">
+            <span>Book a Package</span>
             <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
           </a>
-          <button id="lc-hdr-menu-btn" type="button" aria-expanded="false" aria-controls="lc-hdr-mobile-drawer" aria-label="Toggle navigation menu" class="xl:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border border-outline-variant bg-surface-container-low text-on-surface hover:border-ember transition-colors">
+          <button id="lc-hdr-menu-btn" type="button" aria-expanded="false" aria-controls="lc-hdr-mobile-drawer" aria-label="Toggle navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border border-outline-variant bg-surface-container-low text-on-surface hover:border-ember transition-colors">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu</span>
           </button>
         </div>
       </div>
-      <div id="lc-hdr-mobile-drawer" hidden class="xl:hidden border-t border-outline-variant bg-surface-container-lowest/98 px-4 py-4">
+      <div id="lc-hdr-mobile-drawer" hidden class="lg:hidden border-t border-outline-variant bg-surface-container-lowest/98 px-4 py-4">
         <div class="max-w-7xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-2">
           <a href="../studio-home/StudioHome.html" class="px-3.5 py-2.5 rounded-xl border font-label text-label-md transition-colors border-outline-variant bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:border-ember">Home</a>
-          <a href="../editing-showcase/EditingShowcase.html" class="px-3.5 py-2.5 rounded-xl border font-label text-label-md transition-colors border-outline-variant bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:border-ember">Showcase</a>
+          <a href="../editing-showcase/EditingShowcase.html" class="px-3.5 py-2.5 rounded-xl border font-label text-label-md transition-colors border-outline-variant bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:border-ember">Our Work</a>
           <a href="../services-pricing/ServicesPricing.html" class="px-3.5 py-2.5 rounded-xl border font-label text-label-md transition-colors border-ember bg-surface-container text-on-surface">Pricing</a>
-          <a href="../order-proofing/OrderProofing.html" class="px-3.5 py-2.5 rounded-xl border font-label text-label-md transition-colors border-outline-variant bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:border-ember">Proofing</a>
           <a href="../client-reviews/ClientReviews.html" class="px-3.5 py-2.5 rounded-xl border font-label text-label-md transition-colors border-outline-variant bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:border-ember">Reviews</a>
-          <a href="../order-cart/OrderCart.html" class="px-3.5 py-2.5 rounded-xl border font-label text-label-md transition-colors border-outline-variant bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:border-ember">Cart</a>
-          <a href="../payments/Payments.html" class="px-3.5 py-2.5 rounded-xl border font-label text-label-md transition-colors border-outline-variant bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:border-ember">Payments</a>
+          <a href="../order-proofing/OrderProofing.html" class="px-3.5 py-2.5 rounded-xl border font-label text-label-md transition-colors border-outline-variant bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:border-ember">My Proofs</a>
+          <a href="../order-cart/OrderCart.html" class="px-3.5 py-2.5 rounded-xl border border-outline-variant bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:border-ember font-label text-label-md transition-colors">Order Cart</a>
+          <a href="../payments/Payments.html" class="px-3.5 py-2.5 rounded-xl border border-outline-variant bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:border-ember font-label text-label-md transition-colors">Payments (UPI)</a>
           <a href="../auth-portal/AuthPortal.html" class="px-3.5 py-2.5 rounded-xl border border-outline-variant bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:border-ember font-label text-label-md transition-colors">Sign In / OTP</a>
-          <a href="../admin-dashboard/AdminDashboard.html" class="px-3.5 py-2.5 rounded-xl border border-outline-variant bg-surface-container-low text-ember hover:border-ember font-label text-label-md transition-colors">Admin Suite</a>
         </div>
       </div>
     </header>
 
     <main class="flex-1 max-w-7xl mx-auto px-5 lg:px-8 py-10 lg:py-12 w-full flex flex-col gap-10">
+    <!-- LC_STEP_STRIP_START -->
+    <div class="w-full">
+      <div class="rounded-2xl border border-outline-variant bg-surface-container-low/80 px-3.5 py-2.5 flex items-center gap-2 overflow-x-auto lc-no-scrollbar" role="navigation" aria-label="Booking progress">
+        <span class="hidden md:inline font-label text-[11px] uppercase tracking-wider text-outline pr-2 shrink-0">Booking Flow</span>
+        <a href="../services-pricing/ServicesPricing.html" aria-current="step" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-ember text-on-ember font-label text-label-sm whitespace-nowrap shrink-0"><span>1. Choose Service</span></a>
+        <span class="hidden sm:inline text-outline-variant" aria-hidden="true">&rarr;</span>
+        <a href="../order-proofing/OrderProofing.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-sm whitespace-nowrap shrink-0 hover:text-on-surface hover:border-ember transition-colors"><span>2. Brief & Proofs</span></a>
+        <span class="hidden sm:inline text-outline-variant" aria-hidden="true">&rarr;</span>
+        <a href="../order-cart/OrderCart.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-sm whitespace-nowrap shrink-0 hover:text-on-surface hover:border-ember transition-colors"><span>3. Order Cart</span></a>
+        <span class="hidden sm:inline text-outline-variant" aria-hidden="true">&rarr;</span>
+        <a href="../payments/Payments.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-sm whitespace-nowrap shrink-0 hover:text-on-surface hover:border-ember transition-colors"><span>4. UPI Payment</span></a>
+      </div>
+    </div>
+    <!-- LC_STEP_STRIP_END -->
+
 
       <!-- Rate Card Header & Commercial Terms Summary -->
       <section id="stage-3d-header" class="relative overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-low p-6 lg:p-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6 lg:gap-8">
@@ -378,10 +391,26 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </section>
 
+    
+<!-- LC_NEXT_START -->
+      <section class="w-full pt-2" aria-label="Next step">
+        <div class="rounded-2xl border border-ember/45 bg-surface-container p-5 lg:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <span class="font-label text-label-sm uppercase tracking-wider text-ember">Step 1 Complete?</span>
+            <h2 class="font-headline text-headline-sm lg:text-headline-md text-on-surface">Next: Share your brief or review live proofs.</h2>
+            <p class="font-body text-body-sm text-on-surface-variant max-w-2xl">Tell us your timeline, upload references, or inspect sample spreads before placing your deposit.</p>
+          </div>
+          <a href="../order-proofing/OrderProofing.html" class="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-full bg-primary text-on-primary font-label text-label-lg whitespace-nowrap shrink-0 hover:-translate-y-0.5 transition-transform">
+            <span>Continue to Brief & Proofs</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </section>
+      <!-- LC_NEXT_END -->
     </main>
 
     <!-- Shared Footer Shell -->
-    <footer class="relative z-10 border-t border-outline-variant bg-background mt-12">
+    <footer class="relative z-10 border-t border-outline-variant bg-background mt-10">
       <div class="max-w-7xl mx-auto px-5 lg:px-8 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
         <div class="flex flex-col gap-3">
           <a href="../studio-home/StudioHome.html" class="inline-flex items-center gap-2.5 text-on-surface w-fit">
@@ -389,46 +418,41 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="font-headline text-headline-sm text-on-surface">lakshmicrafts.sj</span>
           </a>
           <p class="font-body text-body-sm text-on-surface-variant max-w-xs">
-            Boutique Indian visual design &amp; editing studio for heirloom wedding albums, retouching, brand posters, and creative retainers.
+            Heirloom wedding album design, portrait &amp; product retouching, campaign posters, and monthly creative retainers — priced clearly in INR.
           </p>
-          <div class="flex flex-wrap gap-2 pt-1">
-            <a href="../services-pricing-mobile/ServicesPricingMobile.html" class="px-3 py-1.5 rounded-full border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface-variant hover:text-on-surface hover:border-ember transition-colors">Mobile View</a>
-            <a href="../../index.html?directory=1" class="px-3 py-1.5 rounded-full border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface-variant hover:text-on-surface hover:border-ember transition-colors">All 30 Pages</a>
-          </div>
         </div>
 
         <div class="flex flex-col gap-2.5">
-          <h3 class="font-label text-label-sm uppercase tracking-wider text-ember">Studio</h3>
-          <a href="../studio-home/StudioHome.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors w-fit">Studio Home (3D Hero)</a>
-          <a href="../editing-showcase/EditingShowcase.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors w-fit">Wedding &amp; Editing Showcase</a>
+          <h3 class="font-label text-label-sm uppercase tracking-wider text-ember">Explore</h3>
+          <a href="../studio-home/StudioHome.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors w-fit">Home</a>
+          <a href="../editing-showcase/EditingShowcase.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors w-fit">Our Work &amp; Showcase</a>
           <a href="../services-pricing/ServicesPricing.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors w-fit">Services &amp; INR Pricing</a>
           <a href="../client-reviews/ClientReviews.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors w-fit">Client Reviews &amp; Instagram</a>
-          <a href="../../hero-standalone/index.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors w-fit">Standalone Ember Hero</a>
         </div>
 
         <div class="flex flex-col gap-2.5">
-          <h3 class="font-label text-label-sm uppercase tracking-wider text-ember">Client Portal</h3>
-          <a href="../order-proofing/OrderProofing.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors w-fit">Order &amp; Client Proofing</a>
-          <a href="../order-cart/OrderCart.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors w-fit">Order Cart</a>
-          <a href="../payments/Payments.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors w-fit">Razorpay &amp; UPI Payments</a>
-          <a href="../auth-portal/AuthPortal.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors w-fit">Sign In / Register (OTP)</a>
+          <h3 class="font-label text-label-sm uppercase tracking-wider text-ember">How to Order</h3>
+          <a href="../services-pricing/ServicesPricing.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors w-fit">1. Choose a Package</a>
+          <a href="../order-proofing/OrderProofing.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors w-fit">2. Share Brief &amp; Review Proof</a>
+          <a href="../order-cart/OrderCart.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors w-fit">3. Check Order Cart</a>
+          <a href="../payments/Payments.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors w-fit">4. Pay via UPI or Razorpay</a>
         </div>
 
         <div class="flex flex-col gap-2.5">
-          <h3 class="font-label text-label-sm uppercase tracking-wider text-ember">Studio Admin</h3>
-          <a href="../admin-dashboard/AdminDashboard.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors w-fit">Admin Overview</a>
-          <a href="../admin-orders/AdminOrders.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors w-fit">Orders Queue</a>
-          <a href="../admin-workflow/AdminWorkflow.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors w-fit">Workflow Pipeline</a>
-          <a href="../admin-clients/AdminClients.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors w-fit">Clients Data Storage</a>
-          <a href="../admin-crm/AdminCrm.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors w-fit">Admin CRM &amp; Leads</a>
-          <a href="../admin-database/AdminDatabase.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors w-fit">Studio Database</a>
-          <a href="../admin-whatsapp/AdminWhatsapp.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors w-fit">WhatsApp Integration</a>
+          <h3 class="font-label text-label-sm uppercase tracking-wider text-ember">Client Account &amp; Trust</h3>
+          <a href="../auth-portal/AuthPortal.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors w-fit">Sign In / Create Account (OTP)</a>
+          <span class="font-body text-body-sm text-outline">48-hour first rough proof</span>
+          <span class="font-body text-body-sm text-outline">Zero-fee UPI &middot; Razorpay secured</span>
+          <span class="font-body text-body-sm text-outline">Instant WhatsApp &amp; Email receipts</span>
         </div>
       </div>
       <div class="border-t border-outline-variant/60">
         <div class="max-w-7xl mx-auto px-5 lg:px-8 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
           <span class="font-body text-body-sm text-on-surface-variant">&copy; 2026 lakshmicrafts.sj &mdash; Crafted in the Darkroom.</span>
-          <span class="font-body text-body-sm text-outline">Shortcut: Press <strong class="text-on-surface-variant">Alt + G</strong> to jump anywhere</span>
+          <div class="flex items-center gap-5">
+            <a href="../services-pricing-mobile/ServicesPricingMobile.html" class="font-body text-body-sm text-outline hover:text-on-surface transition-colors">Mobile View</a>
+            <a href="../admin-dashboard/AdminDashboard.html" class="font-body text-body-sm text-outline hover:text-ember transition-colors">Staff Portal</a>
+          </div>
         </div>
       </div>
     </footer>
