@@ -121,6 +121,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 110, 53, 0.16), transparent 65%);
     }
     .card-3d:hover::after { opacity: 1; }
+  .lc-no-scrollbar::-webkit-scrollbar{display:none!important;height:0!important;width:0!important}
   </style>
 </head>
 <body class="bg-background text-on-background font-body antialiased">
@@ -142,7 +143,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </div>
       <nav aria-label="Admin Studio Procedure Navigation" class="w-full border-b-[3px] border-ember bg-[#160706] pt-1.5">
-        <div class="px-2 flex items-end gap-1 overflow-x-auto lc-no-scrollbar">
+        <div class="px-2 flex items-end gap-1 overflow-x-auto lc-no-scrollbar" style="scrollbar-width:none;-ms-overflow-style:none;">
           <a href="../admin-dashboard-mobile/AdminDashboardMobile.html" class="inline-flex items-center justify-center whitespace-nowrap shrink-0 rounded-t-lg px-3 py-2 text-[11px] font-label font-medium bg-[#341411] text-on-surface border border-b-0 border-outline-variant hover:bg-[#4E100A] hover:border-ember/70 transition-colors duration-state-change"><span>1. Overview</span></a>
           <a href="../admin-orders-mobile/AdminOrdersMobile.html" aria-current="page" class="inline-flex items-center justify-center whitespace-nowrap shrink-0 rounded-t-lg px-3 py-2 text-[11px] font-label font-semibold bg-ember text-on-ember border border-b-0 border-ember shadow-[0_-2px_12px_rgba(255,110,53,0.28)]"><span>2. Orders</span></a>
           <a href="../admin-workflow-mobile/AdminWorkflowMobile.html" class="inline-flex items-center justify-center whitespace-nowrap shrink-0 rounded-t-lg px-3 py-2 text-[11px] font-label font-medium bg-[#341411] text-on-surface border border-b-0 border-outline-variant hover:bg-[#4E100A] hover:border-ember/70 transition-colors duration-state-change"><span>3. Workflow</span></a>

@@ -121,6 +121,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 110, 53, 0.16), transparent 65%);
     }
     .card-3d:hover::after { opacity: 1; }
+  .lc-no-scrollbar::-webkit-scrollbar{display:none!important;height:0!important;width:0!important}
   </style>
 </head>
 <body class="bg-background text-on-background font-body antialiased">
@@ -141,7 +142,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </div>
       <nav aria-label="Client Pages Navigation" class="w-full border-b-[3px] border-ember bg-[#160706] pt-1.5">
-        <div class="px-2 flex items-end gap-1 overflow-x-auto lc-no-scrollbar">
+        <div class="px-2 flex items-end gap-1 overflow-x-auto lc-no-scrollbar" style="scrollbar-width:none;-ms-overflow-style:none;">
           <a href="../studio-home-mobile/StudioHomeMobile.html" class="inline-flex items-center justify-center whitespace-nowrap shrink-0 rounded-t-lg px-3 py-2 text-[11px] font-label font-medium bg-[#341411] text-on-surface border border-b-0 border-outline-variant hover:bg-[#4E100A] hover:border-ember/70 transition-colors duration-state-change"><span>Home</span></a>
           <a href="../editing-showcase-mobile/EditingShowcaseMobile.html" class="inline-flex items-center justify-center whitespace-nowrap shrink-0 rounded-t-lg px-3 py-2 text-[11px] font-label font-medium bg-[#341411] text-on-surface border border-b-0 border-outline-variant hover:bg-[#4E100A] hover:border-ember/70 transition-colors duration-state-change"><span>Our Work</span></a>
           <a href="../services-pricing-mobile/ServicesPricingMobile.html" class="inline-flex items-center justify-center whitespace-nowrap shrink-0 rounded-t-lg px-3 py-2 text-[11px] font-label font-medium bg-[#341411] text-on-surface border border-b-0 border-outline-variant hover:bg-[#4E100A] hover:border-ember/70 transition-colors duration-state-change"><span>Pricing</span></a>
@@ -150,7 +151,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <a href="../order-cart-mobile/OrderCartMobile.html" class="inline-flex items-center justify-center whitespace-nowrap shrink-0 rounded-t-lg px-3 py-2 text-[11px] font-label font-medium bg-[#341411] text-on-surface border border-b-0 border-outline-variant hover:bg-[#4E100A] hover:border-ember/70 transition-colors duration-state-change"><span>Cart</span><span data-lc-cart-badge hidden class="ml-1 px-1.5 py-0.5 rounded-full bg-background/90 text-ember text-[9px] font-bold leading-none"></span></a>
           <a href="../payments-mobile/PaymentsMobile.html" class="inline-flex items-center justify-center whitespace-nowrap shrink-0 rounded-t-lg px-3 py-2 text-[11px] font-label font-medium bg-[#341411] text-on-surface border border-b-0 border-outline-variant hover:bg-[#4E100A] hover:border-ember/70 transition-colors duration-state-change"><span>Pay</span></a>
           <a href="../auth-portal-mobile/AuthPortalMobile.html" class="inline-flex items-center justify-center whitespace-nowrap shrink-0 rounded-t-lg px-3 py-2 text-[11px] font-label font-medium bg-[#341411] text-on-surface border border-b-0 border-outline-variant hover:bg-[#4E100A] hover:border-ember/70 transition-colors duration-state-change"><span>Sign In</span></a>
-          <a href="../client-settings-mobile/ClientSettingsMobile.html" class="inline-flex items-center justify-center whitespace-nowrap shrink-0 rounded-t-lg px-3 py-2 text-[11px] font-label font-medium bg-[#341411] text-on-surface border border-b-0 border-outline-variant hover:bg-[#4E100A] hover:border-ember/70 transition-colors duration-state-change"><span>Settings</span></a>
         </div>
       </nav>
       <div id="lc-hdr-mobile-drawer" hidden class="border-b border-outline-variant bg-surface-container-lowest px-4 py-4 flex flex-col gap-3">
