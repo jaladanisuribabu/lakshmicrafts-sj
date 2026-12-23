@@ -110,8 +110,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
     .hero-vignette {
       background:
-        linear-gradient(90deg, rgba(10, 2, 2, 0.90) 0%, rgba(14, 3, 3, 0.68) 36%, rgba(20, 4, 3, 0.22) 60%, rgba(10, 2, 2, 0.14) 84%, rgba(8, 2, 2, 0.50) 100%),
-        linear-gradient(180deg, rgba(10, 2, 2, 0.52) 0%, rgba(10, 2, 2, 0) 24%, rgba(10, 2, 2, 0) 70%, rgba(10, 2, 2, 0.86) 100%);
+        linear-gradient(90deg, rgba(10, 2, 2, 0.92) 0%, rgba(12, 3, 3, 0.80) 21%, rgba(14, 3, 3, 0.34) 30%, rgba(10, 2, 2, 0.0) 42%, rgba(8, 2, 2, 0.14) 100%),
+        linear-gradient(180deg, rgba(10, 2, 2, 0.28) 0%, rgba(10, 2, 2, 0) 16%, rgba(10, 2, 2, 0) 80%, rgba(10, 2, 2, 0.56) 100%);
     }
     .hero-grain {
       opacity: 0.055;
@@ -151,12 +151,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </button>
         </div>
       </div>
-      <nav aria-label="Client Pages Navigation" class="w-full border-b-[3px] border-ember bg-[#160706] pt-1.5">
-        <div class="max-w-7xl mx-auto px-4 lg:px-8 flex items-end gap-1 overflow-x-auto lc-no-scrollbar" style="scrollbar-width:none;-ms-overflow-style:none;">
-          <a href="../studio-home/StudioHome.html" aria-current="page" class="inline-flex items-center justify-center whitespace-nowrap shrink-0 rounded-t-lg px-5 py-2.5 text-[13px] font-label font-semibold bg-ember text-on-ember border border-b-0 border-ember shadow-[0_-2px_12px_rgba(255,110,53,0.28)]"><span>Home</span></a>
-          <a href="../services/Services.html" class="inline-flex items-center justify-center whitespace-nowrap shrink-0 rounded-t-lg px-5 py-2.5 text-[13px] font-label font-medium bg-[#341411] text-on-surface border border-b-0 border-outline-variant hover:bg-[#4E100A] hover:border-ember/70 transition-colors"><span>Services</span></a>
-          <a href="../proofs-reviews/ProofsReviews.html" class="inline-flex items-center justify-center whitespace-nowrap shrink-0 rounded-t-lg px-5 py-2.5 text-[13px] font-label font-medium bg-[#341411] text-on-surface border border-b-0 border-outline-variant hover:bg-[#4E100A] hover:border-ember/70 transition-colors"><span>Proofs & Reviews</span></a>
-          <a href="../cart-pay/CartPay.html" class="inline-flex items-center justify-center whitespace-nowrap shrink-0 rounded-t-lg px-5 py-2.5 text-[13px] font-label font-medium bg-[#341411] text-on-surface border border-b-0 border-outline-variant hover:bg-[#4E100A] hover:border-ember/70 transition-colors"><span>Cart & Pay</span><span data-lc-cart-badge hidden class="ml-1.5 px-1.5 py-0.5 rounded-full bg-background/90 text-ember text-[9px] font-bold leading-none"></span></a>
+      <nav aria-label="Client Pages Navigation" class="w-full border-b-[2px] border-ember bg-[#160706] pt-1">
+        <div class="w-full px-2 sm:px-3 flex items-end gap-0.5 overflow-x-auto lc-no-scrollbar" style="scrollbar-width:none;-ms-overflow-style:none;">
+          <a href="../studio-home/StudioHome.html" aria-current="page" class="inline-flex items-center justify-center whitespace-nowrap shrink-0 rounded-t-md px-2 py-1 text-[10px] leading-tight font-label font-semibold bg-ember text-on-ember border border-b-0 border-ember shadow-[0_-2px_12px_rgba(255,110,53,0.28)]"><span>Home</span></a>
+          <a href="../services/Services.html" class="inline-flex items-center justify-center whitespace-nowrap shrink-0 rounded-t-md px-2 py-1 text-[10px] leading-tight font-label font-medium bg-[#341411] text-on-surface border border-b-0 border-outline-variant hover:bg-[#4E100A] hover:border-ember/70 transition-colors"><span>Services</span></a>
+          <a href="../proofs-reviews/ProofsReviews.html" class="inline-flex items-center justify-center whitespace-nowrap shrink-0 rounded-t-md px-2 py-1 text-[10px] leading-tight font-label font-medium bg-[#341411] text-on-surface border border-b-0 border-outline-variant hover:bg-[#4E100A] hover:border-ember/70 transition-colors"><span>Proofs & Reviews</span></a>
+          <a href="../cart-pay/CartPay.html" class="inline-flex items-center justify-center whitespace-nowrap shrink-0 rounded-t-md px-2 py-1 text-[10px] leading-tight font-label font-medium bg-[#341411] text-on-surface border border-b-0 border-outline-variant hover:bg-[#4E100A] hover:border-ember/70 transition-colors"><span>Cart & Pay</span><span data-lc-cart-badge hidden class="ml-1.5 px-1.5 py-0.5 rounded-full bg-background/90 text-ember text-[9px] font-bold leading-none"></span></a>
         </div>
       </nav>
       <div id="lc-hdr-mobile-drawer" hidden class="border-b border-outline-variant bg-[#0C0303] relative z-50 px-4 lg:px-8 py-5 shadow-2xl">
@@ -215,49 +215,49 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- Organic film grain overlay -->
         <div class="hero-grain absolute inset-0 z-[4] pointer-events-none" aria-hidden="true"></div>
 
-        <!-- Main Left Editorial Content Column -->
-        <div class="relative z-10 max-w-7xl mx-auto px-5 lg:px-8 pt-14 lg:pt-20 pb-8 w-full flex-1 flex flex-col justify-center">
-          <div class="max-w-2xl flex flex-col gap-6">
-            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface">Cut Sharp. Design Loud.</span>
-            <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
-              The Editor Who Shapes<br>Before You Blink
+        <!-- Main Left 25% Editorial Content Column (Remaining 75% dedicated to main portrait & 3D effect) -->
+        <div class="relative z-10 w-full px-4 lg:px-6 pt-10 lg:pt-14 pb-4 flex-1 flex flex-col justify-center">
+          <div class="w-full sm:w-[46%] lg:w-[25%] lg:max-w-[25%] lg:min-w-[260px] flex flex-col gap-3.5 lg:gap-4">
+            <span data-design-text-token="label-md" class="font-label text-[10px] lg:text-[11px] uppercase tracking-[0.14em] text-ember">Cut Sharp. Design Loud.</span>
+            <h1 data-design-text-token="display-lg" class="font-display text-[28px] lg:text-[30px] xl:text-[36px] leading-[1.08] tracking-[-0.02em] text-on-surface text-balance">
+              The Editor Who Shapes Before You Blink
             </h1>
-            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-xl text-pretty">
-              Heirloom wedding albums, precision photo retouching, brand posters, and 100% human-authored logos — crafted in the shadows, delivered with transparent INR pricing.
+            <p data-design-text-token="body-lg" class="font-body text-[12.5px] lg:text-[13px] leading-[1.55] text-on-surface-variant text-pretty">
+              Heirloom wedding albums, precision photo retouching, brand posters, and 100% human-authored logos — transparent INR pricing.
             </p>
-            <div class="flex flex-wrap items-center gap-4 pt-2">
-              <a href="../order-proofing/OrderProofing.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 h-12 px-5 lg:px-6 rounded-full bg-primary text-on-primary font-label text-label-lg whitespace-nowrap transition-transform duration-state-change ease-state-change hover:-translate-y-0.5">
-                <span data-design-text-token="label-lg">Start a project</span>
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <a href="../proofs-reviews/ProofsReviews.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-1.5 h-9 lg:h-10 px-4 rounded-full bg-primary text-on-primary font-label text-[12px] whitespace-nowrap transition-transform duration-state-change ease-state-change hover:-translate-y-0.5">
+                <span>Start a project</span>
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_forward</span>
               </a>
-              <a href="../editing-showcase/EditingShowcase.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 h-12 px-5 lg:px-6 rounded-full bg-surface-container-low text-on-surface border border-outline-variant font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change hover:border-ember hover:bg-surface-container">
-                <span data-design-text-token="label-lg">See the work</span>
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              <a href="../services/Services.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-1.5 h-9 lg:h-10 px-4 rounded-full bg-surface-container-low/90 text-on-surface border border-outline-variant font-label text-[12px] whitespace-nowrap transition-colors duration-state-change ease-state-change hover:border-ember hover:bg-surface-container">
+                <span>See services</span>
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_forward</span>
               </a>
             </div>
           </div>
         </div>
 
-        <!-- Bottom Metrics Row & Reveal Hint -->
-        <div class="relative z-10 max-w-7xl mx-auto px-5 lg:px-8 pb-8 lg:pb-10 pt-6 w-full flex flex-col sm:flex-row sm:items-end justify-between gap-6">
-          <div class="grid grid-cols-3 gap-6 lg:gap-10">
-            <div class="flex flex-col gap-1">
-              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">140+</span>
-              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Projects Delivered</span>
+        <!-- Bottom Metrics Row (Left 25%) & Reveal Hint (Right) -->
+        <div class="relative z-10 w-full px-4 lg:px-6 pb-6 lg:pb-8 pt-3 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="w-full sm:w-[46%] lg:w-[25%] lg:max-w-[25%] lg:min-w-[260px] grid grid-cols-3 gap-2">
+            <div class="flex flex-col gap-0.5">
+              <span class="font-headline text-[20px] xl:text-[24px] leading-none text-on-surface tabular-nums">140+</span>
+              <span class="font-body text-[10px] leading-tight text-on-surface-variant">Projects</span>
             </div>
-            <div class="flex flex-col gap-1 border-l border-outline-variant pl-6 lg:pl-10">
-              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">82%</span>
-              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Prefer Print Albums</span>
+            <div class="flex flex-col gap-0.5 border-l border-outline-variant pl-2.5">
+              <span class="font-headline text-[20px] xl:text-[24px] leading-none text-on-surface tabular-nums">06</span>
+              <span class="font-body text-[10px] leading-tight text-on-surface-variant">Years Exp.</span>
             </div>
-            <div class="flex flex-col gap-1 border-l border-outline-variant pl-6 lg:pl-10">
-              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">48h</span>
-              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">First Rough Proof</span>
+            <div class="flex flex-col gap-0.5 border-l border-outline-variant pl-2.5">
+              <span class="font-headline text-[20px] xl:text-[24px] leading-none text-on-surface tabular-nums">48h</span>
+              <span class="font-body text-[10px] leading-tight text-on-surface-variant">First Proof</span>
             </div>
           </div>
 
-          <p id="hero-hint" class="hero-hint hidden lg:inline-flex items-center gap-2 font-label text-label-sm uppercase text-on-surface-variant transition-opacity duration-500 select-none" aria-hidden="true">
+          <p id="hero-hint" class="hero-hint hidden sm:inline-flex items-center gap-2 font-label text-[10px] uppercase tracking-wider text-on-surface-variant transition-opacity duration-500 select-none" aria-hidden="true">
             <span class="hero-hint-dot w-1.5 h-1.5 rounded-full bg-ember"></span>
-            <span data-design-text-token="label-sm">Hover across the frame to reveal</span>
+            <span>Hover across the frame to reveal</span>
           </p>
         </div>
       </section>
@@ -507,7 +507,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         return 0.62;
       }
 
-      function computeCoverRect(img, targetW, targetH, focalX = 0.62, focalY = 0.44) {
+      function computeCoverRect(img, targetW, targetH, focalX = 0.56, focalY = 0.36) {
         const iw = img.naturalWidth || 1344;
         const ih = img.naturalHeight || 756;
         const imgRatio = iw / ih;
