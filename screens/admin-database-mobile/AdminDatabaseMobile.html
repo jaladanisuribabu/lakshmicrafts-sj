@@ -158,38 +158,40 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <section id="stage-3d-header" class="relative overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-low p-5 flex flex-col gap-2">
         <canvas id="ambient-3d-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-50" aria-hidden="true"></canvas>
-        <div class="relative z-10 flex flex-col gap-1">
-          <span class="font-label text-label-sm uppercase text-ember">Studio Schema Explorer</span>
+        <div class="relative z-10 flex flex-col gap-1.5">
+          <span class="font-label text-label-sm uppercase text-ember">Private Cloud DB &middot; JWT Protected</span>
           <h1 data-design-text-token="display-md-mobile" class="font-display text-display-md-mobile text-on-surface">Studio Database</h1>
-          <p class="font-body text-body-md text-on-surface-variant">Inspect payments, orders, clients, and reviews.</p>
+          <p class="font-body text-body-sm text-on-surface-variant">Real-time orders, payments, pricing, sample images, API keys &amp; JWT login tokens.</p>
+          <a href="../admin-database/AdminDatabase.html" class="mt-2 inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-full bg-primary text-on-primary font-label text-[12px] font-medium w-fit">
+            <span>Open Full DB Editor</span>
+            <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+          </a>
         </div>
       </section>
 
-      <div class="flex items-center gap-2 overflow-x-auto pb-1">
-        <button type="button" data-tbl="payments" class="db-tab px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md shrink-0">payments (142)</button>
-        <button type="button" data-tbl="clients" class="db-tab px-4 py-2 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md shrink-0">clients (64)</button>
-        <button type="button" data-tbl="orders" class="db-tab px-4 py-2 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md shrink-0">orders (158)</button>
-      </div>
-
-      <section class="flex flex-col gap-3">
-        <article class="card-3d rounded-xl bg-surface-container-low border border-outline-variant p-4 flex flex-col gap-1.5">
-          <div class="flex items-center justify-between">
-            <span class="font-label text-label-sm text-ember tabular-nums">pay_Rzp9xK4mN28</span>
-            <span class="px-2 py-0.5 rounded-full bg-surface-container border border-ember font-label text-label-sm text-ember">WA + Email Sent</span>
-          </div>
-          <span class="font-title text-title-md text-on-surface">Ananya &amp; Vikram (#LC-2045)</span>
-          <span class="font-body text-body-sm text-on-surface-variant tabular-nums">₹9,625 · Google Pay (UPI)</span>
-        </article>
-
-        <article class="card-3d rounded-xl bg-surface-container-low border border-outline-variant p-4 flex flex-col gap-1.5">
-          <div class="flex items-center justify-between">
-            <span class="font-label text-label-sm text-ember tabular-nums">pay_Rzp7bL2qW11</span>
-            <span class="px-2 py-0.5 rounded-full bg-surface-container border border-ember font-label text-label-sm text-ember">WA + Email Sent</span>
-          </div>
-          <span class="font-title text-title-md text-on-surface">Zaveri Jewels (#LC-2042)</span>
-          <span class="font-body text-body-sm text-on-surface-variant tabular-nums">₹5,625 · Razorpay Card</span>
-        </article>
+      <section id="m-db-login" class="rounded-2xl border border-ember/60 bg-surface-container-low p-4 flex flex-col gap-3">
+        <span class="font-label text-[11px] uppercase text-ember">Admin JWT Sign In</span>
+        <input id="m-email" type="email" placeholder="Admin email" class="h-10 px-3 rounded-xl bg-surface-container border border-outline-variant text-on-surface text-[13px]">
+        <input id="m-pass" type="password" placeholder="Admin password" class="h-10 px-3 rounded-xl bg-surface-container border border-outline-variant text-on-surface text-[13px]">
+        <span id="m-login-err" class="text-[12px] text-error"></span>
+        <button id="m-login-btn" type="button" class="h-10 rounded-full bg-primary text-on-primary font-label text-[12px] font-medium">Sign In &amp; Generate JWT</button>
       </section>
+
+      <div id="m-db-authed" hidden class="flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2 rounded-xl border border-success/40 bg-surface-container px-3 py-2 text-[11px]">
+          <span class="text-success truncate" id="m-jwt-info">JWT Active</span>
+          <button id="m-logout-btn" type="button" class="text-error font-medium shrink-0">Logout</button>
+        </div>
+        <div class="flex items-center gap-2 overflow-x-auto pb-1 lc-no-scrollbar">
+          <button type="button" data-tbl="orders" class="db-tab px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-label text-[12px] shrink-0">Orders</button>
+          <button type="button" data-tbl="payments" class="db-tab px-3.5 py-1.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-[12px] shrink-0">Payments</button>
+          <button type="button" data-tbl="pricing" class="db-tab px-3.5 py-1.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-[12px] shrink-0">Pricing</button>
+          <button type="button" data-tbl="samples" class="db-tab px-3.5 py-1.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-[12px] shrink-0">Samples</button>
+          <button type="button" data-tbl="reviews" class="db-tab px-3.5 py-1.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-[12px] shrink-0">Reviews</button>
+          <button type="button" data-tbl="sessions" class="db-tab px-3.5 py-1.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-[12px] shrink-0">JWT Log</button>
+        </div>
+        <section id="m-db-list" class="flex flex-col gap-3"></section>
+      </div>
 
     
 <!-- LC_ADMIN_NEXT_START -->
@@ -212,17 +214,64 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <nav class="fixed bottom-0 inset-x-0 z-40 border-t border-outline-variant bg-surface-container-low/95 backdrop-blur-md px-1 py-1 flex items-center gap-0.5 overflow-x-auto lc-no-scrollbar" style="scrollbar-width:none;-ms-overflow-style:none;" aria-label="Admin Mobile Navigation"><a href="../admin-dashboard-mobile/AdminDashboardMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-2 min-w-[58px] flex-1 shrink-0 text-on-surface-variant"><span class="material-symbols-outlined text-[19px]">dashboard</span><span class="font-label text-[10px] leading-tight whitespace-nowrap">Overview</span></a><a href="../admin-orders-mobile/AdminOrdersMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-2 min-w-[58px] flex-1 shrink-0 text-on-surface-variant"><span class="material-symbols-outlined text-[19px]">receipt_long</span><span class="font-label text-[10px] leading-tight whitespace-nowrap">Orders</span></a><a href="../admin-workflow-mobile/AdminWorkflowMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-2 min-w-[58px] flex-1 shrink-0 text-on-surface-variant"><span class="material-symbols-outlined text-[19px]">view_kanban</span><span class="font-label text-[10px] leading-tight whitespace-nowrap">Workflow</span></a><a href="../admin-clients-mobile/AdminClientsMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-2 min-w-[58px] flex-1 shrink-0 text-on-surface-variant"><span class="material-symbols-outlined text-[19px]">folder_shared</span><span class="font-label text-[10px] leading-tight whitespace-nowrap">Clients</span></a><a href="../admin-crm-mobile/AdminCrmMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-2 min-w-[58px] flex-1 shrink-0 text-on-surface-variant"><span class="material-symbols-outlined text-[19px]">groups</span><span class="font-label text-[10px] leading-tight whitespace-nowrap">CRM</span></a><a href="../admin-database-mobile/AdminDatabaseMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-2 min-w-[58px] flex-1 shrink-0 text-ember"><span class="material-symbols-outlined text-[19px]">database</span><span class="font-label text-[10px] leading-tight whitespace-nowrap">Database</span></a><a href="../admin-whatsapp-mobile/AdminWhatsappMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-2 min-w-[58px] flex-1 shrink-0 text-on-surface-variant"><span class="material-symbols-outlined text-[19px]">chat</span><span class="font-label text-[10px] leading-tight whitespace-nowrap">WhatsApp</span></a><a href="../admin-pricing-mobile/AdminPricingMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-2 min-w-[58px] flex-1 shrink-0 text-on-surface-variant"><span class="material-symbols-outlined text-[19px]">currency_rupee</span><span class="font-label text-[10px] leading-tight whitespace-nowrap">Pricing</span></a></nav>
   </div>
 
+  <script src="../../js/studio-pricing.js?v=2"></script>
   <script>
     (function () {
+      var loginBox = document.getElementById('m-db-login');
+      var authedBox = document.getElementById('m-db-authed');
+      var listEl = document.getElementById('m-db-list');
+      var infoEl = document.getElementById('m-jwt-info');
+      function esc(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+      async function loadCol(tbl) {
+        listEl.innerHTML = '<div class="text-[12px] text-outline py-4 text-center">Loading ' + esc(tbl) + '...</div>';
+        try {
+          var doc = await window.LCAdminAPI.getCollection(tbl);
+          var rows = Array.isArray(doc.items) ? doc.items : [];
+          if (!rows.length) { listEl.innerHTML = '<div class="text-[12px] text-outline py-4 text-center">No records yet.</div>'; return; }
+          listEl.innerHTML = rows.map(function (it) {
+            var title = it.client || it.name || it.title || it.label || it.email || it.id;
+            var meta = it.service || it.category || it.comment || it.method || it.issuedAt || '';
+            var badge = it.status || (it.price != null ? ('₹' + it.price) : (it.amount != null ? ('₹' + it.amount) : (it.revoked ? 'Revoked' : 'Active')));
+            return '<article class="rounded-xl bg-surface-container-low border border-outline-variant p-3.5 flex flex-col gap-1">' +
+              '<div class="flex items-center justify-between gap-2"><span class="font-label text-[11px] text-ember truncate">' + esc(it.id || it.jti) + '</span><span class="px-2 py-0.5 rounded-full bg-surface-container border border-outline-variant text-[10px] text-on-surface shrink-0">' + esc(badge) + '</span></div>' +
+              '<span class="font-title text-[14px] text-on-surface">' + esc(title) + '</span>' +
+              '<span class="font-body text-[12px] text-on-surface-variant line-clamp-2">' + esc(meta) + '</span></article>';
+          }).join('');
+        } catch (err) {
+          if (err.status === 401) { loginBox.hidden = false; authedBox.hidden = true; }
+          listEl.innerHTML = '<div class="text-[12px] text-error py-4 text-center">' + esc(err.message) + '</div>';
+        }
+      }
+      function enter(sess) {
+        loginBox.hidden = true; authedBox.hidden = false;
+        infoEl.textContent = (sess.email || 'Admin') + ' · JWT ' + String(sess.jti || '').slice(0, 8) + '…';
+        loadCol('orders');
+      }
+      document.getElementById('m-login-btn').addEventListener('click', async function () {
+        var errEl = document.getElementById('m-login-err'); errEl.textContent = '';
+        try {
+          var sess = await window.LCAdminAPI.login(document.getElementById('m-email').value.trim(), document.getElementById('m-pass').value);
+          document.getElementById('m-pass').value = '';
+          enter(sess);
+        } catch (e) { errEl.textContent = e.message || 'Login failed.'; }
+      });
+      document.getElementById('m-logout-btn').addEventListener('click', async function () {
+        await window.LCAdminAPI.logout();
+        loginBox.hidden = false; authedBox.hidden = true;
+      });
       document.querySelectorAll('.db-tab').forEach((tab) => {
         tab.addEventListener('click', () => {
           document.querySelectorAll('.db-tab').forEach((t) => {
             t.className = t === tab
-              ? 'db-tab px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md shrink-0'
-              : 'db-tab px-4 py-2 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md shrink-0';
+              ? 'db-tab px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-label text-[12px] shrink-0'
+              : 'db-tab px-3.5 py-1.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-[12px] shrink-0';
           });
+          loadCol(tab.getAttribute('data-tbl'));
         });
       });
+      if (window.LCAdminAPI.getToken()) {
+        window.LCAdminAPI.me().then(enter).catch(function () {});
+      }
       document.querySelectorAll('.card-3d').forEach((card) => {
         card.addEventListener('pointermove', (e) => {
           const rect = card.getBoundingClientRect();
@@ -268,5 +317,5 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </script>
 
 
-  <script src="../../js/studio-nav.js?v=4" defer></script>
+  <script src="../../js/studio-nav.js?v=5" defer></script>
 </body></html>

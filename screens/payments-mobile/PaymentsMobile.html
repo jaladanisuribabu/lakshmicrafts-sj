@@ -301,6 +301,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         document.getElementById('rcpt-method').textContent = method;
         document.getElementById('receipt-panel').hidden = false;
         btn.querySelector('span:first-child').textContent = 'Payment Completed';
+        if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+          fetch('/api/public?type=order', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ client: 'Mobile Web Client', phone: '', email: '', service: 'Studio Commission', amount: 9625, method: method, paid: true })
+          }).catch(function () {});
+        }
       });
       document.querySelectorAll('.card-3d').forEach((card) => {
         card.addEventListener('pointermove', (e) => {

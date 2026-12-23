@@ -623,6 +623,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="font-label text-label-sm text-ember">Just posted</span>
           </div>`;
         grid.prepend(card);
+        if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+          fetch('/api/public?type=review', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name: name, category: svc.options[svc.selectedIndex].text, rating: 5, comment: quote })
+          }).catch(function () {});
+        }
         panel.hidden = true;
         e.target.reset();
       });
@@ -674,4 +681,5 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
 
   <script src="../../js/studio-nav.js?v=5" defer></script>
+  <script src="../../js/studio-pricing.js?v=2" defer></script>
 </body></html>

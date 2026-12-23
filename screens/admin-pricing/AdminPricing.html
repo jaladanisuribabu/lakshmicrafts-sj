@@ -115,6 +115,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </section>
 
+      <!-- Admin JWT Auth Banner -->
+      <div id="auth-gate-banner" hidden class="rounded-2xl border border-ember bg-crimson/35 p-4 lg:p-5 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-start gap-3">
+          <span class="material-symbols-outlined text-ember text-[22px] mt-0.5 shrink-0">lock</span>
+          <div>
+            <h2 class="font-headline text-headline-sm text-on-surface">Admin Login Required to Save Prices</h2>
+            <p class="font-body text-body-sm text-on-surface-variant">All pricing modifications are protected server-side by your per-login JWT token in the cloud database.</p>
+          </div>
+        </div>
+        <a href="../admin-database/AdminDatabase.html" class="inline-flex items-center gap-1.5 h-10 px-5 rounded-full bg-primary text-on-primary font-label text-label-md whitespace-nowrap">
+          <span>Sign In (JWT)</span>
+          <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+        </a>
+      </div>
+
       <!-- KPI Strip -->
       <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div class="rounded-xl border border-outline-variant bg-surface-container-low p-5 flex flex-col gap-1">
@@ -184,9 +199,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <!-- Clear Sync Notice -->
       <div class="rounded-xl border border-outline-variant bg-surface-container p-4 flex items-start gap-3">
-        <span class="material-symbols-outlined text-ember text-[20px] mt-0.5 shrink-0">info</span>
+        <span class="material-symbols-outlined text-ember text-[20px] mt-0.5 shrink-0">cloud_done</span>
         <p class="font-body text-body-sm text-on-surface-variant">
-          <strong class="text-on-surface">How live sync works:</strong> Clicking <strong>Save &amp; Publish</strong> immediately updates the Client Portal in this browser (and any open Client tab!). To share updated prices to other devices worldwide, use <strong>Export JSON</strong> (or connect a cloud database like Supabase later).
+          <strong class="text-on-surface">Cloud Database Sync (JWT Protected):</strong> Clicking <strong>Save &amp; Publish</strong> writes directly to the private Vercel Blob cloud database using your active Admin JWT token — instantly updating prices on every visitor's phone and desktop worldwide.
         </p>
       </div>
 
@@ -225,7 +240,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </footer>
   </div>
 
-  <script src="../../js/studio-pricing.js?v=1"></script>
+  <script src="../../js/studio-pricing.js?v=2"></script>
   <script src="../../js/studio-nav.js?v=5" defer></script>
   <script>
     (function () {
@@ -311,19 +326,50 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         statusEl.className = 'font-body text-body-sm text-warning';
       });
 
-      document.getElementById('save-all-btn').addEventListener('click', function () {
-        data = window.LCStudioPricing.save(data);
-        render();
-        statusEl.textContent = 'Published! Client Pricing page now shows these updated INR rates.';
-        statusEl.className = 'font-body text-body-sm text-success';
+      var authBanner = document.getElementById('auth-gate-banner');
+
+      document.getElementById('save-all-btn').addEventListener('click', async function () {
+        if (!window.LCAdminAPI.getToken()) {
+          authBanner.hidden = false;
+          statusEl.textContent = 'Admin JWT login required — please sign in via Studio Database first.';
+          statusEl.className = 'font-body text-body-sm text-error';
+          return;
+        }
+        var btn = this;
+        btn.disabled = true;
+        statusEl.textContent = 'Publishing to cloud database...';
+        statusEl.className = 'font-body text-body-sm text-warning';
+        try {
+          await window.LCAdminAPI.replaceAll('pricing', data.items);
+          data = window.LCStudioPricing.save(data);
+          render();
+          statusEl.textContent = 'Published live to cloud database! All client devices now see updated INR rates.';
+          statusEl.className = 'font-body text-body-sm text-success';
+        } catch (err) {
+          if (err.status === 401) authBanner.hidden = false;
+          statusEl.textContent = err.message || 'Failed to save pricing.';
+          statusEl.className = 'font-body text-body-sm text-error';
+        } finally {
+          btn.disabled = false;
+        }
       });
 
-      document.getElementById('reset-btn').addEventListener('click', function () {
+      document.getElementById('reset-btn').addEventListener('click', async function () {
         if (!confirm('Reset all prices back to original studio defaults?')) return;
         data = window.LCStudioPricing.reset();
         render();
-        statusEl.textContent = 'Reset to original studio defaults.';
-        statusEl.className = 'font-body text-body-sm text-on-surface-variant';
+        if (window.LCAdminAPI.getToken()) {
+          try {
+            await window.LCAdminAPI.replaceAll('pricing', data.items);
+            statusEl.textContent = 'Reset to studio defaults and saved to cloud database.';
+            statusEl.className = 'font-body text-body-sm text-on-surface-variant';
+            return;
+          } catch (err) {
+            if (err.status === 401) authBanner.hidden = false;
+          }
+        }
+        statusEl.textContent = 'Reset locally — sign in & click Save & Publish to sync cloud database.';
+        statusEl.className = 'font-body text-body-sm text-warning';
       });
 
       document.getElementById('export-btn').addEventListener('click', function () {
@@ -356,6 +402,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
 
       render();
+
+      (async function hydrateFromCloud() {
+        if (!window.LCAdminAPI.getToken()) {
+          authBanner.hidden = false;
+          return;
+        }
+        try {
+          await window.LCAdminAPI.me();
+          var doc = await window.LCAdminAPI.getCollection('pricing');
+          if (doc && Array.isArray(doc.items) && doc.items.length) {
+            data = { updatedAt: doc.updatedAt, items: doc.items };
+            window.LCStudioPricing.save(data);
+            render();
+            statusEl.textContent = 'Synced live from private cloud database (JWT verified).';
+            statusEl.className = 'font-body text-body-sm text-success';
+          }
+          authBanner.hidden = true;
+        } catch (err) {
+          authBanner.hidden = false;
+          statusEl.textContent = 'Session expired — sign in again to modify prices.';
+          statusEl.className = 'font-body text-body-sm text-warning';
+        }
+      })();
 
       // Ambient 3D canvas
       var stage = document.getElementById('stage-3d-header'), canvas = document.getElementById('ambient-3d-canvas');

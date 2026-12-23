@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>lakshmicrafts.sj — Studio Database</title>
+  <title>lakshmicrafts.sj — Studio Database (Admin JWT)</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -10,124 +10,41 @@ globalThis.tailwind.config = {
   theme: {
     extend: {
       colors: {
-        'primary': '#EDE7DF',
-        'on-primary': '#140706',
-        'primary-container': '#381815',
-        'on-primary-container': '#EDE7DF',
-        'secondary': '#FF6E35',
-        'on-secondary': '#140706',
-        'secondary-container': '#4E100A',
-        'on-secondary-container': '#EDE7DF',
-        'ember': '#FF6E35',
-        'on-ember': '#140706',
-        'crimson': '#4E100A',
-        'on-crimson': '#EDE7DF',
-        'background': '#0C0303',
-        'on-background': '#EDE7DF',
-        'surface': '#140706',
-        'on-surface': '#EDE7DF',
-        'surface-container-lowest': '#0C0303',
-        'surface-container-low': '#1A0908',
-        'surface-container': '#240D0B',
-        'surface-container-high': '#301310',
-        'surface-container-highest': '#3D1916',
-        'on-surface-variant': '#D2C7BE',
-        'outline': '#A88A80',
-        'outline-variant': '#4A2A27',
-        'success': '#6EE7B7',
-        'on-success': '#062E1F',
-        'warning': '#FBBF24',
-        'on-warning': '#2E1C02',
-        'error': '#FCA5A5',
-        'on-error': '#3B0808',
+        'primary': '#EDE7DF', 'on-primary': '#140706', 'ember': '#FF6E35', 'on-ember': '#140706', 'crimson': '#4E100A',
+        'background': '#0C0303', 'on-background': '#EDE7DF', 'surface-container-lowest': '#0C0303',
+        'surface-container-low': '#1A0908', 'surface-container': '#240D0B', 'surface-container-high': '#301310', 'surface-container-highest': '#3D1916',
+        'on-surface': '#EDE7DF', 'on-surface-variant': '#D2C7BE', 'outline': '#A88A80', 'outline-variant': '#4A2A27',
+        'success': '#6EE7B7', 'warning': '#FBBF24', 'error': '#FCA5A5',
       },
-      borderRadius: {
-        'sm': '6px',
-        'DEFAULT': '12px',
-        'md': '16px',
-        'lg': '20px',
-        'xl': '24px',
-        'full': '9999px',
-      },
-      spacing: {
-        'gutter-xs': '4px',
-        'gutter-sm': '8px',
-        'gutter-md': '16px',
-        'gutter-lg': '24px',
-        'gutter-xl': '32px',
-        'section': '56px',
-        'page-margin': '24px',
-      },
-      fontFamily: {
-        'display': ['"Newsreader"', 'sans-serif'],
-        'headline': ['"Newsreader"', 'sans-serif'],
-        'title': ['"Inter"', 'sans-serif'],
-        'body': ['"Inter"', 'sans-serif'],
-        'label': ['"Inter"', 'sans-serif'],
-      },
+      borderRadius: { 'sm': '6px', 'DEFAULT': '12px', 'md': '16px', 'lg': '20px', 'xl': '24px', 'full': '9999px' },
+      fontFamily: { 'display': ['"Newsreader"', 'sans-serif'], 'headline': ['"Newsreader"', 'sans-serif'], 'title': ['"Inter"', 'sans-serif'], 'body': ['"Inter"', 'sans-serif'], 'label': ['"Inter"', 'sans-serif'] },
       fontSize: {
-        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.1px', fontWeight: '400' }],
-        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '400' }],
-        'display-md': ['42px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '400' }],
-        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '400' }],
-        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '500' }],
-        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '500' }],
-        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '500' }],
-        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
-        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
-        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '300' }],
-        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
-        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
-        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
-        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1px', fontWeight: '600' }],
-      },
-      transitionDuration: {
-        'state-change': '180ms',
-        'surface-enter': '280ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'surface-enter': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
-        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '400' }],
+        'display-md-mobile': ['26px', { lineHeight: '32px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '34px', fontWeight: '500' }],
+        'headline-md': ['22px', { lineHeight: '28px', fontWeight: '500' }],
+        'headline-sm': ['18px', { lineHeight: '24px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '600' }],
       },
     },
   },
 };
 if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
-    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; vertical-align: middle; }
     [hidden] { display: none !important; }
-    .card-3d {
-      position: relative;
-      transform-style: preserve-3d;
-      will-change: transform;
-      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
-    }
-    .card-3d::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.2s ease;
-      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 110, 53, 0.16), transparent 65%);
-    }
-    .card-3d:hover::after { opacity: 1; }
-  .lc-no-scrollbar::-webkit-scrollbar{display:none!important;height:0!important;width:0!important}
+    .lc-no-scrollbar::-webkit-scrollbar{display:none!important;height:0!important;width:0!important}
   </style>
 </head>
 <body class="bg-background text-on-background font-body antialiased">
-  <div class="min-h-[1024px] flex flex-col bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
-
-    <!-- Shared Admin Header Shell -->
+  <div class="min-h-screen flex flex-col bg-background">
     <header class="sticky top-0 z-30 bg-background/95 backdrop-blur-md shadow-lg">
       <div class="max-w-7xl mx-auto px-4 lg:px-8 py-2.5 lg:py-3 flex items-center justify-between gap-4">
         <a href="../admin-dashboard/AdminDashboard.html" class="inline-flex items-center gap-2.5 text-on-surface hover:opacity-85 shrink-0">
@@ -150,7 +67,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-6">
           <div class="md:col-span-6 flex flex-col gap-2">
             <span class="font-label text-label-sm uppercase tracking-wider text-ember">Admin Studio Modules (1 &rarr; 8)</span>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2"><a href="../admin-dashboard/AdminDashboard.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface hover:border-ember">1. Overview</a><a href="../admin-orders/AdminOrders.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface hover:border-ember">2. Orders</a><a href="../admin-workflow/AdminWorkflow.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface hover:border-ember">3. Workflow</a><a href="../admin-clients/AdminClients.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface hover:border-ember">4. Clients</a><a href="../admin-crm/AdminCrm.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface hover:border-ember">5. CRM</a><a href="../admin-database/AdminDatabase.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface hover:border-ember">6. Database</a><a href="../admin-whatsapp/AdminWhatsapp.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface hover:border-ember">7. WhatsApp</a><a href="../admin-pricing/AdminPricing.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface hover:border-ember">8. Pricing</a></div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2"><a href="../admin-dashboard/AdminDashboard.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface hover:border-ember">1. Overview</a><a href="../admin-orders/AdminOrders.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface hover:border-ember">2. Orders</a><a href="../admin-workflow/AdminWorkflow.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface hover:border-ember">3. Workflow</a><a href="../admin-clients/AdminClients.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface hover:border-ember">4. Clients</a><a href="../admin-crm/AdminCrm.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface hover:border-ember">5. CRM</a><a href="../admin-database/AdminDatabase.html" class="px-3 py-2 rounded-xl border border-ember/60 bg-surface-container font-label text-label-sm text-ember">6. Database</a><a href="../admin-whatsapp/AdminWhatsapp.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface hover:border-ember">7. WhatsApp</a><a href="../admin-pricing/AdminPricing.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface hover:border-ember">8. Pricing</a></div>
           </div>
           <div class="md:col-span-6 flex flex-col gap-2">
             <span class="font-label text-label-sm uppercase tracking-wider text-ember">Client-Facing Site</span>
@@ -170,111 +87,104 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
     </header>
 
-    <main class="flex-1 max-w-7xl mx-auto px-5 lg:px-8 py-10 lg:py-12 w-full flex flex-col gap-8">
+    <main class="flex-1 max-w-7xl mx-auto px-5 lg:px-8 py-8 lg:py-10 w-full flex flex-col gap-6">
 
       <!-- 3D Atmospheric Header -->
-      <section id="stage-3d-header" class="relative overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-low p-6 lg:p-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-        <canvas id="ambient-3d-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-50" aria-hidden="true"></canvas>
-        <div class="relative z-10 flex flex-col gap-2">
-          <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-ember">PostgreSQL / Studio Schema Explorer</span>
-          <h1 data-design-text-token="display-md-mobile" class="font-display text-display-md-mobile lg:text-display-md text-on-surface">Studio Database</h1>
-          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose">
-            Inspect live records across clients, orders, Razorpay/UPI payments, client reviews, and cloud vault assets.
+      <section id="stage-3d-header" class="relative overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-low p-6 lg:p-7 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <canvas id="ambient-3d-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-40" aria-hidden="true"></canvas>
+        <div class="relative z-10 flex flex-col gap-1.5">
+          <span class="font-label text-label-sm uppercase text-ember">Private Cloud Database &middot; JWT Protected</span>
+          <h1 class="font-display text-display-md-mobile lg:text-display-md text-on-surface">Studio Database Console</h1>
+          <p class="font-body text-body-sm text-on-surface-variant max-w-2xl">
+            Single source of truth for pricing, services, sample images, orders, payments, reviews, API keys, and login JWT sessions. Only authenticated Admin tokens can read or modify private data.
           </p>
         </div>
-        <div class="relative z-10 flex items-center gap-3 shrink-0">
-          <button id="export-btn" type="button" class="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full bg-primary text-on-primary font-label text-label-lg whitespace-nowrap">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
-            <span>Export Snapshot</span>
+        <div id="jwt-header-actions" hidden class="relative z-10 flex flex-wrap items-center gap-2 shrink-0">
+          <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-surface-container border border-success/50 font-label text-[11px] text-success">
+            <span class="w-2 h-2 rounded-full bg-success"></span>
+            <span id="jwt-email-badge">Admin</span>
+          </span>
+          <button id="copy-jwt-btn" type="button" class="h-9 px-3.5 rounded-full border border-outline-variant bg-surface-container font-label text-label-sm text-on-surface-variant hover:text-on-surface hover:border-ember cursor-pointer">Copy JWT</button>
+          <button id="logout-btn" type="button" class="h-9 px-3.5 rounded-full border border-error/50 bg-surface-container font-label text-label-sm text-error hover:bg-crimson/40 cursor-pointer">Logout &amp; Revoke</button>
+        </div>
+      </section>
+
+      <!-- ADMIN LOGIN GATE -->
+      <section id="login-gate" class="max-w-md w-full mx-auto my-6 rounded-2xl border border-ember/60 bg-surface-container-low p-6 lg:p-8 flex flex-col gap-5">
+        <div class="flex flex-col gap-1">
+          <span class="font-label text-label-sm uppercase text-ember">Restricted Access</span>
+          <h2 class="font-headline text-headline-md text-on-surface">Admin Sign In</h2>
+          <p class="font-body text-body-sm text-on-surface-variant">A fresh HS256 JWT token is generated on every login and verified on every database request.</p>
+        </div>
+        <form id="admin-login-form" class="flex flex-col gap-4">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-sm uppercase text-on-surface-variant">Admin Email</span>
+            <input id="login-email" type="email" required autocomplete="username" placeholder="suribabujaladani4@gmail.com" class="h-11 px-4 rounded-xl bg-surface-container border border-outline-variant text-on-surface placeholder-outline focus:border-ember focus:ring-0">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-sm uppercase text-on-surface-variant">Admin Password</span>
+            <input id="login-password" type="password" required autocomplete="current-password" placeholder="Enter admin password" class="h-11 px-4 rounded-xl bg-surface-container border border-outline-variant text-on-surface placeholder-outline focus:border-ember focus:ring-0">
+          </label>
+          <span id="login-error" class="font-body text-body-sm text-error" role="alert"></span>
+          <button id="login-submit-btn" type="submit" class="h-11 rounded-full bg-primary text-on-primary font-label text-label-lg cursor-pointer hover:-translate-y-0.5 transition-transform">
+            Sign In &amp; Generate JWT
           </button>
-        </div>
+        </form>
       </section>
 
-      <!-- Collection Selector Tabs -->
-      <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Database tables">
-        <button type="button" data-tbl="payments" class="db-tab px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md tabular-nums">payments (142)</button>
-        <button type="button" data-tbl="clients" class="db-tab px-4 py-2 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md tabular-nums hover:border-ember">clients (64)</button>
-        <button type="button" data-tbl="orders" class="db-tab px-4 py-2 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md tabular-nums hover:border-ember">orders (158)</button>
-        <button type="button" data-tbl="reviews" class="db-tab px-4 py-2 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md tabular-nums hover:border-ember">reviews (89)</button>
+      <!-- PROTECTED DATABASE CONSOLE -->
+      <div id="db-console" hidden class="flex flex-col gap-6">
+
+        <!-- JWT Metadata Strip -->
+        <div class="rounded-xl border border-outline-variant bg-surface-container-low px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-[12px] text-on-surface-variant">
+          <span>Active JWT ID: <code id="jwt-jti" class="text-ember font-mono"></code></span>
+          <span>Expires: <strong id="jwt-exp" class="text-on-surface"></strong></span>
+          <span id="db-toast" class="text-success font-medium"></span>
+        </div>
+
+        <!-- Collection Tabs -->
+        <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Database collections">
+          <button type="button" data-col="pricing" class="db-col-tab px-4 py-2 rounded-full bg-ember text-on-ember font-label text-label-sm cursor-pointer">Pricing &amp; Services</button>
+          <button type="button" data-col="samples" class="db-col-tab px-4 py-2 rounded-full border border-outline-variant bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label text-label-sm cursor-pointer">Sample Images</button>
+          <button type="button" data-col="orders" class="db-col-tab px-4 py-2 rounded-full border border-outline-variant bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label text-label-sm cursor-pointer">Orders</button>
+          <button type="button" data-col="payments" class="db-col-tab px-4 py-2 rounded-full border border-outline-variant bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label text-label-sm cursor-pointer">Payments</button>
+          <button type="button" data-col="reviews" class="db-col-tab px-4 py-2 rounded-full border border-outline-variant bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label text-label-sm cursor-pointer">Reviews</button>
+          <button type="button" data-col="api_keys" class="db-col-tab px-4 py-2 rounded-full border border-outline-variant bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label text-label-sm cursor-pointer">API Keys &amp; Contact</button>
+          <button type="button" data-col="sessions" class="db-col-tab px-4 py-2 rounded-full border border-outline-variant bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label text-label-sm cursor-pointer">JWT Sessions &amp; Password</button>
+        </div>
+
+        <!-- Collection Editor Workspace -->
+        <section class="rounded-2xl border border-outline-variant bg-surface-container-low p-5 lg:p-6 flex flex-col gap-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-outline-variant pb-4">
+            <div>
+              <h2 id="col-title" class="font-headline text-headline-md text-on-surface">Pricing &amp; Services</h2>
+              <p id="col-meta" class="font-body text-body-sm text-outline">Loading from private Vercel Blob database...</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="reveal-keys-btn" hidden type="button" class="h-9 px-3.5 rounded-full border border-outline-variant bg-surface-container font-label text-label-sm text-warning cursor-pointer">Reveal Secrets</button>
+              <button id="add-row-btn" type="button" class="h-9 px-4 rounded-full border border-ember bg-surface-container font-label text-label-sm text-on-surface cursor-pointer">+ Add Row</button>
+              <button id="reload-col-btn" type="button" class="h-9 px-3.5 rounded-full border border-outline-variant bg-surface-container font-label text-label-sm text-on-surface-variant hover:text-on-surface cursor-pointer">Refresh</button>
+              <button id="save-col-btn" type="button" class="h-9 px-5 rounded-full bg-primary text-on-primary font-label text-label-sm cursor-pointer">Save to Database</button>
+            </div>
+          </div>
+
+          <div id="col-body" class="flex flex-col gap-3 overflow-x-auto"></div>
+
+          <!-- Change Admin Password Form (shown only on sessions tab) -->
+          <form id="pw-form" hidden class="mt-4 pt-5 border-t border-outline-variant grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+            <div class="sm:col-span-3">
+              <h3 class="font-headline text-headline-sm text-on-surface">Change Admin Password</h3>
+              <p class="font-body text-body-sm text-outline">Re-hashed immediately using Node.js scrypt in <code>db/admin_users.json</code>.</p>
+            </div>
+            <label class="flex flex-col gap-1"><span class="font-label text-[11px] uppercase text-outline">Current Password</span><input id="pw-cur" type="password" required class="h-10 px-3 rounded-xl bg-surface-container border border-outline-variant text-on-surface"></label>
+            <label class="flex flex-col gap-1"><span class="font-label text-[11px] uppercase text-outline">New Password (8+ chars)</span><input id="pw-new" type="password" required minlength="8" class="h-10 px-3 rounded-xl bg-surface-container border border-outline-variant text-on-surface"></label>
+            <button type="submit" class="h-10 px-5 rounded-full bg-primary text-on-primary font-label text-label-sm cursor-pointer">Update Password</button>
+          </form>
+        </section>
+
       </div>
-
-      <!-- Data Grid + Live JSON Inspector -->
-      <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-
-        <div class="lg:col-span-8 rounded-xl bg-surface-container-low border border-outline-variant overflow-hidden">
-          <div class="px-6 py-4 border-b border-outline-variant flex items-center justify-between">
-            <span id="tbl-title" class="font-headline text-headline-sm text-on-surface">Table: payments</span>
-            <span id="export-status" class="font-label text-label-sm text-ember">Read-only live mirror</span>
-          </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse">
-              <thead>
-                <tr class="border-b border-outline-variant bg-surface-container">
-                  <th class="px-5 py-3 font-label text-label-sm uppercase text-on-surface-variant">Record ID</th>
-                  <th class="px-5 py-3 font-label text-label-sm uppercase text-on-surface-variant">Primary Field</th>
-                  <th class="px-5 py-3 font-label text-label-sm uppercase text-on-surface-variant">Value / Meta</th>
-                  <th class="px-5 py-3 font-label text-label-sm uppercase text-on-surface-variant">Receipt / Sync</th>
-                </tr>
-              </thead>
-              <tbody id="db-rows" class="divide-y divide-outline-variant font-body text-body-md">
-                <tr class="db-row cursor-pointer hover:bg-surface-container" data-json="{&#34;id&#34;:&#34;pay_Rzp9xK4mN28&#34;,&#34;order_id&#34;:&#34;#LC-2045&#34;,&#34;method&#34;:&#34;Google Pay (UPI)&#34;,&#34;amount_inr&#34;:9625,&#34;whatsapp_receipt&#34;:&#34;sent&#34;,&#34;email_receipt&#34;:&#34;sent&#34;}">
-                  <td class="px-5 py-3.5 text-ember tabular-nums">pay_Rzp9xK4mN28</td>
-                  <td class="px-5 py-3.5 text-on-surface">Ananya &amp; Vikram (#LC-2045)</td>
-                  <td class="px-5 py-3.5 text-on-surface-variant tabular-nums">₹9,625 · GPay UPI</td>
-                  <td class="px-5 py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-surface-container border border-ember font-label text-label-sm text-ember">WA + Email Sent</span></td>
-                </tr>
-                <tr class="db-row cursor-pointer hover:bg-surface-container" data-json="{&#34;id&#34;:&#34;pay_Rzp7bL2qW11&#34;,&#34;order_id&#34;:&#34;#LC-2042&#34;,&#34;method&#34;:&#34;Razorpay Card&#34;,&#34;amount_inr&#34;:5625,&#34;whatsapp_receipt&#34;:&#34;sent&#34;,&#34;email_receipt&#34;:&#34;sent&#34;}">
-                  <td class="px-5 py-3.5 text-ember tabular-nums">pay_Rzp7bL2qW11</td>
-                  <td class="px-5 py-3.5 text-on-surface">Zaveri Jewels (#LC-2042)</td>
-                  <td class="px-5 py-3.5 text-on-surface-variant tabular-nums">₹5,625 · Razorpay</td>
-                  <td class="px-5 py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-surface-container border border-ember font-label text-label-sm text-ember">WA + Email Sent</span></td>
-                </tr>
-                <tr class="db-row cursor-pointer hover:bg-surface-container" data-json="{&#34;id&#34;:&#34;pay_Rzp5mN8vC04&#34;,&#34;order_id&#34;:&#34;#LC-2043&#34;,&#34;method&#34;:&#34;PhonePe (UPI)&#34;,&#34;amount_inr&#34;:14000,&#34;whatsapp_receipt&#34;:&#34;sent&#34;,&#34;email_receipt&#34;:&#34;sent&#34;}">
-                  <td class="px-5 py-3.5 text-ember tabular-nums">pay_Rzp5mN8vC04</td>
-                  <td class="px-5 py-3.5 text-on-surface">Kaveri Roasters (#LC-2043)</td>
-                  <td class="px-5 py-3.5 text-on-surface-variant tabular-nums">₹14,000 · PhonePe</td>
-                  <td class="px-5 py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-surface-container border border-ember font-label text-label-sm text-ember">WA + Email Sent</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- JSON Row Inspector -->
-        <aside class="card-3d lg:col-span-4 rounded-xl bg-surface-container-low border border-outline-variant p-5 flex flex-col gap-3">
-          <span class="font-label text-label-sm uppercase text-ember">Row JSON Inspector</span>
-          <pre id="json-preview" class="rounded-lg bg-surface-container border border-outline-variant p-4 font-body text-body-sm text-on-surface overflow-x-auto whitespace-pre-wrap">{
-  &#34;id&#34;: &#34;pay_Rzp9xK4mN28&#34;,
-  &#34;order_id&#34;: &#34;#LC-2045&#34;,
-  &#34;method&#34;: &#34;Google Pay (UPI)&#34;,
-  &#34;amount_inr&#34;: 9625,
-  &#34;whatsapp_receipt&#34;: &#34;sent&#34;,
-  &#34;email_receipt&#34;: &#34;sent&#34;
-}</pre>
-          <span class="font-body text-body-sm text-on-surface-variant">Click any database row to inspect its live payload.</span>
-        </aside>
-
-      </section>
-
-    
-<!-- LC_ADMIN_NEXT_START -->
-      <section class="w-full pt-2" aria-label="Next admin procedure step">
-        <div class="rounded-2xl border border-ember/45 bg-surface-container p-5 lg:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div class="flex flex-col gap-1">
-            <span class="font-label text-[11px] uppercase tracking-wider text-ember">Step 6 -> 7</span>
-            <h2 class="font-headline text-headline-sm lg:text-headline-md text-on-surface">Send Automated WhatsApp Receipts & Proof Alerts</h2>
-            <p class="font-body text-body-sm text-on-surface-variant">Trigger instant 50% deposit links, proof-ready alerts, and final delivery messages.</p>
-          </div>
-          <a href="../admin-whatsapp/AdminWhatsapp.html" class="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-full bg-primary text-on-primary font-label text-label-md whitespace-nowrap shrink-0 hover:-translate-y-0.5 transition-transform">
-            <span>Go to 7. WhatsApp</span>
-            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
-          </a>
-        </div>
-      </section>
-      <!-- LC_ADMIN_NEXT_END -->
     </main>
 
-    <!-- Shared Admin Footer -->
     <footer class="border-t border-outline-variant bg-background mt-10">
       <div class="max-w-7xl mx-auto px-5 lg:px-8 py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
         <div class="flex flex-col gap-3">
@@ -290,9 +200,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <a href="../admin-workflow/AdminWorkflow.html" class="text-on-surface-variant hover:text-on-surface">3. Workflow</a>
             <a href="../admin-clients/AdminClients.html" class="text-on-surface-variant hover:text-on-surface">4. Clients</a>
             <a href="../admin-crm/AdminCrm.html" class="text-on-surface-variant hover:text-on-surface">5. CRM</a>
-            <a href="../admin-database/AdminDatabase.html" class="text-on-surface-variant hover:text-on-surface">6. Database</a>
+            <a href="../admin-database/AdminDatabase.html" class="text-ember hover:underline font-medium">6. Database</a>
             <a href="../admin-whatsapp/AdminWhatsapp.html" class="text-on-surface-variant hover:text-on-surface">7. WhatsApp</a>
-            <a href="../admin-pricing/AdminPricing.html" class="text-ember hover:underline font-medium">8. Pricing Manager</a>
+            <a href="../admin-pricing/AdminPricing.html" class="text-on-surface-variant hover:text-on-surface">8. Pricing Manager</a>
           </div>
         </div>
         <div class="flex flex-col gap-2">
@@ -308,77 +218,278 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </footer>
   </div>
 
+  <script src="../../js/studio-pricing.js?v=2"></script>
+  <script src="../../js/studio-nav.js?v=5" defer></script>
   <script>
     (function () {
-      const jsonPreview = document.getElementById('json-preview');
-      document.querySelectorAll('.db-row').forEach((row) => {
-        row.addEventListener('click', () => {
-          try {
-            jsonPreview.textContent = JSON.stringify(JSON.parse(row.dataset.json), null, 2);
-          } catch (e) {}
-        });
+      var activeCol = 'pricing';
+      var items = [];
+      var revealSecrets = false;
+
+      var loginGate = document.getElementById('login-gate');
+      var dbConsole = document.getElementById('db-console');
+      var jwtActions = document.getElementById('jwt-header-actions');
+      var colBody = document.getElementById('col-body');
+      var toastEl = document.getElementById('db-toast');
+      var pwForm = document.getElementById('pw-form');
+
+      function esc(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+      function toast(msg, isErr) {
+        toastEl.textContent = msg;
+        toastEl.className = isErr ? 'text-error font-medium' : 'text-success font-medium';
+      }
+
+      function showLoggedOut() {
+        loginGate.hidden = false;
+        dbConsole.hidden = true;
+        jwtActions.hidden = true;
+      }
+
+      function showLoggedIn(sess) {
+        loginGate.hidden = true;
+        dbConsole.hidden = false;
+        jwtActions.hidden = false;
+        document.getElementById('jwt-email-badge').textContent = sess.email || 'Admin';
+        document.getElementById('jwt-jti').textContent = sess.jti || '';
+        document.getElementById('jwt-exp').textContent = sess.expiresAt ? new Date(sess.expiresAt).toLocaleString('en-IN') : '';
+        loadCollection(activeCol);
+      }
+
+      async function boot() {
+        if (!window.LCAdminAPI.getToken()) return showLoggedOut();
+        try {
+          var me = await window.LCAdminAPI.me();
+          showLoggedIn(me);
+        } catch (e) {
+          showLoggedOut();
+        }
+      }
+
+      document.getElementById('admin-login-form').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var errEl = document.getElementById('login-error');
+        var btn = document.getElementById('login-submit-btn');
+        errEl.textContent = '';
+        btn.disabled = true;
+        btn.textContent = 'Signing in...';
+        try {
+          var sess = await window.LCAdminAPI.login(
+            document.getElementById('login-email').value.trim(),
+            document.getElementById('login-password').value
+          );
+          document.getElementById('login-password').value = '';
+          toast('Fresh JWT generated & session recorded.');
+          showLoggedIn(sess);
+        } catch (err) {
+          errEl.textContent = err.message || 'Login failed.';
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Sign In & Generate JWT';
+        }
       });
 
-      document.querySelectorAll('.db-tab').forEach((tab) => {
-        tab.addEventListener('click', () => {
-          document.querySelectorAll('.db-tab').forEach((t) => {
-            t.className = t === tab
-              ? 'db-tab px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md tabular-nums'
-              : 'db-tab px-4 py-2 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md tabular-nums hover:border-ember';
+      document.getElementById('logout-btn').addEventListener('click', async function () {
+        await window.LCAdminAPI.logout();
+        showLoggedOut();
+      });
+
+      document.getElementById('copy-jwt-btn').addEventListener('click', function () {
+        var t = window.LCAdminAPI.getToken();
+        if (t && navigator.clipboard) {
+          navigator.clipboard.writeText(t).then(function () { toast('JWT copied to clipboard.'); });
+        }
+      });
+
+      var TITLES = {
+        pricing: 'Pricing & Services (Syncs Live to Client Portal)',
+        samples: 'Sample Images (Edit URL / Alt / Title)',
+        orders: 'Client Orders',
+        payments: 'Payments & Receipts',
+        reviews: 'Client Reviews',
+        api_keys: 'API Keys & Studio Contact Config',
+        sessions: 'Issued JWT Login Tokens & Admin Password'
+      };
+
+      async function loadCollection(col) {
+        activeCol = col;
+        document.getElementById('col-title').textContent = TITLES[col] || col;
+        document.getElementById('col-meta').textContent = 'Loading...';
+        document.getElementById('reveal-keys-btn').hidden = (col !== 'api_keys');
+        document.getElementById('add-row-btn').hidden = (col === 'sessions' || col === 'api_keys');
+        document.getElementById('save-col-btn').hidden = (col === 'sessions');
+        pwForm.hidden = (col !== 'sessions');
+
+        try {
+          var doc = await window.LCAdminAPI.getCollection(col, col === 'api_keys' && revealSecrets);
+          items = Array.isArray(doc.items) ? doc.items : [];
+          document.getElementById('col-meta').textContent = items.length + ' records · Last updated ' + (doc.updatedAt ? new Date(doc.updatedAt).toLocaleString('en-IN') : 'just now');
+          renderCollection();
+        } catch (err) {
+          if (err.status === 401) showLoggedOut();
+          toast(err.message, true);
+        }
+      }
+
+      function inputCell(idx, field, val, type, cls) {
+        return '<input data-idx="' + idx + '" data-field="' + field + '" type="' + (type || 'text') + '" value="' + esc(val) + '" class="h-9 px-2.5 rounded-lg bg-surface-container border border-outline-variant text-on-surface text-[12.5px] focus:border-ember focus:ring-0 ' + (cls || 'w-full') + '">';
+      }
+
+      function renderCollection() {
+        if (!items.length) {
+          colBody.innerHTML = '<div class="py-10 text-center text-outline text-body-sm">No records yet. Click "+ Add Row" to create one.</div>';
+          return;
+        }
+        if (activeCol === 'pricing') {
+          colBody.innerHTML = '<table class="w-full min-w-[820px] text-left border-collapse"><thead><tr class="text-[11px] uppercase text-ember border-b border-outline-variant"><th class="py-2 px-2">Track</th><th class="py-2 px-2">Category</th><th class="py-2 px-2">Service Name</th><th class="py-2 px-2 w-28">Price ₹</th><th class="py-2 px-2 w-24">Unit</th><th class="py-2 px-2 w-28">Turnaround</th><th class="w-10"></th></tr></thead><tbody class="divide-y divide-outline-variant/60">' +
+            items.map(function (it, i) {
+              return '<tr><td class="p-1.5 w-16">' + inputCell(i,'track',it.track || 1,'number','w-16 text-center') + '</td>' +
+                '<td class="p-1.5">' + inputCell(i,'category',it.category) + '</td>' +
+                '<td class="p-1.5">' + inputCell(i,'name',it.name) + '</td>' +
+                '<td class="p-1.5">' + inputCell(i,'price',it.price,'number','w-full tabular-nums') + '</td>' +
+                '<td class="p-1.5">' + inputCell(i,'unit',it.unit || '') + '</td>' +
+                '<td class="p-1.5">' + inputCell(i,'turnaround',it.turnaround || '') + '</td>' +
+                '<td class="p-1.5"><button type="button" data-del="' + i + '" class="w-8 h-8 rounded-full text-outline hover:text-error cursor-pointer">&times;</button></td></tr>';
+            }).join('') + '</tbody></table>';
+          return;
+        }
+        if (activeCol === 'samples') {
+          colBody.innerHTML = '<div class="grid grid-cols-1 md:grid-cols-2 gap-4">' +
+            items.map(function (it, i) {
+              var prev = /^https?:|^data:/.test(it.url || '') ? it.url : ('../..' + (it.url || ''));
+              return '<div class="rounded-xl border border-outline-variant bg-surface-container p-4 flex flex-col gap-2.5">' +
+                '<div class="flex items-start gap-3"><img src="' + esc(prev) + '" alt="' + esc(it.alt) + '" class="w-24 h-18 object-cover rounded-lg border border-outline-variant shrink-0 bg-surface-container-highest">' +
+                '<div class="flex-1 flex flex-col gap-1.5">' + inputCell(i,'title',it.title) + inputCell(i,'category',it.category) + '</div>' +
+                '<button type="button" data-del="' + i + '" class="w-8 h-8 rounded-full text-outline hover:text-error cursor-pointer">&times;</button></div>' +
+                '<label class="text-[10px] uppercase text-outline">Slot Key (maps to client pages)' + inputCell(i,'slot',it.slot || '') + '</label>' +
+                '<label class="text-[10px] uppercase text-outline">Image URL (https:// or /assets/samples/...)' + inputCell(i,'url',it.url || '') + '</label>' +
+                '<label class="text-[10px] uppercase text-outline">Alt Text' + inputCell(i,'alt',it.alt || '') + '</label>' +
+                '</div>';
+            }).join('') + '</div>';
+          return;
+        }
+        if (activeCol === 'api_keys') {
+          colBody.innerHTML = items.map(function (it, i) {
+            return '<div class="rounded-xl border border-outline-variant bg-surface-container p-4 grid grid-cols-1 md:grid-cols-12 gap-3 items-center">' +
+              '<div class="md:col-span-4"><div class="font-label text-label-md text-on-surface">' + esc(it.label || it.id) + (it.secret ? ' <span class="text-[10px] px-2 py-0.5 rounded-full bg-crimson text-on-surface ml-1">SECRET</span>' : '') + '</div><div class="font-body text-[11px] text-outline">' + esc(it.note || '') + '</div></div>' +
+              '<div class="md:col-span-8">' + inputCell(i,'value',it.value || '', (it.secret && !revealSecrets) ? 'text' : 'text', 'w-full font-mono text-[12px]') + '</div></div>';
+          }).join('');
+          return;
+        }
+        if (activeCol === 'sessions') {
+          colBody.innerHTML = '<table class="w-full min-w-[700px] text-left border-collapse"><thead><tr class="text-[11px] uppercase text-ember border-b border-outline-variant"><th class="py-2 px-2">JWT ID (jti)</th><th class="py-2 px-2">Email</th><th class="py-2 px-2">Issued</th><th class="py-2 px-2">Expires</th><th class="py-2 px-2">Status</th><th class="py-2 px-2">Action</th></tr></thead><tbody class="divide-y divide-outline-variant/60 text-[12.5px]">' +
+            items.map(function (s) {
+              var st = s.revoked ? '<span class="text-error">Revoked</span>' : '<span class="text-success">Active</span>';
+              var btn = s.revoked ? '' : '<button type="button" data-revoke="' + esc(s.jti) + '" class="px-3 py-1 rounded-full border border-error/50 text-error text-[11px] cursor-pointer">Revoke</button>';
+              return '<tr><td class="p-2 font-mono text-[11px] text-on-surface-variant">' + esc(String(s.jti || '').slice(0, 18)) + '…</td><td class="p-2">' + esc(s.email) + '</td><td class="p-2 text-outline">' + esc(s.issuedAt ? new Date(s.issuedAt).toLocaleString('en-IN') : '') + '</td><td class="p-2 text-outline">' + esc(s.expiresAt ? new Date(s.expiresAt).toLocaleString('en-IN') : '') + '</td><td class="p-2">' + st + '</td><td class="p-2">' + btn + '</td></tr>';
+            }).join('') + '</tbody></table>';
+          return;
+        }
+        // Orders, Payments, Reviews — clean generic editable cards
+        colBody.innerHTML = items.map(function (it, i) {
+          var keys = Object.keys(it).filter(function (k) { return k !== 'id' && k !== 'createdAt' && k !== 'updatedAt'; });
+          return '<div class="rounded-xl border border-outline-variant bg-surface-container p-4 flex flex-col gap-2">' +
+            '<div class="flex items-center justify-between"><span class="font-label text-label-sm text-ember">' + esc(it.id) + '</span><button type="button" data-del="' + i + '" class="text-outline hover:text-error text-label-sm cursor-pointer">Delete</button></div>' +
+            '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">' +
+              keys.map(function (k) {
+                return '<label class="flex flex-col gap-1 text-[10px] uppercase text-outline">' + esc(k) + inputCell(i, k, it[k], (typeof it[k] === 'number' ? 'number' : 'text')) + '</label>';
+              }).join('') +
+            '</div></div>';
+        }).join('');
+      }
+
+      colBody.addEventListener('input', function (e) {
+        var idx = e.target.getAttribute('data-idx');
+        var field = e.target.getAttribute('data-field');
+        if (idx === null || !field) return;
+        items[Number(idx)][field] = e.target.type === 'number' ? Number(e.target.value || 0) : e.target.value;
+      });
+
+      colBody.addEventListener('click', async function (e) {
+        var delBtn = e.target.closest('[data-del]');
+        if (delBtn) {
+          items.splice(Number(delBtn.getAttribute('data-del')), 1);
+          renderCollection();
+          toast('Row removed — click "Save to Database" to commit.');
+          return;
+        }
+        var revBtn = e.target.closest('[data-revoke]');
+        if (revBtn) {
+          var jti = revBtn.getAttribute('data-revoke');
+          await window.LCAdminAPI.deleteItem('sessions', jti);
+          toast('JWT revoked: ' + jti.slice(0, 10) + '…');
+          loadCollection('sessions');
+        }
+      });
+
+      document.querySelectorAll('.db-col-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          document.querySelectorAll('.db-col-tab').forEach(function (t) {
+            t.className = 'db-col-tab px-4 py-2 rounded-full border border-outline-variant bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label text-label-sm cursor-pointer';
           });
-          document.getElementById('tbl-title').textContent = 'Table: ' + tab.dataset.tbl;
+          tab.className = 'db-col-tab px-4 py-2 rounded-full bg-ember text-on-ember font-label text-label-sm cursor-pointer';
+          revealSecrets = false;
+          loadCollection(tab.getAttribute('data-col'));
         });
       });
 
-      document.getElementById('export-btn').addEventListener('click', () => {
-        document.getElementById('export-status').textContent = 'Snapshot queued for download';
+      document.getElementById('reveal-keys-btn').addEventListener('click', function () {
+        revealSecrets = !revealSecrets;
+        this.textContent = revealSecrets ? 'Hide Secrets' : 'Reveal Secrets';
+        loadCollection('api_keys');
       });
 
-      document.querySelectorAll('.card-3d').forEach((card) => {
-        card.addEventListener('pointermove', (e) => {
-          const rect = card.getBoundingClientRect();
-          const x = e.clientX - rect.left, y = e.clientY - rect.top;
-          const nx = (x / rect.width) - 0.5, ny = (y / rect.height) - 0.5;
-          card.style.setProperty('--mx', x + 'px'); card.style.setProperty('--my', y + 'px');
-          card.style.transform = `perspective(900px) rotateX(${(-ny * 8).toFixed(2)}deg) rotateY(${(nx * 8).toFixed(2)}deg) translate3d(0, 0, 6px)`;
-        });
-        card.addEventListener('pointerleave', () => {
-          card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translate3d(0, 0, 0)';
-        });
+      document.getElementById('reload-col-btn').addEventListener('click', function () { loadCollection(activeCol); });
+
+      document.getElementById('add-row-btn').addEventListener('click', function () {
+        var templates = {
+          pricing:  { id: 'svc-' + Date.now(), track: 1, category: 'New Service', name: 'Custom Package', price: 1500, unit: '', turnaround: '48 hours' },
+          samples:  { id: 'img-' + Date.now(), slot: 'custom-slot', title: 'New Sample Image', category: 'Wedding Album', url: '/assets/samples/wedding-album-flatlay.jpg', alt: 'Sample image' },
+          orders:   { id: 'LC-' + Math.floor(2100 + Math.random() * 800), client: 'New Client', phone: '', email: '', service: 'Wedding Album', total: 6500, depositPaid: 0, status: 'Pending Deposit' },
+          payments: { id: 'RCPT-' + Math.floor(2100 + Math.random() * 800), orderId: '', client: 'New Client', method: 'UPI', amount: 3250, status: 'Paid' },
+          reviews:  { id: 'rev-' + Date.now(), name: 'Client Name', category: 'Wedding Album', rating: 5, comment: 'Great work!' }
+        };
+        items.unshift(templates[activeCol] || { id: 'row-' + Date.now(), name: 'New Record' });
+        renderCollection();
       });
 
-      const stage = document.getElementById('stage-3d-header');
-      const canvas = document.getElementById('ambient-3d-canvas');
-      if (!stage || !canvas) return;
-      const ctx = canvas.getContext('2d');
-      let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const particles = Array.from({ length: 28 }, (_, i) => ({
-        x: Math.random(), y: Math.random(), z: 0.35 + Math.random() * 0.95,
-        vx: (Math.random() - 0.5) * 0.00025, vy: -0.00018 - Math.random() * 0.0003,
-        size: 1.5 + Math.random() * 2.5, isGlyph: i % 5 === 0, glyph: ['✦', '+', '·'][i % 3], alpha: 0.25 + Math.random() * 0.5
-      }));
-      function resize() {
-        const rect = stage.getBoundingClientRect();
-        w = rect.width; h = rect.height; canvas.width = w * dpr; canvas.height = h * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      document.getElementById('save-col-btn').addEventListener('click', async function () {
+        try {
+          var res = await window.LCAdminAPI.replaceAll(activeCol, items);
+          toast('Saved ' + activeCol + ' to cloud DB (' + res.count + ' records)!');
+          loadCollection(activeCol);
+        } catch (err) {
+          if (err.status === 401) showLoggedOut();
+          toast(err.message, true);
+        }
+      });
+
+      pwForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        try {
+          await window.LCAdminAPI.changePassword(document.getElementById('pw-cur').value, document.getElementById('pw-new').value);
+          document.getElementById('pw-cur').value = '';
+          document.getElementById('pw-new').value = '';
+          toast('Admin password updated securely (scrypt hash).');
+        } catch (err) {
+          toast(err.message, true);
+        }
+      });
+
+      boot();
+
+      // Ambient 3D canvas
+      var stage = document.getElementById('stage-3d-header'), canvas = document.getElementById('ambient-3d-canvas');
+      if (stage && canvas) {
+        var ctx = canvas.getContext('2d'), w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var pts = Array.from({ length: 24 }, function () { return { x: Math.random(), y: Math.random(), vy: -0.0002 - Math.random() * 0.0003, size: 1.5 + Math.random() * 2, alpha: 0.25 + Math.random() * 0.45 }; });
+        function resize() { var r = stage.getBoundingClientRect(); w = r.width; h = r.height; canvas.width = w * dpr; canvas.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+        resize(); window.addEventListener('resize', resize);
+        (function tick() {
+          ctx.clearRect(0, 0, w, h);
+          pts.forEach(function (p) { p.y += p.vy; if (p.y < -0.05) p.y = 1.05; ctx.globalAlpha = p.alpha; ctx.fillStyle = '#FF6E35'; ctx.beginPath(); ctx.arc(p.x * w, p.y * h, p.size, 0, Math.PI * 2); ctx.fill(); });
+          requestAnimationFrame(tick);
+        })();
       }
-      resize(); window.addEventListener('resize', resize);
-      function tick() {
-        ctx.clearRect(0, 0, w, h);
-        particles.forEach((p) => {
-          p.x += p.vx * p.z; p.y += p.vy * p.z;
-          if (p.y < -0.05) p.y = 1.05; if (p.x < -0.05) p.x = 1.05; if (p.x > 1.05) p.x = -0.05;
-          ctx.save(); ctx.globalAlpha = p.alpha;
-          if (p.isGlyph) { ctx.fillStyle = '#FF6E35'; ctx.font = `${Math.round(10 * p.z)}px Inter, sans-serif`; ctx.fillText(p.glyph, p.x * w, p.y * h); }
-          else { ctx.fillStyle = p.z > 0.85 ? '#FF6E35' : '#EDE7DF'; ctx.beginPath(); ctx.arc(p.x * w, p.y * h, p.size * p.z, 0, Math.PI * 2); ctx.fill(); }
-          ctx.restore();
-        });
-        requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
     })();
   </script>
-
-
-  <script src="../../js/studio-nav.js?v=4" defer></script>
 </body></html>

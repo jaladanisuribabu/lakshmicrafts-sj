@@ -59,6 +59,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
     </header>
     <main class="flex-1 px-4 py-5 flex flex-col gap-4">
+      <div id="m-auth-banner" hidden class="rounded-2xl border border-ember bg-crimson/35 p-3.5 flex items-center justify-between gap-2">
+        <span class="font-body text-[12px] text-on-surface">Admin JWT login required to save changes.</span>
+        <a href="../admin-database/AdminDatabase.html" class="px-3 py-1.5 rounded-full bg-primary text-on-primary font-label text-[11px] shrink-0">Sign In</a>
+      </div>
       <div class="rounded-2xl border border-outline-variant bg-surface-container-low p-4 flex flex-col gap-2">
         <span class="font-label text-[10px] uppercase tracking-wider text-ember">Live Rate Card Control</span>
         <h1 class="font-display text-[26px] leading-tight text-on-surface">Manage Client Pricing</h1>
@@ -75,7 +79,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </main>
     <nav class="fixed bottom-0 inset-x-0 z-40 border-t border-outline-variant bg-surface-container-low/95 backdrop-blur-md px-1 py-1 flex items-center gap-0.5 overflow-x-auto lc-no-scrollbar" style="scrollbar-width:none;-ms-overflow-style:none;" aria-label="Admin Mobile Navigation"><a href="../admin-dashboard-mobile/AdminDashboardMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-2 min-w-[58px] flex-1 shrink-0 text-on-surface-variant"><span class="material-symbols-outlined text-[19px]">dashboard</span><span class="font-label text-[10px] leading-tight whitespace-nowrap">Overview</span></a><a href="../admin-orders-mobile/AdminOrdersMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-2 min-w-[58px] flex-1 shrink-0 text-on-surface-variant"><span class="material-symbols-outlined text-[19px]">receipt_long</span><span class="font-label text-[10px] leading-tight whitespace-nowrap">Orders</span></a><a href="../admin-workflow-mobile/AdminWorkflowMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-2 min-w-[58px] flex-1 shrink-0 text-on-surface-variant"><span class="material-symbols-outlined text-[19px]">view_kanban</span><span class="font-label text-[10px] leading-tight whitespace-nowrap">Workflow</span></a><a href="../admin-clients-mobile/AdminClientsMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-2 min-w-[58px] flex-1 shrink-0 text-on-surface-variant"><span class="material-symbols-outlined text-[19px]">folder_shared</span><span class="font-label text-[10px] leading-tight whitespace-nowrap">Clients</span></a><a href="../admin-crm-mobile/AdminCrmMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-2 min-w-[58px] flex-1 shrink-0 text-on-surface-variant"><span class="material-symbols-outlined text-[19px]">groups</span><span class="font-label text-[10px] leading-tight whitespace-nowrap">CRM</span></a><a href="../admin-database-mobile/AdminDatabaseMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-2 min-w-[58px] flex-1 shrink-0 text-on-surface-variant"><span class="material-symbols-outlined text-[19px]">database</span><span class="font-label text-[10px] leading-tight whitespace-nowrap">Database</span></a><a href="../admin-whatsapp-mobile/AdminWhatsappMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-2 min-w-[58px] flex-1 shrink-0 text-on-surface-variant"><span class="material-symbols-outlined text-[19px]">chat</span><span class="font-label text-[10px] leading-tight whitespace-nowrap">WhatsApp</span></a><a href="../admin-pricing-mobile/AdminPricingMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-2 min-w-[58px] flex-1 shrink-0 text-ember"><span class="material-symbols-outlined text-[19px]">currency_rupee</span><span class="font-label text-[10px] leading-tight whitespace-nowrap">Pricing</span></a></nav>
   </div>
-  <script src="../../js/studio-pricing.js?v=1"></script>
+  <script src="../../js/studio-pricing.js?v=2"></script>
   <script src="../../js/studio-nav.js?v=5" defer></script>
   <script>
     (function () {
@@ -99,10 +103,51 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         var row = e.target.closest('[data-id]'); var it = data.items.find(function (x) { return x.id === row.getAttribute('data-id'); });
         if (it) it[f] = f === 'price' ? Number(e.target.value || 0) : e.target.value;
       });
-      document.getElementById('m-save-btn').addEventListener('click', function () { data = window.LCStudioPricing.save(data); st.textContent = 'Published live to Client Portal!'; });
+      var mAuth = document.getElementById('m-auth-banner');
+      document.getElementById('m-save-btn').addEventListener('click', async function () {
+        if (!window.LCAdminAPI.getToken()) {
+          mAuth.hidden = false;
+          st.textContent = 'Sign in via Studio Database (JWT) first.';
+          st.className = 'font-body text-[12px] text-error';
+          return;
+        }
+        st.textContent = 'Saving to cloud DB...';
+        st.className = 'font-body text-[12px] text-warning';
+        try {
+          await window.LCAdminAPI.replaceAll('pricing', data.items);
+          data = window.LCStudioPricing.save(data);
+          st.textContent = 'Published live to cloud DB & all devices!';
+          st.className = 'font-body text-[12px] text-success';
+        } catch (err) {
+          if (err.status === 401) mAuth.hidden = false;
+          st.textContent = err.message || 'Save failed.';
+          st.className = 'font-body text-[12px] text-error';
+        }
+      });
       document.getElementById('m-add-btn').addEventListener('click', function () { data.items.push({ id: 'svc-' + Date.now(), track: 1, category: 'New Service', name: 'Custom Package', price: 1500, unit: '', turnaround: '48 hours' }); render(); });
-      document.getElementById('m-reset-btn').addEventListener('click', function () { if (confirm('Reset defaults?')) { data = window.LCStudioPricing.reset(); render(); st.textContent = 'Reset to defaults.'; } });
+      document.getElementById('m-reset-btn').addEventListener('click', async function () {
+        if (!confirm('Reset defaults?')) return;
+        data = window.LCStudioPricing.reset();
+        render();
+        if (window.LCAdminAPI.getToken()) {
+          try { await window.LCAdminAPI.replaceAll('pricing', data.items); st.textContent = 'Reset & synced to cloud DB.'; return; } catch (e) {}
+        }
+        st.textContent = 'Reset locally — sign in to sync cloud DB.';
+      });
       render();
+      (async function () {
+        if (!window.LCAdminAPI.getToken()) { mAuth.hidden = false; return; }
+        try {
+          await window.LCAdminAPI.me();
+          var doc = await window.LCAdminAPI.getCollection('pricing');
+          if (doc && Array.isArray(doc.items) && doc.items.length) {
+            data = { updatedAt: doc.updatedAt, items: doc.items };
+            window.LCStudioPricing.save(data);
+            render();
+            st.textContent = 'Synced live from cloud DB.';
+          }
+        } catch (e) { mAuth.hidden = false; }
+      })();
     })();
   </script>
 </body></html>
