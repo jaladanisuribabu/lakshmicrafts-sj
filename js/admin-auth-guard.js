@@ -14,17 +14,15 @@
   function injectAdminAuthBar(sess) {
     var hdr = document.querySelector('header .flex.items-center.gap-2');
     if (!hdr || document.getElementById('lc-admin-logout-btn')) return;
-    var loginLink = document.createElement('a');
-    loginLink.href = '/admin-login/index.html';
-    loginLink.className = 'inline-flex items-center justify-center h-9 px-3 rounded-full border border-outline-variant bg-surface-container-low text-on-surface font-label text-[11px] whitespace-nowrap hover:border-ember';
-    loginLink.textContent = 'Login';
-    hdr.insertBefore(loginLink, hdr.firstChild);
+    // Logged in -> ONLY show Logout button at top right (no Login button)
+    var oldLogin = document.getElementById('lc-admin-login-btn');
+    if (oldLogin) oldLogin.remove();
 
     var btn = document.createElement('button');
     btn.id = 'lc-admin-logout-btn';
     btn.type = 'button';
     btn.title = 'Signed in as ' + (sess.email || 'Admin') + ' — Logout';
-    btn.className = 'inline-flex items-center justify-center h-9 px-3 rounded-full border border-error/50 bg-surface-container-low text-error font-label text-[11px] whitespace-nowrap hover:bg-crimson/40 cursor-pointer';
+    btn.className = 'inline-flex items-center justify-center h-9 px-3.5 rounded-full border border-error/50 bg-surface-container-low text-error font-label text-[11.5px] font-medium whitespace-nowrap hover:bg-crimson/40 cursor-pointer';
     btn.textContent = 'Logout';
     btn.addEventListener('click', async function () {
       var t = localStorage.getItem(TOKEN_KEY) || '';
@@ -33,7 +31,9 @@
       localStorage.removeItem(SESSION_KEY);
       redirectToAdminLogin();
     });
-    hdr.insertBefore(btn, loginLink.nextSibling);
+    var menuBtn = document.getElementById('lc-hdr-menu-btn');
+    if (menuBtn) hdr.insertBefore(btn, menuBtn);
+    else hdr.appendChild(btn);
   }
 
   // Allow local file:// preview, enforce JWT strictly on http/https

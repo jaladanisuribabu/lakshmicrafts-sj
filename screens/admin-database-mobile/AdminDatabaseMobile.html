@@ -1,9 +1,95 @@
 <!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
-  <meta http-equiv="refresh" content="0; url=../../db-console/index.html">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Redirecting to MyConsole DB...</title>
-  <script>window.location.replace('../../db-console/index.html');</script>
-</head><body style="background:#070B12;color:#E6EEF8;font-family:Inter,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;">
-  <p>Database moved to standalone console: <a href="../../db-console/index.html" style="color:#38BDF8;">Open MyConsole DB &rarr;</a></p>
+  <title>lakshmicrafts.sj — Database Login (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#EDE7DF', 'on-primary': '#140706', 'ember': '#FF6E35', 'on-ember': '#140706', 'crimson': '#4E100A',
+        'background': '#0C0303', 'on-background': '#EDE7DF',
+        'surface-container-low': '#1A0908', 'surface-container': '#240D0B', 'surface-container-lowest': '#0C0303',
+        'on-surface': '#EDE7DF', 'on-surface-variant': '#D2C7BE', 'outline': '#A88A80', 'outline-variant': '#4A2A27',
+        'error': '#FCA5A5',
+      },
+      fontFamily: { 'display': ['"Newsreader"', 'serif'], 'headline': ['"Newsreader"', 'serif'], 'body': ['"Inter"', 'sans-serif'], 'label': ['"Inter"', 'sans-serif'] },
+    },
+  },
+};
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .lc-no-scrollbar::-webkit-scrollbar{display:none!important;height:0!important;width:0!important}
+  </style>
+  <script src="../../js/admin-auth-guard.js?v=2"></script>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-background pb-20">
+    <header class="sticky top-0 z-30 bg-background/95 backdrop-blur-md shadow-lg">
+      <div class="px-3.5 py-2.5 flex items-center justify-between gap-2">
+        <a href="../admin-dashboard-mobile/AdminDashboardMobile.html" class="inline-flex items-center gap-1.5 text-on-surface shrink-0">
+          <svg class="w-4 h-4 text-ember shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5C12.7 7.6 16.4 11.3 22.5 12C16.4 12.7 12.7 16.4 12 22.5C11.3 16.4 7.6 12.7 1.5 12C7.6 11.3 11.3 7.6 12 1.5Z"></path></svg>
+          <span class="font-headline text-[17px] leading-none text-on-surface">lakshmicrafts.sj</span>
+          <span class="px-1.5 py-0.5 rounded-full bg-surface-container border border-ember/50 font-label text-[9px] uppercase text-ember">Admin</span>
+        </a>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="lc-hdr-menu-btn" type="button" aria-expanded="false" aria-controls="lc-hdr-mobile-drawer" aria-label="Menu" class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-outline-variant bg-surface-container-low text-on-surface hover:border-ember cursor-pointer relative z-50" onclick="(function(b){var d=document.getElementById('lc-hdr-mobile-drawer');if(!d)return;var open=d.hasAttribute('hidden');if(open){d.removeAttribute('hidden');b.setAttribute('aria-expanded','true');}else{d.setAttribute('hidden','');b.setAttribute('aria-expanded','false');}})(this)">
+            <span class="material-symbols-outlined text-[18px]">menu</span>
+          </button>
+        </div>
+      </div>
+      <nav aria-label="Admin Studio Procedure Navigation" class="w-full border-b-[2px] border-ember bg-[#160706] pt-1"><div class="w-full px-2 sm:px-3 flex items-end gap-0.5 overflow-x-auto lc-no-scrollbar" style="scrollbar-width:none;-ms-overflow-style:none;"><a href="../admin-dashboard-mobile/AdminDashboardMobile.html" class="inline-flex items-center justify-center whitespace-nowrap shrink-0 rounded-t-md px-2 py-1 text-[9.5px] leading-tight font-label font-medium bg-[#341411] text-on-surface border border-b-0 border-outline-variant hover:bg-[#4E100A] hover:border-ember/70 transition-colors"><span>Overview</span></a><a href="../admin-orders-mobile/AdminOrdersMobile.html" class="inline-flex items-center justify-center whitespace-nowrap shrink-0 rounded-t-md px-2 py-1 text-[9.5px] leading-tight font-label font-medium bg-[#341411] text-on-surface border border-b-0 border-outline-variant hover:bg-[#4E100A] hover:border-ember/70 transition-colors"><span>Orders</span></a><a href="../admin-workflow-mobile/AdminWorkflowMobile.html" class="inline-flex items-center justify-center whitespace-nowrap shrink-0 rounded-t-md px-2 py-1 text-[9.5px] leading-tight font-label font-medium bg-[#341411] text-on-surface border border-b-0 border-outline-variant hover:bg-[#4E100A] hover:border-ember/70 transition-colors"><span>Workflow</span></a><a href="../admin-clients-mobile/AdminClientsMobile.html" class="inline-flex items-center justify-center whitespace-nowrap shrink-0 rounded-t-md px-2 py-1 text-[9.5px] leading-tight font-label font-medium bg-[#341411] text-on-surface border border-b-0 border-outline-variant hover:bg-[#4E100A] hover:border-ember/70 transition-colors"><span>Clients</span></a><a href="../admin-whatsapp-mobile/AdminWhatsappMobile.html" class="inline-flex items-center justify-center whitespace-nowrap shrink-0 rounded-t-md px-2 py-1 text-[9.5px] leading-tight font-label font-medium bg-[#341411] text-on-surface border border-b-0 border-outline-variant hover:bg-[#4E100A] hover:border-ember/70 transition-colors"><span>WhatsApp</span></a><a href="../admin-pricing-mobile/AdminPricingMobile.html" class="inline-flex items-center justify-center whitespace-nowrap shrink-0 rounded-t-md px-2 py-1 text-[9.5px] leading-tight font-label font-medium bg-[#341411] text-on-surface border border-b-0 border-outline-variant hover:bg-[#4E100A] hover:border-ember/70 transition-colors"><span>Pricing</span></a><a href="../admin-database-mobile/AdminDatabaseMobile.html" aria-current="page" class="inline-flex items-center justify-center whitespace-nowrap shrink-0 rounded-t-md px-2 py-1 text-[9.5px] leading-tight font-label font-semibold bg-ember text-on-ember border border-b-0 border-ember"><span>Database</span></a></div></nav>
+      <div id="lc-hdr-mobile-drawer" hidden class="border-b border-outline-variant bg-[#0C0303] relative z-50 px-4 py-3.5 flex flex-col gap-3">
+        <div class="flex items-center justify-between text-[11px] text-outline">
+          <a href="../admin-database/AdminDatabase.html" class="hover:text-on-surface">Desktop Admin</a>
+          <a href="../studio-home-mobile/StudioHomeMobile.html" class="hover:text-ember">Live Client Site</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 flex items-center justify-center px-5 py-8">
+      <section class="w-full max-w-sm rounded-2xl bg-surface-container-low border border-outline-variant p-6 flex flex-col gap-4">
+        <div class="flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-ember text-[24px]">database</span>
+          <h1 class="font-display text-[26px] leading-none text-on-surface">Database</h1>
+        </div>
+        <form id="m-db-form" class="flex flex-col gap-3.5">
+          <input id="m-db-email" type="email" required placeholder="Admin email" class="h-11 rounded-xl bg-surface-container-lowest border border-outline-variant px-3.5 text-[14px] text-on-surface">
+          <input id="m-db-pw" type="password" required placeholder="Admin password" class="h-11 rounded-xl bg-surface-container-lowest border border-outline-variant px-3.5 text-[14px] text-on-surface">
+          <p id="m-db-err" class="text-[12px] text-error min-h-[16px]"></p>
+          <button id="m-db-btn" type="submit" class="h-11 rounded-full bg-primary text-on-primary font-label text-[14px] font-medium">Login</button>
+        </form>
+      </section>
+    </main>
+
+    <nav class="fixed bottom-0 inset-x-0 z-40 border-t border-outline-variant bg-surface-container-low/95 backdrop-blur-md px-1 py-1 flex items-center gap-0.5 overflow-x-auto lc-no-scrollbar" style="scrollbar-width:none;-ms-overflow-style:none;" aria-label="Admin Mobile Navigation"><a href="../admin-dashboard-mobile/AdminDashboardMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-2 min-w-[54px] flex-1 shrink-0 text-on-surface-variant"><span class="material-symbols-outlined text-[19px]">dashboard</span><span class="font-label text-[10px] leading-tight whitespace-nowrap">Overview</span></a><a href="../admin-orders-mobile/AdminOrdersMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-2 min-w-[54px] flex-1 shrink-0 text-on-surface-variant"><span class="material-symbols-outlined text-[19px]">receipt_long</span><span class="font-label text-[10px] leading-tight whitespace-nowrap">Orders</span></a><a href="../admin-workflow-mobile/AdminWorkflowMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-2 min-w-[54px] flex-1 shrink-0 text-on-surface-variant"><span class="material-symbols-outlined text-[19px]">view_kanban</span><span class="font-label text-[10px] leading-tight whitespace-nowrap">Workflow</span></a><a href="../admin-clients-mobile/AdminClientsMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-2 min-w-[54px] flex-1 shrink-0 text-on-surface-variant"><span class="material-symbols-outlined text-[19px]">folder_shared</span><span class="font-label text-[10px] leading-tight whitespace-nowrap">Clients</span></a><a href="../admin-whatsapp-mobile/AdminWhatsappMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-2 min-w-[54px] flex-1 shrink-0 text-on-surface-variant"><span class="material-symbols-outlined text-[19px]">chat</span><span class="font-label text-[10px] leading-tight whitespace-nowrap">WhatsApp</span></a><a href="../admin-pricing-mobile/AdminPricingMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-2 min-w-[54px] flex-1 shrink-0 text-on-surface-variant"><span class="material-symbols-outlined text-[19px]">currency_rupee</span><span class="font-label text-[10px] leading-tight whitespace-nowrap">Pricing</span></a><a href="../admin-database-mobile/AdminDatabaseMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-2 min-w-[54px] flex-1 shrink-0 text-ember"><span class="material-symbols-outlined text-[19px]">database</span><span class="font-label text-[10px] leading-tight whitespace-nowrap">Database</span></a></nav>
+  </div>
+  <script src="../../js/studio-nav.js?v=7" defer></script>
+  <script>
+    document.getElementById('m-db-form').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      var err = document.getElementById('m-db-err'), btn = document.getElementById('m-db-btn');
+      err.textContent = ''; btn.disabled = true; btn.textContent = 'Logging in...';
+      try {
+        var res = await fetch('/api/auth?action=login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: document.getElementById('m-db-email').value.trim(), password: document.getElementById('m-db-pw').value })
+        });
+        var data = await res.json().catch(function () { return {}; });
+        if (!res.ok) throw new Error(data.error || 'Invalid credentials.');
+        localStorage.setItem('lc_admin_jwt', data.token);
+        localStorage.setItem('lc_admin_session', JSON.stringify(data));
+        window.location.href = '../../db-console/index.html';
+      } catch (ex) { err.textContent = ex.message || 'Login failed.'; }
+      finally { btn.disabled = false; btn.textContent = 'Login'; }
+    });
+  </script>
 </body></html>
