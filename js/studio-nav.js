@@ -1,4 +1,4 @@
-/* lakshmicrafts.sj — Non-intrusive All-Pages Directory & localStorage State Bridge
+/* lakshmicrafts.sj — Unified Navigation Enhancer, All-Pages Directory & localStorage State Bridge
  * Does NOT modify any page's 3D canvas effects, .card-3d transforms, Tailwind config,
  * typography, colors, or existing inline scripts.
  */
@@ -9,23 +9,23 @@
 
   var SCREENS = {
     client: [
-      { key: 'studio-home', name: 'Studio Home (3D Hero)', icon: 'home', d: '../studio-home/StudioHome.html', m: '../studio-home-mobile/StudioHomeMobile.html' },
-      { key: 'editing-showcase', name: 'Wedding & Editing Showcase', icon: 'photo_library', d: '../editing-showcase/EditingShowcase.html', m: '../editing-showcase-mobile/EditingShowcaseMobile.html' },
-      { key: 'services-pricing', name: 'Services & INR Pricing', icon: 'payments', d: '../services-pricing/ServicesPricing.html', m: '../services-pricing-mobile/ServicesPricingMobile.html' },
-      { key: 'order-proofing', name: 'Order & Client Proofing', icon: 'rate_review', d: '../order-proofing/OrderProofing.html', m: '../order-proofing-mobile/OrderProofingMobile.html' },
-      { key: 'auth-portal', name: 'Client Login & Sign Up (OTP)', icon: 'verified_user', d: '../auth-portal/AuthPortal.html', m: '../auth-portal-mobile/AuthPortalMobile.html' },
-      { key: 'client-reviews', name: 'Client Reviews & Instagram', icon: 'reviews', d: '../client-reviews/ClientReviews.html', m: '../client-reviews-mobile/ClientReviewsMobile.html' },
-      { key: 'order-cart', name: 'Order Cart', icon: 'shopping_bag', d: '../order-cart/OrderCart.html', m: '../order-cart-mobile/OrderCartMobile.html' },
-      { key: 'payments', name: 'Razorpay & UPI Payments', icon: 'account_balance_wallet', d: '../payments/Payments.html', m: '../payments-mobile/PaymentsMobile.html' }
+      { key: 'studio-home', name: 'Studio Home (3D Hero)', d: '../studio-home/StudioHome.html', m: '../studio-home-mobile/StudioHomeMobile.html' },
+      { key: 'editing-showcase', name: 'Wedding & Editing Showcase', d: '../editing-showcase/EditingShowcase.html', m: '../editing-showcase-mobile/EditingShowcaseMobile.html' },
+      { key: 'services-pricing', name: 'Services & INR Pricing', d: '../services-pricing/ServicesPricing.html', m: '../services-pricing-mobile/ServicesPricingMobile.html' },
+      { key: 'order-proofing', name: 'Order & Client Proofing', d: '../order-proofing/OrderProofing.html', m: '../order-proofing-mobile/OrderProofingMobile.html' },
+      { key: 'auth-portal', name: 'Client Login & Sign Up (OTP)', d: '../auth-portal/AuthPortal.html', m: '../auth-portal-mobile/AuthPortalMobile.html' },
+      { key: 'client-reviews', name: 'Client Reviews & Instagram', d: '../client-reviews/ClientReviews.html', m: '../client-reviews-mobile/ClientReviewsMobile.html' },
+      { key: 'order-cart', name: 'Order Cart', d: '../order-cart/OrderCart.html', m: '../order-cart-mobile/OrderCartMobile.html' },
+      { key: 'payments', name: 'Razorpay & UPI Payments', d: '../payments/Payments.html', m: '../payments-mobile/PaymentsMobile.html' }
     ],
     admin: [
-      { key: 'admin-dashboard', name: 'Admin Overview', icon: 'dashboard', d: '../admin-dashboard/AdminDashboard.html', m: '../admin-dashboard-mobile/AdminDashboardMobile.html' },
-      { key: 'admin-orders', name: 'Admin Orders', icon: 'receipt_long', d: '../admin-orders/AdminOrders.html', m: '../admin-orders-mobile/AdminOrdersMobile.html' },
-      { key: 'admin-workflow', name: 'Admin Workflow', icon: 'view_kanban', d: '../admin-workflow/AdminWorkflow.html', m: '../admin-workflow-mobile/AdminWorkflowMobile.html' },
-      { key: 'admin-clients', name: 'Clients Data Storage', icon: 'folder_shared', d: '../admin-clients/AdminClients.html', m: '../admin-clients-mobile/AdminClientsMobile.html' },
-      { key: 'admin-crm', name: 'Admin CRM', icon: 'groups', d: '../admin-crm/AdminCrm.html', m: '../admin-crm-mobile/AdminCrmMobile.html' },
-      { key: 'admin-database', name: 'Studio Database', icon: 'database', d: '../admin-database/AdminDatabase.html', m: '../admin-database-mobile/AdminDatabaseMobile.html' },
-      { key: 'admin-whatsapp', name: 'WhatsApp Integration', icon: 'chat', d: '../admin-whatsapp/AdminWhatsapp.html', m: '../admin-whatsapp-mobile/AdminWhatsappMobile.html' }
+      { key: 'admin-dashboard', name: 'Admin Overview', d: '../admin-dashboard/AdminDashboard.html', m: '../admin-dashboard-mobile/AdminDashboardMobile.html' },
+      { key: 'admin-orders', name: 'Admin Orders', d: '../admin-orders/AdminOrders.html', m: '../admin-orders-mobile/AdminOrdersMobile.html' },
+      { key: 'admin-workflow', name: 'Admin Workflow', d: '../admin-workflow/AdminWorkflow.html', m: '../admin-workflow-mobile/AdminWorkflowMobile.html' },
+      { key: 'admin-clients', name: 'Clients Data Storage', d: '../admin-clients/AdminClients.html', m: '../admin-clients-mobile/AdminClientsMobile.html' },
+      { key: 'admin-crm', name: 'Admin CRM', d: '../admin-crm/AdminCrm.html', m: '../admin-crm-mobile/AdminCrmMobile.html' },
+      { key: 'admin-database', name: 'Studio Database', d: '../admin-database/AdminDatabase.html', m: '../admin-database-mobile/AdminDatabaseMobile.html' },
+      { key: 'admin-whatsapp', name: 'WhatsApp Integration', d: '../admin-whatsapp/AdminWhatsapp.html', m: '../admin-whatsapp-mobile/AdminWhatsappMobile.html' }
     ]
   };
 
@@ -54,22 +54,67 @@
     } catch (e) {}
   }
 
-  // Expose tiny global API for integration/testing
   window.LCStudioStore = {
     getUser: function () { return readStore('lc_user', null); },
-    setUser: function (u) { writeStore('lc_user', u); refreshStatus(); },
-    clearUser: function () { try { localStorage.removeItem('lc_user'); } catch (e) {} refreshStatus(); },
+    setUser: function (u) { writeStore('lc_user', u); refreshUI(); },
+    clearUser: function () { try { localStorage.removeItem('lc_user'); } catch (e) {} refreshUI(); },
     getOrders: function () { return readStore('lc_orders', []); },
     addOrder: function (o) {
       var list = readStore('lc_orders', []);
       list.unshift(o);
       writeStore('lc_orders', list.slice(0, 50));
-      refreshStatus();
+      refreshUI();
     },
     getLastCart: function () { return readStore('lc_cart_state', null); }
   };
 
-  // Capture Auth sign-in/sign-up events safely without blocking inline logic
+  // Enhance unified header links with live auth name & cart badge
+  function syncHeaderBadges() {
+    var user = window.LCStudioStore.getUser();
+    var cart = window.LCStudioStore.getLastCart();
+    var cartCount = 0;
+    if (cart && Array.isArray(cart.items)) {
+      cart.items.forEach(function (it) { cartCount += Number(it.qty || 1); });
+    }
+
+    document.querySelectorAll('[data-lc-auth-label]').forEach(function (el) {
+      if (user && user.name) {
+        var shortName = user.name.trim().split(/\s+/)[0];
+        if (shortName.length > 10) shortName = shortName.slice(0, 10) + '…';
+        el.textContent = shortName;
+      } else {
+        el.textContent = 'Sign In';
+      }
+    });
+
+    document.querySelectorAll('[data-lc-cart-badge]').forEach(function (el) {
+      if (cartCount > 0) {
+        el.textContent = String(cartCount);
+        el.hidden = false;
+      } else {
+        el.hidden = true;
+      }
+    });
+  }
+
+  // Wire responsive hamburger menu toggle on desktop headers when viewed on narrow screens
+  function wireMobileMenuToggle() {
+    var toggle = document.getElementById('lc-hdr-menu-btn');
+    var drawer = document.getElementById('lc-hdr-mobile-drawer');
+    if (!toggle || !drawer) return;
+    toggle.addEventListener('click', function () {
+      var isHidden = drawer.hasAttribute('hidden');
+      if (isHidden) {
+        drawer.removeAttribute('hidden');
+        toggle.setAttribute('aria-expanded', 'true');
+      } else {
+        drawer.setAttribute('hidden', '');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  // Capture Auth sign-in/sign-up & Razorpay/UPI payment completion safely
   function wireStateListeners() {
     var signupForm = document.getElementById('panel-signup');
     if (signupForm) {
@@ -89,7 +134,7 @@
       });
     }
 
-    var loginForm = document.getElementById('panel-login');
+    var loginForm = document.getElementById('panel-signin') || document.getElementById('panel-login');
     if (loginForm) {
       loginForm.addEventListener('submit', function () {
         setTimeout(function () {
@@ -106,7 +151,6 @@
       });
     }
 
-    // Capture Razorpay/UPI payment completion
     var payBtn = document.getElementById('pay-now-btn');
     if (payBtn) {
       payBtn.addEventListener('click', function () {
@@ -133,7 +177,6 @@
       });
     }
 
-    // Capture cart totals whenever user clicks inside cart controls
     if (currentScreen && currentScreen.key === 'order-cart') {
       document.addEventListener('click', function (e) {
         if (e.target && e.target.closest && (e.target.closest('.cart-item') || e.target.closest('button'))) {
@@ -148,19 +191,24 @@
                 qty: qtyEl ? Number(qtyEl.textContent || 1) : 1
               });
             });
-            if (items.length) writeStore('lc_cart_state', { items: items, updatedAt: new Date().toISOString() });
+            if (items.length) {
+              writeStore('lc_cart_state', { items: items, updatedAt: new Date().toISOString() });
+              syncHeaderBadges();
+            }
           }, 50);
         }
       });
     }
   }
 
-  // ---- Inject Scoped Styles for Floating All-Pages Switcher ----
+  // ---- Scoped Styles for Floating Switcher & Scrollbar-free Mobile Strip ----
   var style = document.createElement('style');
   style.textContent = [
-    '.lc-dock-btn{position:fixed;right:18px;bottom:18px;z-index:9990;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 15px;border-radius:9999px;border:1px solid rgba(255,110,53,.45);background:rgba(20,7,6,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#EDE7DF;font:500 12px/1 Inter,system-ui,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.55);transition:transform .18s cubic-bezier(.22,1,.36,1),border-color .18s ease,background .18s ease}',
+    '.lc-no-scrollbar::-webkit-scrollbar{display:none}',
+    '.lc-no-scrollbar{-ms-overflow-style:none;scrollbar-width:none}',
+    '.lc-dock-btn{position:fixed;right:18px;bottom:18px;z-index:9990;display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:9999px;border:1px solid rgba(255,110,53,.45);background:rgba(20,7,6,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#EDE7DF;font:500 12px/1 Inter,system-ui,sans-serif;letter-spacing:.03em;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.55);transition:transform .18s cubic-bezier(.22,1,.36,1),border-color .18s ease,background .18s ease}',
     '.lc-dock-btn:hover{transform:translateY(-2px);border-color:#FF6E35;background:rgba(36,13,11,.96)}',
-    '.lc-dock-btn.is-mobile{bottom:78px;right:14px;height:36px;padding:0 12px}',
+    '.lc-dock-btn.is-mobile{bottom:78px;right:12px;height:34px;padding:0 11px;font-size:11px}',
     '.lc-dock-dot{width:7px;height:7px;border-radius:9999px;background:#FF6E35;box-shadow:0 0 8px rgba(255,110,53,.8)}',
     '.lc-dock-backdrop{position:fixed;inset:0;z-index:9995;background:rgba(6,2,2,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px}',
     '.lc-dock-backdrop[hidden]{display:none!important}',
@@ -193,15 +241,13 @@
     setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 3600);
   }
 
-  // ---- Build Floating Button & Directory Modal ----
   var viewMode = isMobilePage ? 'm' : 'd';
-
   var btn = document.createElement('button');
   btn.type = 'button';
   btn.className = 'lc-dock-btn' + (isMobilePage ? ' is-mobile' : '');
   btn.setAttribute('aria-label', 'Open all studio pages');
   btn.title = 'Browse all 30 screens (Alt+G)';
-  btn.innerHTML = '<span class="lc-dock-dot" aria-hidden="true"></span><span>All Pages (30)</span>';
+  btn.innerHTML = '<span class="lc-dock-dot" aria-hidden="true"></span><span>All Pages</span>';
 
   var backdrop = document.createElement('div');
   backdrop.className = 'lc-dock-backdrop';
@@ -217,7 +263,9 @@
   function renderPanel() {
     var user = window.LCStudioStore.getUser();
     var orders = window.LCStudioStore.getOrders();
-    var altHref = currentScreen ? (isMobilePage ? currentScreen.d : currentScreen.m) : (isMobilePage ? '../studio-home/StudioHome.html' : '../studio-home-mobile/StudioHomeMobile.html');
+    var altHref = currentScreen
+      ? (isMobilePage ? currentScreen.d : currentScreen.m)
+      : (isMobilePage ? '../studio-home/StudioHome.html' : '../studio-home-mobile/StudioHomeMobile.html');
 
     function cards(list) {
       return list.map(function (s) {
@@ -245,7 +293,7 @@
           '<a class="lc-dock-pill" href="../../index.html?directory=1">Full Sitemap</a>' +
           '<a class="lc-dock-pill" href="../../hero-standalone/index.html">Standalone Hero</a>' +
         '</div>' +
-        '<a class="lc-dock-pill" href="' + altHref + '">Switch this page to ' + (isMobilePage ? 'Desktop' : 'Mobile') + ' &rarr;</a>' +
+        '<a class="lc-dock-pill" href="' + altHref + '">Switch to ' + (isMobilePage ? 'Desktop' : 'Mobile') + ' &rarr;</a>' +
       '</div>' +
       '<div class="lc-dock-sec-label">Client-Facing Screens</div>' +
       '<div class="lc-dock-grid">' + cards(SCREENS.client) + '</div>' +
@@ -261,16 +309,12 @@
     panel.querySelector('#lc-mode-m').addEventListener('click', function () { viewMode = 'm'; renderPanel(); });
   }
 
-  function refreshStatus() {
+  function refreshUI() {
+    syncHeaderBadges();
     if (!backdrop.hidden) renderPanel();
   }
-  function open() {
-    renderPanel();
-    backdrop.hidden = false;
-  }
-  function close() {
-    backdrop.hidden = true;
-  }
+  function open() { renderPanel(); backdrop.hidden = false; }
+  function close() { backdrop.hidden = true; }
 
   btn.addEventListener('click', open);
   backdrop.addEventListener('click', function (e) { if (e.target === backdrop) close(); });
@@ -285,7 +329,9 @@
   function mount() {
     document.body.appendChild(btn);
     document.body.appendChild(backdrop);
+    wireMobileMenuToggle();
     wireStateListeners();
+    syncHeaderBadges();
   }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', mount);

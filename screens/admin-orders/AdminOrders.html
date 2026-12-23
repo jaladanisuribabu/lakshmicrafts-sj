@@ -127,39 +127,45 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <div class="min-h-[1024px] flex flex-col bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
     <!-- Shared Admin Header Shell -->
-    <header class="sticky top-0 z-30 border-b border-outline-variant bg-background">
-      <div class="max-w-7xl mx-auto px-4 lg:px-8 py-4 lg:py-5 flex flex-wrap items-center justify-between gap-2.5 lg:gap-8">
+    <header class="sticky top-0 z-30 border-b border-outline-variant bg-background/95 backdrop-blur-md">
+      <div class="max-w-7xl mx-auto px-4 lg:px-8 py-3.5 lg:py-4 flex items-center justify-between gap-3 lg:gap-6">
         <a href="../admin-dashboard/AdminDashboard.html" class="inline-flex items-center gap-2.5 text-on-surface hover:opacity-85 transition-opacity duration-state-change shrink-0">
-          <svg class="w-4 h-4 text-ember" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 1.5C12.7 7.6 16.4 11.3 22.5 12C16.4 12.7 12.7 16.4 12 22.5C11.3 16.4 7.6 12.7 1.5 12C7.6 11.3 11.3 7.6 12 1.5Z"></path>
-          </svg>
+          <svg class="w-4 h-4 text-ember shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5C12.7 7.6 16.4 11.3 22.5 12C16.4 12.7 12.7 16.4 12 22.5C11.3 16.4 7.6 12.7 1.5 12C7.6 11.3 11.3 7.6 12 1.5Z"></path></svg>
           <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">lakshmicrafts.sj</span>
           <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-surface-container border border-outline-variant font-label text-label-sm uppercase text-ember">Admin</span>
         </a>
 
-        <nav class="hidden lg:flex items-center gap-7" aria-label="Admin Navigation">
-          <a href="../admin-dashboard/AdminDashboard.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
-            <span data-design-text-token="label-lg">Overview</span>
-          </a>
-          <a href="../admin-orders/AdminOrders.html" aria-current="page" class="inline-flex items-center gap-1.5 font-label text-label-lg text-on-surface">
-            <span class="w-1.5 h-1.5 rounded-full bg-ember" aria-hidden="true"></span>
-            <span data-design-text-token="label-lg">Orders</span>
-          </a>
-          <a href="../admin-workflow/AdminWorkflow.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
-            <span data-design-text-token="label-lg">Workflow</span>
-          </a>
-          <a href="../admin-clients/AdminClients.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
-            <span data-design-text-token="label-lg">Clients</span>
-          </a>
-          <a href="../admin-whatsapp/AdminWhatsapp.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
-            <span data-design-text-token="label-lg">WhatsApp</span>
-          </a>
+        <nav class="hidden lg:flex items-center gap-5 xl:gap-6" aria-label="Admin Navigation">
+          <a href="../admin-dashboard/AdminDashboard.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">Overview</a>
+          <a href="../admin-orders/AdminOrders.html" aria-current="page" class="inline-flex items-center gap-1.5 font-label text-label-lg text-on-surface whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-ember" aria-hidden="true"></span><span>Orders</span></a>
+          <a href="../admin-workflow/AdminWorkflow.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">Workflow</a>
+          <a href="../admin-clients/AdminClients.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">Clients</a>
+          <a href="../admin-crm/AdminCrm.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">CRM</a>
+          <a href="../admin-database/AdminDatabase.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">Database</a>
+          <a href="../admin-whatsapp/AdminWhatsapp.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">WhatsApp</a>
         </nav>
 
-        <a href="../studio-home/StudioHome.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 h-10 lg:h-11 px-4 lg:px-5 rounded-full bg-surface-container-low text-on-surface border border-outline-variant font-label text-label-lg hover:border-ember transition-colors duration-state-change shrink-0 whitespace-nowrap">
-          <span data-design-text-token="label-lg">Live Studio</span>
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
-        </a>
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="../studio-home/StudioHome.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-1.5 h-9 lg:h-10 px-4 rounded-full bg-surface-container-low text-on-surface border border-outline-variant font-label text-label-md lg:text-label-lg hover:border-ember transition-colors duration-state-change shrink-0 whitespace-nowrap">
+            <span>Live Studio</span>
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+          </a>
+          <button id="lc-hdr-menu-btn" type="button" aria-expanded="false" aria-controls="lc-hdr-mobile-drawer" aria-label="Toggle admin menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border border-outline-variant bg-surface-container-low text-on-surface hover:border-ember transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+      <div id="lc-hdr-mobile-drawer" hidden class="lg:hidden border-t border-outline-variant bg-surface-container-lowest/98 px-4 py-4">
+        <div class="max-w-7xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <a href="../admin-dashboard/AdminDashboard.html" class="px-3.5 py-2.5 rounded-xl border font-label text-label-md transition-colors border-outline-variant bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:border-ember">Overview</a>
+          <a href="../admin-orders/AdminOrders.html" class="px-3.5 py-2.5 rounded-xl border font-label text-label-md transition-colors border-ember bg-surface-container text-on-surface">Orders</a>
+          <a href="../admin-workflow/AdminWorkflow.html" class="px-3.5 py-2.5 rounded-xl border font-label text-label-md transition-colors border-outline-variant bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:border-ember">Workflow</a>
+          <a href="../admin-clients/AdminClients.html" class="px-3.5 py-2.5 rounded-xl border font-label text-label-md transition-colors border-outline-variant bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:border-ember">Clients</a>
+          <a href="../admin-crm/AdminCrm.html" class="px-3.5 py-2.5 rounded-xl border font-label text-label-md transition-colors border-outline-variant bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:border-ember">CRM</a>
+          <a href="../admin-database/AdminDatabase.html" class="px-3.5 py-2.5 rounded-xl border font-label text-label-md transition-colors border-outline-variant bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:border-ember">Database</a>
+          <a href="../admin-whatsapp/AdminWhatsapp.html" class="px-3.5 py-2.5 rounded-xl border font-label text-label-md transition-colors border-outline-variant bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:border-ember">WhatsApp</a>
+          <a href="../studio-home/StudioHome.html" class="px-3.5 py-2.5 rounded-xl border border-outline-variant bg-surface-container-low text-ember hover:border-ember font-label text-label-md transition-colors">Live Studio</a>
+        </div>
       </div>
     </header>
 
@@ -248,14 +254,44 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </main>
 
     <!-- Shared Admin Footer -->
-    <footer class="border-t border-outline-variant bg-background mt-8">
-      <div class="max-w-7xl mx-auto px-5 lg:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">lakshmicrafts.sj Admin Workspace — Internal Studio Operations</span>
-        <div class="flex items-center gap-6">
-          <a href="../admin-orders/AdminOrders.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Orders</a>
-          <a href="../admin-workflow/AdminWorkflow.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Workflow</a>
-          <a href="../admin-clients/AdminClients.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Clients</a>
-          <a href="../admin-whatsapp/AdminWhatsapp.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">WhatsApp</a>
+    <footer class="border-t border-outline-variant bg-background mt-10">
+      <div class="max-w-7xl mx-auto px-5 lg:px-8 py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="flex flex-col gap-3">
+          <a href="../admin-dashboard/AdminDashboard.html" class="inline-flex items-center gap-2.5 text-on-surface w-fit">
+            <svg class="w-4 h-4 text-ember shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5C12.7 7.6 16.4 11.3 22.5 12C16.4 12.7 12.7 16.4 12 22.5C11.3 16.4 7.6 12.7 1.5 12C7.6 11.3 11.3 7.6 12 1.5Z"></path></svg>
+            <span class="font-headline text-headline-sm text-on-surface">lakshmicrafts.sj</span>
+            <span class="px-2 py-0.5 rounded-full bg-surface-container border border-outline-variant font-label text-[10px] uppercase text-ember">Admin</span>
+          </a>
+          <p class="font-body text-body-sm text-on-surface-variant">Unified Studio Control Suite — Orders, Proofing Pipeline, Client Storage, CRM, Database &amp; WhatsApp.</p>
+          <div class="flex flex-wrap gap-2">
+            <a href="../admin-orders-mobile/AdminOrdersMobile.html" class="px-3 py-1.5 rounded-full border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface-variant hover:text-on-surface hover:border-ember transition-colors">Mobile Admin</a>
+            <a href="../../index.html?directory=1" class="px-3 py-1.5 rounded-full border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface-variant hover:text-on-surface hover:border-ember transition-colors">All 30 Pages</a>
+          </div>
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3 class="font-label text-label-sm uppercase tracking-wider text-ember">Admin Modules</h3>
+          <div class="grid grid-cols-2 gap-x-4 gap-y-1.5">
+            <a href="../admin-dashboard/AdminDashboard.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Overview</a>
+            <a href="../admin-orders/AdminOrders.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Orders</a>
+            <a href="../admin-workflow/AdminWorkflow.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Workflow</a>
+            <a href="../admin-clients/AdminClients.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Clients Storage</a>
+            <a href="../admin-crm/AdminCrm.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">CRM &amp; Leads</a>
+            <a href="../admin-database/AdminDatabase.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Database</a>
+            <a href="../admin-whatsapp/AdminWhatsapp.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">WhatsApp</a>
+          </div>
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3 class="font-label text-label-sm uppercase tracking-wider text-ember">Live Client Site</h3>
+          <div class="grid grid-cols-2 gap-x-4 gap-y-1.5">
+            <a href="../studio-home/StudioHome.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Studio Home</a>
+            <a href="../editing-showcase/EditingShowcase.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Showcase</a>
+            <a href="../services-pricing/ServicesPricing.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">INR Pricing</a>
+            <a href="../order-proofing/OrderProofing.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Proofing</a>
+            <a href="../client-reviews/ClientReviews.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Reviews &amp; IG</a>
+            <a href="../order-cart/OrderCart.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Order Cart</a>
+            <a href="../payments/Payments.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Payments</a>
+            <a href="../auth-portal/AuthPortal.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Client Login</a>
+          </div>
         </div>
       </div>
     </footer>

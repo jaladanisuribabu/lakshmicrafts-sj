@@ -126,15 +126,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 <body class="bg-background text-on-background font-body antialiased">
   <div class="min-h-[884px] flex flex-col bg-background pb-20" data-stitch-vh="min-h-[884px]===min-h-screen">
 
-    <header class="sticky top-0 z-30 border-b border-outline-variant bg-background px-5 py-4 flex items-center justify-between gap-3">
-      <a href="../admin-dashboard-mobile/AdminDashboardMobile.html" class="inline-flex items-center gap-2 text-on-surface">
-        <svg class="w-4 h-4 text-ember" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M12 1.5C12.7 7.6 16.4 11.3 22.5 12C16.4 12.7 12.7 16.4 12 22.5C11.3 16.4 7.6 12.7 1.5 12C7.6 11.3 11.3 7.6 12 1.5Z"></path>
-        </svg>
-        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">lakshmicrafts.sj</span>
-        <span class="px-2 py-0.5 rounded-full bg-surface-container border border-outline-variant font-label text-label-sm uppercase text-ember">Admin</span>
+    <header class="sticky top-0 z-30 border-b border-outline-variant bg-background/95 backdrop-blur-md px-4 py-3.5 flex items-center justify-between gap-2">
+      <a href="../admin-dashboard-mobile/AdminDashboardMobile.html" class="inline-flex items-center gap-2 text-on-surface shrink-0">
+        <svg class="w-4 h-4 text-ember shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5C12.7 7.6 16.4 11.3 22.5 12C16.4 12.7 12.7 16.4 12 22.5C11.3 16.4 7.6 12.7 1.5 12C7.6 11.3 11.3 7.6 12 1.5Z"></path></svg>
+        <span data-design-text-token="headline-sm" class="font-headline text-[18px] leading-none text-on-surface">lakshmicrafts.sj</span>
+        <span class="px-2 py-0.5 rounded-full bg-surface-container border border-outline-variant font-label text-[9px] uppercase text-ember">Admin</span>
       </a>
-      <a href="../studio-home-mobile/StudioHomeMobile.html" class="inline-flex items-center justify-center gap-1 h-9 px-3.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface font-label text-label-sm">Live</a>
+      <a href="../studio-home-mobile/StudioHomeMobile.html" class="inline-flex items-center justify-center gap-1 h-8 px-3 rounded-full border border-outline-variant bg-surface-container-low text-on-surface font-label text-label-sm whitespace-nowrap hover:border-ember">
+        <span>Live</span>
+        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">open_in_new</span>
+      </a>
     </header>
 
     <main class="flex-1 px-5 py-6 flex flex-col gap-5">
@@ -176,27 +177,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     </main>
 
-    <nav class="fixed bottom-0 inset-x-0 z-40 border-t border-outline-variant bg-surface-container-low px-2 py-2 grid grid-cols-5 gap-1" aria-label="Admin Mobile Navigation">
-      <a href="../admin-dashboard-mobile/AdminDashboardMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1 text-on-surface-variant">
-        <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
-        <span class="font-label text-label-sm">Overview</span>
-      </a>
-      <a href="../admin-orders-mobile/AdminOrdersMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1 text-on-surface-variant">
-        <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
-        <span class="font-label text-label-sm">Orders</span>
-      </a>
-      <a href="../admin-crm-mobile/AdminCrmMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1 text-on-surface-variant">
-        <span class="material-symbols-outlined text-title-md" aria-hidden="true">groups</span>
-        <span class="font-label text-label-sm">CRM</span>
-      </a>
-      <a href="../admin-database-mobile/AdminDatabaseMobile.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 py-1 text-ember">
-        <span class="material-symbols-outlined text-title-md" aria-hidden="true">database</span>
-        <span class="font-label text-label-sm">Database</span>
-      </a>
-      <a href="../admin-whatsapp-mobile/AdminWhatsappMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1 text-on-surface-variant">
-        <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
-        <span class="font-label text-label-sm">WhatsApp</span>
-      </a>
+    <nav class="fixed bottom-0 inset-x-0 z-40 border-t border-outline-variant bg-surface-container-low/95 backdrop-blur-md px-1 py-1 flex items-center gap-0.5 overflow-x-auto lc-no-scrollbar" aria-label="Admin Mobile Navigation">
+      <a href="../admin-dashboard-mobile/AdminDashboardMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-2 min-w-[60px] flex-1 shrink-0 text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-[19px]" aria-hidden="true">dashboard</span><span class="font-label text-[10px] leading-tight whitespace-nowrap">Overview</span></a>
+      <a href="../admin-orders-mobile/AdminOrdersMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-2 min-w-[60px] flex-1 shrink-0 text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-[19px]" aria-hidden="true">receipt_long</span><span class="font-label text-[10px] leading-tight whitespace-nowrap">Orders</span></a>
+      <a href="../admin-workflow-mobile/AdminWorkflowMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-2 min-w-[60px] flex-1 shrink-0 text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-[19px]" aria-hidden="true">view_kanban</span><span class="font-label text-[10px] leading-tight whitespace-nowrap">Workflow</span></a>
+      <a href="../admin-clients-mobile/AdminClientsMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-2 min-w-[60px] flex-1 shrink-0 text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-[19px]" aria-hidden="true">folder_shared</span><span class="font-label text-[10px] leading-tight whitespace-nowrap">Clients</span></a>
+      <a href="../admin-crm-mobile/AdminCrmMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-2 min-w-[60px] flex-1 shrink-0 text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-[19px]" aria-hidden="true">groups</span><span class="font-label text-[10px] leading-tight whitespace-nowrap">CRM</span></a>
+      <a href="../admin-database-mobile/AdminDatabaseMobile.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-2 min-w-[60px] flex-1 shrink-0 text-ember"><span class="material-symbols-outlined text-[19px]" aria-hidden="true">database</span><span class="font-label text-[10px] leading-tight whitespace-nowrap">Database</span></a>
+      <a href="../admin-whatsapp-mobile/AdminWhatsappMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-2 min-w-[60px] flex-1 shrink-0 text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-[19px]" aria-hidden="true">chat</span><span class="font-label text-[10px] leading-tight whitespace-nowrap">WhatsApp</span></a>
     </nav>
   </div>
 

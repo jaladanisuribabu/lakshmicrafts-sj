@@ -124,18 +124,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <div class="min-h-[884px] flex flex-col bg-background pb-20" data-stitch-vh="min-h-[884px]===min-h-screen">
 
     <!-- Mobile Top Header -->
-    <header class="sticky top-0 z-30 border-b border-outline-variant bg-background px-5 py-4 flex items-center justify-between gap-4">
-      <a href="../studio-home-mobile/StudioHomeMobile.html" class="inline-flex items-center gap-2 text-on-surface">
-        <svg class="w-4 h-4 text-on-surface" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M12 1.5C12.7 7.6 16.4 11.3 22.5 12C16.4 12.7 12.7 16.4 12 22.5C11.3 16.4 7.6 12.7 1.5 12C7.6 11.3 11.3 7.6 12 1.5Z"></path>
-        </svg>
-        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">lakshmicrafts.sj</span>
+    <header class="sticky top-0 z-30 border-b border-outline-variant bg-background/95 backdrop-blur-md px-4 py-3.5 flex items-center justify-between gap-2">
+      <a href="../studio-home-mobile/StudioHomeMobile.html" class="inline-flex items-center gap-2 text-on-surface shrink-0">
+        <svg class="w-4 h-4 text-on-surface shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5C12.7 7.6 16.4 11.3 22.5 12C16.4 12.7 12.7 16.4 12 22.5C11.3 16.4 7.6 12.7 1.5 12C7.6 11.3 11.3 7.6 12 1.5Z"></path></svg>
+        <span data-design-text-token="headline-sm" class="font-headline text-[18px] leading-none text-on-surface">lakshmicrafts.sj</span>
       </a>
-
-      <a href="../order-proofing-mobile/OrderProofingMobile.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-full bg-primary text-on-primary font-label text-label-md">
-        <span data-design-text-token="label-md">Book</span>
-        <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
-      </a>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <a href="../auth-portal-mobile/AuthPortalMobile.html" aria-label="Sign In" class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-outline-variant bg-surface-container-low text-on-surface-variant hover:text-ember hover:border-ember">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">person</span>
+        </a>
+        <a href="../order-cart-mobile/OrderCartMobile.html" aria-label="Order Cart" class="relative inline-flex items-center justify-center w-8 h-8 rounded-full border border-outline-variant bg-surface-container-low text-on-surface-variant hover:text-ember hover:border-ember">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">shopping_bag</span>
+          <span data-lc-cart-badge hidden class="absolute -top-1 -right-1 px-1 min-w-[14px] h-[14px] rounded-full bg-ember text-on-ember text-[9px] font-bold flex items-center justify-center leading-none"></span>
+        </a>
+        <a href="../order-proofing-mobile/OrderProofingMobile.html" class="inline-flex items-center justify-center gap-1 h-8 px-3 rounded-full bg-primary text-on-primary font-label text-label-sm whitespace-nowrap">
+          <span>Book</span>
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
     </header>
 
     <main class="flex-1 flex flex-col gap-8 pb-6">
@@ -232,23 +238,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </main>
 
     <!-- Mobile Bottom Navigation -->
-    <nav class="fixed bottom-0 inset-x-0 z-40 border-t border-outline-variant bg-background px-3 py-2 grid grid-cols-4 gap-1" aria-label="Mobile Navigation">
-      <a href="../studio-home-mobile/StudioHomeMobile.html" aria-current="page" class="flex flex-col items-center gap-0.5 py-1 text-ember">
-        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
-        <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
-      </a>
-      <a href="../editing-showcase-mobile/EditingShowcaseMobile.html" class="flex flex-col items-center gap-0.5 py-1 text-on-surface-variant">
-        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">photo_library</span>
-        <span data-design-text-token="label-sm" class="font-label text-label-sm">Showcase</span>
-      </a>
-      <a href="../services-pricing-mobile/ServicesPricingMobile.html" class="flex flex-col items-center gap-0.5 py-1 text-on-surface-variant">
-        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">payments</span>
-        <span data-design-text-token="label-sm" class="font-label text-label-sm">Pricing</span>
-      </a>
-      <a href="../order-proofing-mobile/OrderProofingMobile.html" class="flex flex-col items-center gap-0.5 py-1 text-on-surface-variant">
-        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">fact_check</span>
-        <span data-design-text-token="label-sm" class="font-label text-label-sm">Proofing</span>
-      </a>
+    <nav class="fixed bottom-0 inset-x-0 z-40 border-t border-outline-variant bg-surface-container-low/95 backdrop-blur-md px-1.5 py-1 flex items-center gap-0.5 overflow-x-auto lc-no-scrollbar" aria-label="Client Mobile Navigation">
+      <a href="../studio-home-mobile/StudioHomeMobile.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-2.5 min-w-[64px] shrink-0 text-ember"><span class="material-symbols-outlined text-[19px]" aria-hidden="true">home</span><span class="font-label text-[10px] leading-tight whitespace-nowrap">Home</span></a>
+      <a href="../editing-showcase-mobile/EditingShowcaseMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-2.5 min-w-[64px] shrink-0 text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-[19px]" aria-hidden="true">photo_library</span><span class="font-label text-[10px] leading-tight whitespace-nowrap">Showcase</span></a>
+      <a href="../services-pricing-mobile/ServicesPricingMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-2.5 min-w-[64px] shrink-0 text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-[19px]" aria-hidden="true">sell</span><span class="font-label text-[10px] leading-tight whitespace-nowrap">Pricing</span></a>
+      <a href="../order-proofing-mobile/OrderProofingMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-2.5 min-w-[64px] shrink-0 text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-[19px]" aria-hidden="true">rate_review</span><span class="font-label text-[10px] leading-tight whitespace-nowrap">Proofing</span></a>
+      <a href="../client-reviews-mobile/ClientReviewsMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-2.5 min-w-[64px] shrink-0 text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-[19px]" aria-hidden="true">reviews</span><span class="font-label text-[10px] leading-tight whitespace-nowrap">Reviews</span></a>
+      <a href="../order-cart-mobile/OrderCartMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-2.5 min-w-[64px] shrink-0 text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-[19px]" aria-hidden="true">shopping_bag</span><span class="font-label text-[10px] leading-tight whitespace-nowrap">Cart</span></a>
+      <a href="../payments-mobile/PaymentsMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-2.5 min-w-[64px] shrink-0 text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-[19px]" aria-hidden="true">payments</span><span class="font-label text-[10px] leading-tight whitespace-nowrap">Pay</span></a>
+      <a href="../auth-portal-mobile/AuthPortalMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-2.5 min-w-[64px] shrink-0 text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-[19px]" aria-hidden="true">person</span><span class="font-label text-[10px] leading-tight whitespace-nowrap">Login</span></a>
+      <a href="../admin-dashboard-mobile/AdminDashboardMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-2.5 min-w-[64px] shrink-0 text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-[19px]" aria-hidden="true">admin_panel_settings</span><span class="font-label text-[10px] leading-tight whitespace-nowrap">Admin</span></a>
     </nav>
 
   </div>
@@ -281,8 +280,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       baseImg.onload = () => { baseLoaded = true; };
       revealImg.onload = () => { revealLoaded = true; };
 
-      baseImg.src = "https://lh3.googleusercontent.com/aida/ALJJyrBI604F6lxGNrEfDnnqgHiDNdURlZQBdS3JY3AYrXFdB5-ieba4UYikMSoZ333R4P97TcU2Q-t6In_TuacgaW6HJK_TwZ2Rx8b3oocpdQG8td2tZpPPScnkEzV3P9as8raw7VW351wThXrQmEpdgL7-NTgdAEprH7gmHodKiN5EW7SpnkHU3lV6D2uuBL_czsXs9XWEGRzl8Jyvo8DacqXr3ZMPSZ3doKG-NlwB3COQuSBu1iM6X43zGq4";
-      revealImg.src = "https://lh3.googleusercontent.com/aida/ALJJyrC_OMlmzH8GBBnSczB4zdH9lcuoYHkmp8bY6Kxar6ycuA9gTqDyJLmG6_OnspUXXQQJryki9TmLbs1LbJ_koyT69yuOoDK4ENSYqrNwYypvU3avDHzKHKflMo7tAyycdpR5Yon-r7w34jqBX1TeblhLZxl1almqq6TTt7Cn8R43kraNoWABnNYwNXy3fZYHhXQ_YkEx3Kx8mCwFy5WhCeq6MtpCuFha5j44NKLUq7S5AuayhGNfLsrGVuk";
+      baseImg.src = "../../assets/hero-base.jpg";
+      revealImg.src = "../../assets/hero-reveal.jpg";
 
       let width = 0;
       let height = 0;
