@@ -1,0 +1,375 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>lakshmicrafts.sj — Admin Pricing Manager</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#EDE7DF', 'on-primary': '#140706', 'primary-container': '#381815', 'on-primary-container': '#EDE7DF',
+        'secondary': '#FF6E35', 'on-secondary': '#140706', 'secondary-container': '#4E100A', 'on-secondary-container': '#EDE7DF',
+        'ember': '#FF6E35', 'on-ember': '#140706', 'crimson': '#4E100A', 'on-crimson': '#EDE7DF',
+        'background': '#0C0303', 'on-background': '#EDE7DF', 'surface': '#140706', 'on-surface': '#EDE7DF',
+        'surface-container-lowest': '#0C0303', 'surface-container-low': '#1A0908', 'surface-container': '#240D0B',
+        'surface-container-high': '#301310', 'surface-container-highest': '#3D1916',
+        'on-surface-variant': '#D2C7BE', 'outline': '#A88A80', 'outline-variant': '#4A2A27',
+        'success': '#6EE7B7', 'on-success': '#062E1F', 'warning': '#FBBF24', 'on-warning': '#2E1C02', 'error': '#FCA5A5', 'on-error': '#3B0808',
+      },
+      borderRadius: { 'sm': '6px', 'DEFAULT': '12px', 'md': '16px', 'lg': '20px', 'xl': '24px', 'full': '9999px' },
+      fontFamily: { 'display': ['"Newsreader"', 'sans-serif'], 'headline': ['"Newsreader"', 'sans-serif'], 'title': ['"Inter"', 'sans-serif'], 'body': ['"Inter"', 'sans-serif'], 'label': ['"Inter"', 'sans-serif'] },
+      fontSize: {
+        'display-md': ['42px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '400' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['30px', { lineHeight: '36px', fontWeight: '500' }],
+        'headline-md': ['24px', { lineHeight: '30px', fontWeight: '500' }],
+        'headline-sm': ['20px', { lineHeight: '26px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1px', fontWeight: '600' }],
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .lc-no-scrollbar::-webkit-scrollbar{display:none!important;height:0!important;width:0!important}
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-background">
+
+    <header class="sticky top-0 z-30 bg-background/95 backdrop-blur-md shadow-lg">
+      <div class="max-w-7xl mx-auto px-4 lg:px-8 py-2.5 lg:py-3 flex items-center justify-between gap-4">
+        <a href="../admin-dashboard/AdminDashboard.html" class="inline-flex items-center gap-2.5 text-on-surface hover:opacity-85 shrink-0">
+          <svg class="w-4 h-4 text-ember shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5C12.7 7.6 16.4 11.3 22.5 12C16.4 12.7 12.7 16.4 12 22.5C11.3 16.4 7.6 12.7 1.5 12C7.6 11.3 11.3 7.6 12 1.5Z"></path></svg>
+          <span class="font-headline text-headline-sm text-on-surface">lakshmicrafts.sj</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-surface-container border border-ember/50 font-label text-[11px] uppercase text-ember">Admin Studio</span>
+        </a>
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="../studio-home/StudioHome.html" class="inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-full bg-surface-container-low text-on-surface border border-outline-variant font-label text-label-sm hover:border-ember whitespace-nowrap">
+            <span>Live Client Site</span>
+            <span class="material-symbols-outlined text-[15px]">open_in_new</span>
+          </a>
+          <button id="lc-hdr-menu-btn" type="button" aria-expanded="false" aria-controls="lc-hdr-mobile-drawer" aria-label="All admin pages" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-outline-variant bg-surface-container-low text-on-surface hover:border-ember hover:text-ember cursor-pointer relative z-50" onclick="(function(b){var d=document.getElementById('lc-hdr-mobile-drawer');if(!d)return;var open=d.hasAttribute('hidden');if(open){d.removeAttribute('hidden');b.setAttribute('aria-expanded','true');}else{d.setAttribute('hidden','');b.setAttribute('aria-expanded','false');}})(this)">
+            <span class="material-symbols-outlined text-[19px]">menu</span>
+          </button>
+        </div>
+      </div>
+      <nav aria-label="Admin Studio Procedure Navigation" class="w-full border-b-[2px] border-ember bg-[#160706] pt-1"><div class="w-full px-2 sm:px-3 flex items-end gap-0.5 overflow-x-auto lc-no-scrollbar" style="scrollbar-width:none;-ms-overflow-style:none;"><a href="../admin-dashboard/AdminDashboard.html" class="inline-flex items-center justify-center whitespace-nowrap shrink-0 rounded-t-md px-2 py-1 text-[10px] leading-tight font-label font-medium bg-[#341411] text-on-surface border border-b-0 border-outline-variant hover:bg-[#4E100A] hover:border-ember/70 transition-colors"><span>1. Overview</span></a><a href="../admin-orders/AdminOrders.html" class="inline-flex items-center justify-center whitespace-nowrap shrink-0 rounded-t-md px-2 py-1 text-[10px] leading-tight font-label font-medium bg-[#341411] text-on-surface border border-b-0 border-outline-variant hover:bg-[#4E100A] hover:border-ember/70 transition-colors"><span>2. Orders</span></a><a href="../admin-workflow/AdminWorkflow.html" class="inline-flex items-center justify-center whitespace-nowrap shrink-0 rounded-t-md px-2 py-1 text-[10px] leading-tight font-label font-medium bg-[#341411] text-on-surface border border-b-0 border-outline-variant hover:bg-[#4E100A] hover:border-ember/70 transition-colors"><span>3. Workflow</span></a><a href="../admin-clients/AdminClients.html" class="inline-flex items-center justify-center whitespace-nowrap shrink-0 rounded-t-md px-2 py-1 text-[10px] leading-tight font-label font-medium bg-[#341411] text-on-surface border border-b-0 border-outline-variant hover:bg-[#4E100A] hover:border-ember/70 transition-colors"><span>4. Clients</span></a><a href="../admin-crm/AdminCrm.html" class="inline-flex items-center justify-center whitespace-nowrap shrink-0 rounded-t-md px-2 py-1 text-[10px] leading-tight font-label font-medium bg-[#341411] text-on-surface border border-b-0 border-outline-variant hover:bg-[#4E100A] hover:border-ember/70 transition-colors"><span>5. CRM</span></a><a href="../admin-database/AdminDatabase.html" class="inline-flex items-center justify-center whitespace-nowrap shrink-0 rounded-t-md px-2 py-1 text-[10px] leading-tight font-label font-medium bg-[#341411] text-on-surface border border-b-0 border-outline-variant hover:bg-[#4E100A] hover:border-ember/70 transition-colors"><span>6. Database</span></a><a href="../admin-whatsapp/AdminWhatsapp.html" class="inline-flex items-center justify-center whitespace-nowrap shrink-0 rounded-t-md px-2 py-1 text-[10px] leading-tight font-label font-medium bg-[#341411] text-on-surface border border-b-0 border-outline-variant hover:bg-[#4E100A] hover:border-ember/70 transition-colors"><span>7. WhatsApp</span></a><a href="../admin-pricing/AdminPricing.html" aria-current="page" class="inline-flex items-center justify-center whitespace-nowrap shrink-0 rounded-t-md px-2 py-1 text-[10px] leading-tight font-label font-semibold bg-ember text-on-ember border border-b-0 border-ember"><span>8. Pricing</span></a></div></nav>
+      <div id="lc-hdr-mobile-drawer" hidden class="border-b border-outline-variant bg-[#0C0303] relative z-50 px-4 lg:px-8 py-5 shadow-2xl">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-6">
+          <div class="md:col-span-6 flex flex-col gap-2">
+            <span class="font-label text-label-sm uppercase tracking-wider text-ember">Admin Studio Modules (1 &rarr; 8)</span>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2"><a href="../admin-dashboard/AdminDashboard.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface hover:border-ember">1. Overview</a><a href="../admin-orders/AdminOrders.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface hover:border-ember">2. Orders</a><a href="../admin-workflow/AdminWorkflow.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface hover:border-ember">3. Workflow</a><a href="../admin-clients/AdminClients.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface hover:border-ember">4. Clients</a><a href="../admin-crm/AdminCrm.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface hover:border-ember">5. CRM</a><a href="../admin-database/AdminDatabase.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface hover:border-ember">6. Database</a><a href="../admin-whatsapp/AdminWhatsapp.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface hover:border-ember">7. WhatsApp</a><a href="../admin-pricing/AdminPricing.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface hover:border-ember">8. Pricing</a></div>
+          </div>
+          <div class="md:col-span-6 flex flex-col gap-2">
+            <span class="font-label text-label-sm uppercase tracking-wider text-ember">Client-Facing Site</span>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              <a href="../studio-home/StudioHome.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface-variant hover:text-on-surface hover:border-ember">Home</a>
+              <a href="../services/Services.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface-variant hover:text-on-surface hover:border-ember">Services &amp; Pricing</a>
+              <a href="../proofs-reviews/ProofsReviews.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface-variant hover:text-on-surface hover:border-ember">Proofs &amp; Reviews</a>
+              <a href="../cart-pay/CartPay.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface-variant hover:text-on-surface hover:border-ember">Cart &amp; Pay</a>
+              <a href="../auth-portal/AuthPortal.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface-variant hover:text-on-surface hover:border-ember">Sign In</a>
+              <a href="../client-settings/ClientSettings.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface-variant hover:text-on-surface hover:border-ember">Settings</a>
+            </div>
+            <div class="pt-2 mt-auto border-t border-outline-variant/60 font-body text-body-sm text-outline">
+              <a href="../admin-pricing-mobile/AdminPricingMobile.html" class="hover:text-on-surface">Switch to Mobile Admin</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl mx-auto px-5 lg:px-8 py-10 lg:py-12 w-full flex flex-col gap-8">
+
+      <!-- 3D Atmospheric Header -->
+      <section id="stage-3d-header" class="relative overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-low p-6 lg:p-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <canvas id="ambient-3d-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-45" aria-hidden="true"></canvas>
+        <div class="relative z-10 flex flex-col gap-2">
+          <span class="font-label text-label-md uppercase text-ember">Live Rate Card Control · Syncs With Client Portal</span>
+          <h1 class="font-display text-display-md-mobile lg:text-display-md text-on-surface">Manage Client Pricing (INR ₹)</h1>
+          <p class="font-body text-body-md text-on-surface-variant max-w-prose">
+            Edit any service price, turnaround time, or retainer rate below. 50% booking deposit and +25% rush pricing calculate automatically and update the Client Services page immediately.
+          </p>
+        </div>
+        <div class="relative z-10 flex flex-wrap items-center gap-2.5 shrink-0">
+          <a href="../services/Services.html#pricing" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 h-10 px-4 rounded-full border border-outline-variant bg-surface-container text-on-surface font-label text-label-md hover:border-ember transition-colors">
+            <span>Preview Client Pricing</span>
+            <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+          </a>
+          <button id="save-all-btn" type="button" class="inline-flex items-center gap-1.5 h-10 px-5 rounded-full bg-primary text-on-primary font-label text-label-md hover:-translate-y-0.5 transition-transform cursor-pointer">
+            <span class="material-symbols-outlined text-[17px]">save</span>
+            <span>Save &amp; Publish</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- KPI Strip -->
+      <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="rounded-xl border border-outline-variant bg-surface-container-low p-5 flex flex-col gap-1">
+          <span class="font-label text-label-sm uppercase text-outline">Active Services</span>
+          <span id="kpi-count" class="font-headline text-headline-lg text-on-surface tabular-nums">13</span>
+        </div>
+        <div class="rounded-xl border border-outline-variant bg-surface-container-low p-5 flex flex-col gap-1">
+          <span class="font-label text-label-sm uppercase text-outline">Auto Formula</span>
+          <span class="font-headline text-headline-sm text-ember">50% Deposit &middot; +25% Rush</span>
+        </div>
+        <div class="rounded-xl border border-outline-variant bg-surface-container-low p-5 flex flex-col gap-1">
+          <span class="font-label text-label-sm uppercase text-outline">Last Published</span>
+          <span id="kpi-updated" class="font-headline text-headline-sm text-on-surface">Studio Defaults</span>
+        </div>
+      </section>
+
+      <!-- Toolbar -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <span id="save-status" class="font-body text-body-sm text-success" role="status"></span>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="add-item-btn" type="button" class="inline-flex items-center gap-1.5 h-9 px-4 rounded-full border border-ember bg-surface-container text-on-surface font-label text-label-sm hover:bg-crimson/50 cursor-pointer">
+            <span class="material-symbols-outlined text-[16px]">add</span><span>Add Service</span>
+          </button>
+          <button id="export-btn" type="button" class="inline-flex items-center gap-1.5 h-9 px-4 rounded-full border border-outline-variant bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:border-ember font-label text-label-sm cursor-pointer">
+            <span class="material-symbols-outlined text-[16px]">download</span><span>Export JSON</span>
+          </button>
+          <label class="inline-flex items-center gap-1.5 h-9 px-4 rounded-full border border-outline-variant bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:border-ember font-label text-label-sm cursor-pointer">
+            <span class="material-symbols-outlined text-[16px]">upload</span><span>Import JSON</span>
+            <input id="import-input" type="file" accept="application/json" class="sr-only">
+          </label>
+          <button id="reset-btn" type="button" class="inline-flex items-center gap-1.5 h-9 px-4 rounded-full border border-outline-variant bg-surface-container-low text-error/85 hover:text-error hover:border-error font-label text-label-sm cursor-pointer">
+            <span>Reset Defaults</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Editable Track 1 Table -->
+      <section class="rounded-2xl border border-outline-variant bg-surface-container-low overflow-hidden">
+        <div class="px-5 py-4 border-b border-outline-variant flex items-center justify-between">
+          <h2 class="font-headline text-headline-sm text-on-surface">Track 1 — Project &amp; Batch Packages</h2>
+          <span class="font-body text-body-sm text-outline">Click any field to edit</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[820px]">
+            <thead>
+              <tr class="bg-surface-container border-b border-outline-variant text-[11px] font-label uppercase text-on-surface-variant">
+                <th class="py-3 px-4">Category</th>
+                <th class="py-3 px-4">Service Name</th>
+                <th class="py-3 px-4 w-32">Price (₹)</th>
+                <th class="py-3 px-4 w-24">Unit</th>
+                <th class="py-3 px-4 w-32">50% Dep.</th>
+                <th class="py-3 px-4 w-32">Rush +25%</th>
+                <th class="py-3 px-4 w-32">Turnaround</th>
+                <th class="py-3 px-3 w-12"></th>
+              </tr>
+            </thead>
+            <tbody id="admin-t1-body" class="divide-y divide-outline-variant"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Editable Track 2 Retainers -->
+      <section class="flex flex-col gap-4">
+        <h2 class="font-headline text-headline-sm text-on-surface">Track 2 — Monthly Design Retainers</h2>
+        <div id="admin-t2-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+      </section>
+
+      <!-- Clear Sync Notice -->
+      <div class="rounded-xl border border-outline-variant bg-surface-container p-4 flex items-start gap-3">
+        <span class="material-symbols-outlined text-ember text-[20px] mt-0.5 shrink-0">info</span>
+        <p class="font-body text-body-sm text-on-surface-variant">
+          <strong class="text-on-surface">How live sync works:</strong> Clicking <strong>Save &amp; Publish</strong> immediately updates the Client Portal in this browser (and any open Client tab!). To share updated prices to other devices worldwide, use <strong>Export JSON</strong> (or connect a cloud database like Supabase later).
+        </p>
+      </div>
+
+    </main>
+
+    <footer class="border-t border-outline-variant bg-background mt-10">
+      <div class="max-w-7xl mx-auto px-5 lg:px-8 py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="flex flex-col gap-3">
+          <a href="../admin-dashboard/AdminDashboard.html" class="inline-flex items-center gap-2.5 text-on-surface w-fit"><svg class="w-4 h-4 text-ember shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5C12.7 7.6 16.4 11.3 22.5 12C16.4 12.7 12.7 16.4 12 22.5C11.3 16.4 7.6 12.7 1.5 12C7.6 11.3 11.3 7.6 12 1.5Z"></path></svg><span class="font-headline text-headline-sm">lakshmicrafts.sj</span><span class="px-2 py-0.5 rounded-full bg-surface-container border border-outline-variant font-label text-[10px] uppercase text-ember">Admin</span></a>
+          <p class="font-body text-body-sm text-on-surface-variant">Unified Studio Control Suite — Orders, Workflow, Storage, CRM, Database, WhatsApp &amp; Live Pricing.</p>
+          <a href="../admin-pricing-mobile/AdminPricingMobile.html" class="px-3 py-1.5 rounded-full border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface-variant hover:text-on-surface hover:border-ember w-fit">Mobile Admin</a>
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3 class="font-label text-label-sm uppercase tracking-wider text-ember">Admin Modules</h3>
+          <div class="grid grid-cols-2 gap-x-4 gap-y-1.5 text-body-sm">
+            <a href="../admin-dashboard/AdminDashboard.html" class="text-on-surface-variant hover:text-on-surface">1. Overview</a>
+            <a href="../admin-orders/AdminOrders.html" class="text-on-surface-variant hover:text-on-surface">2. Orders</a>
+            <a href="../admin-workflow/AdminWorkflow.html" class="text-on-surface-variant hover:text-on-surface">3. Workflow</a>
+            <a href="../admin-clients/AdminClients.html" class="text-on-surface-variant hover:text-on-surface">4. Clients</a>
+            <a href="../admin-crm/AdminCrm.html" class="text-on-surface-variant hover:text-on-surface">5. CRM</a>
+            <a href="../admin-database/AdminDatabase.html" class="text-on-surface-variant hover:text-on-surface">6. Database</a>
+            <a href="../admin-whatsapp/AdminWhatsapp.html" class="text-on-surface-variant hover:text-on-surface">7. WhatsApp</a>
+            <a href="../admin-pricing/AdminPricing.html" class="text-ember hover:underline font-medium">8. Pricing Manager</a>
+          </div>
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3 class="font-label text-label-sm uppercase tracking-wider text-ember">Client Site</h3>
+          <div class="grid grid-cols-2 gap-x-4 gap-y-1.5 text-body-sm">
+            <a href="../studio-home/StudioHome.html" class="text-on-surface-variant hover:text-on-surface">Home</a>
+            <a href="../services/Services.html" class="text-on-surface-variant hover:text-on-surface">Services &amp; Pricing</a>
+            <a href="../proofs-reviews/ProofsReviews.html" class="text-on-surface-variant hover:text-on-surface">Proofs &amp; Reviews</a>
+            <a href="../cart-pay/CartPay.html" class="text-on-surface-variant hover:text-on-surface">Cart &amp; Pay</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../../js/studio-pricing.js?v=1"></script>
+  <script src="../../js/studio-nav.js?v=5" defer></script>
+  <script>
+    (function () {
+      var data = window.LCStudioPricing.load();
+      var t1Body = document.getElementById('admin-t1-body');
+      var t2Grid = document.getElementById('admin-t2-grid');
+      var statusEl = document.getElementById('save-status');
+
+      function esc(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+      function fmt(n, u) { return window.LCStudioPricing.fmtINR(n, u); }
+
+      function render() {
+        var t1 = data.items.filter(function (i) { return Number(i.track) !== 2; });
+        var t2 = data.items.filter(function (i) { return Number(i.track) === 2; });
+        document.getElementById('kpi-count').textContent = String(data.items.length);
+        document.getElementById('kpi-updated').textContent = data.updatedAt
+          ? new Date(data.updatedAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })
+          : 'Studio Defaults';
+
+        t1Body.innerHTML = t1.map(function (it) {
+          var dep = Math.round((Number(it.price) || 0) * 0.5);
+          var rush = Math.round((Number(it.price) || 0) * 1.25);
+          return '<tr data-id="' + esc(it.id) + '" class="hover:bg-surface-container/60">' +
+            '<td class="p-2.5"><input data-field="category" type="text" value="' + esc(it.category) + '" class="w-full h-9 px-2.5 rounded-lg bg-surface-container border border-outline-variant text-ember text-[12px] font-medium focus:border-ember focus:ring-0"></td>' +
+            '<td class="p-2.5"><input data-field="name" type="text" value="' + esc(it.name) + '" class="w-full h-9 px-2.5 rounded-lg bg-surface-container border border-outline-variant text-on-surface text-[13px] focus:border-ember focus:ring-0"></td>' +
+            '<td class="p-2.5"><input data-field="price" type="number" min="0" step="10" value="' + esc(it.price) + '" class="w-full h-9 px-2.5 rounded-lg bg-surface-container border border-outline-variant text-on-surface text-[13px] tabular-nums focus:border-ember focus:ring-0"></td>' +
+            '<td class="p-2.5"><input data-field="unit" type="text" placeholder="flat" value="' + esc(it.unit) + '" class="w-full h-9 px-2.5 rounded-lg bg-surface-container border border-outline-variant text-on-surface-variant text-[12px] focus:border-ember focus:ring-0"></td>' +
+            '<td class="px-4 text-[13px] text-on-surface-variant tabular-nums" data-calc="dep">' + fmt(dep, it.unit) + '</td>' +
+            '<td class="px-4 text-[13px] text-on-surface-variant tabular-nums" data-calc="rush">' + fmt(rush, it.unit) + '</td>' +
+            '<td class="p-2.5"><input data-field="turnaround" type="text" value="' + esc(it.turnaround) + '" class="w-full h-9 px-2.5 rounded-lg bg-surface-container border border-outline-variant text-on-surface-variant text-[12px] focus:border-ember focus:ring-0"></td>' +
+            '<td class="p-2.5 text-center"><button type="button" data-del="' + esc(it.id) + '" title="Remove service" class="w-8 h-8 rounded-full text-outline hover:text-error hover:bg-surface-container cursor-pointer"><span class="material-symbols-outlined text-[17px]">delete</span></button></td>' +
+            '</tr>';
+        }).join('');
+
+        t2Grid.innerHTML = t2.map(function (it) {
+          return '<div data-id="' + esc(it.id) + '" class="rounded-2xl border ' + (it.featured ? 'border-ember bg-surface-container' : 'border-outline-variant bg-surface-container-low') + ' p-5 flex flex-col gap-3">' +
+            '<label class="flex flex-col gap-1"><span class="font-label text-[10px] uppercase text-ember">Plan Title / Tag</span><input data-field="category" type="text" value="' + esc(it.category) + '" class="h-10 px-3 rounded-xl bg-surface-container-lowest border border-outline-variant text-on-surface text-[13px] focus:border-ember focus:ring-0"></label>' +
+            '<div class="grid grid-cols-2 gap-3">' +
+              '<label class="flex flex-col gap-1"><span class="font-label text-[10px] uppercase text-outline">Monthly Rate (₹)</span><input data-field="price" type="number" min="0" step="500" value="' + esc(it.price) + '" class="h-10 px-3 rounded-xl bg-surface-container-lowest border border-outline-variant text-on-surface text-[14px] tabular-nums focus:border-ember focus:ring-0"></label>' +
+              '<label class="flex flex-col gap-1"><span class="font-label text-[10px] uppercase text-outline">Button Label</span><input data-field="name" type="text" value="' + esc(it.name) + '" class="h-10 px-3 rounded-xl bg-surface-container-lowest border border-outline-variant text-on-surface text-[13px] focus:border-ember focus:ring-0"></label>' +
+            '</div>' +
+            '<label class="flex flex-col gap-1"><span class="font-label text-[10px] uppercase text-outline">Description</span><textarea data-field="desc" rows="2" class="p-3 rounded-xl bg-surface-container-lowest border border-outline-variant text-on-surface-variant text-[12.5px] focus:border-ember focus:ring-0">' + esc(it.desc || '') + '</textarea></label>' +
+          '</div>';
+        }).join('');
+      }
+
+      function onFieldChange(e) {
+        var input = e.target;
+        var field = input.getAttribute('data-field');
+        if (!field) return;
+        var row = input.closest('[data-id]');
+        if (!row) return;
+        var id = row.getAttribute('data-id');
+        var item = data.items.find(function (x) { return x.id === id; });
+        if (!item) return;
+        item[field] = field === 'price' ? Number(input.value || 0) : input.value;
+        var depEl = row.querySelector('[data-calc="dep"]');
+        var rushEl = row.querySelector('[data-calc="rush"]');
+        if (depEl) depEl.textContent = fmt(Math.round((Number(item.price) || 0) * 0.5), item.unit);
+        if (rushEl) rushEl.textContent = fmt(Math.round((Number(item.price) || 0) * 1.25), item.unit);
+        statusEl.textContent = 'Unsaved changes — click "Save & Publish" to update Client Portal.';
+        statusEl.className = 'font-body text-body-sm text-warning';
+      }
+
+      t1Body.addEventListener('input', onFieldChange);
+      t2Grid.addEventListener('input', onFieldChange);
+
+      t1Body.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-del]');
+        if (!btn) return;
+        var id = btn.getAttribute('data-del');
+        if (!confirm('Remove this service from your rate card?')) return;
+        data.items = data.items.filter(function (x) { return x.id !== id; });
+        render();
+        statusEl.textContent = 'Service removed — click "Save & Publish".';
+        statusEl.className = 'font-body text-body-sm text-warning';
+      });
+
+      document.getElementById('add-item-btn').addEventListener('click', function () {
+        data.items.push({ id: 'svc-' + Date.now(), track: 1, category: 'New Service', name: 'Custom Editing Package', price: 1500, unit: '', turnaround: '48 hours' });
+        render();
+        statusEl.textContent = 'New row added at bottom — edit and click "Save & Publish".';
+        statusEl.className = 'font-body text-body-sm text-warning';
+      });
+
+      document.getElementById('save-all-btn').addEventListener('click', function () {
+        data = window.LCStudioPricing.save(data);
+        render();
+        statusEl.textContent = 'Published! Client Pricing page now shows these updated INR rates.';
+        statusEl.className = 'font-body text-body-sm text-success';
+      });
+
+      document.getElementById('reset-btn').addEventListener('click', function () {
+        if (!confirm('Reset all prices back to original studio defaults?')) return;
+        data = window.LCStudioPricing.reset();
+        render();
+        statusEl.textContent = 'Reset to original studio defaults.';
+        statusEl.className = 'font-body text-body-sm text-on-surface-variant';
+      });
+
+      document.getElementById('export-btn').addEventListener('click', function () {
+        var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'lakshmicrafts-pricing.json';
+        a.click();
+      });
+
+      document.getElementById('import-input').addEventListener('change', function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          try {
+            var parsed = JSON.parse(reader.result);
+            if (parsed && Array.isArray(parsed.items)) {
+              data = window.LCStudioPricing.save(parsed);
+              render();
+              statusEl.textContent = 'Imported and published ' + data.items.length + ' pricing items!';
+              statusEl.className = 'font-body text-body-sm text-success';
+            }
+          } catch (err) {
+            statusEl.textContent = 'Invalid JSON file.';
+            statusEl.className = 'font-body text-body-sm text-error';
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      render();
+
+      // Ambient 3D canvas
+      var stage = document.getElementById('stage-3d-header'), canvas = document.getElementById('ambient-3d-canvas');
+      if (stage && canvas) {
+        var ctx = canvas.getContext('2d'), w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var pts = Array.from({ length: 24 }, function () { return { x: Math.random(), y: Math.random(), vy: -0.0002 - Math.random() * 0.0003, size: 1.5 + Math.random() * 2, alpha: 0.25 + Math.random() * 0.45 }; });
+        function resize() { var r = stage.getBoundingClientRect(); w = r.width; h = r.height; canvas.width = w * dpr; canvas.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+        resize(); window.addEventListener('resize', resize);
+        (function tick() {
+          ctx.clearRect(0, 0, w, h);
+          pts.forEach(function (p) { p.y += p.vy; if (p.y < -0.05) p.y = 1.05; ctx.globalAlpha = p.alpha; ctx.fillStyle = '#FF6E35'; ctx.beginPath(); ctx.arc(p.x * w, p.y * h, p.size, 0, Math.PI * 2); ctx.fill(); });
+          requestAnimationFrame(tick);
+        })();
+      }
+    })();
+  </script>
+</body></html>
