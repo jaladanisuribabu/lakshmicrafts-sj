@@ -136,7 +136,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </a>
         <div class="flex items-center gap-1.5 shrink-0">
           <a href="../services-pricing-mobile/ServicesPricingMobile.html" class="inline-flex items-center justify-center gap-1 h-8 px-3 rounded-full bg-primary text-on-primary font-label text-label-sm whitespace-nowrap"><span>Book</span><span class="material-symbols-outlined text-[13px]">arrow_forward</span></a>
-          <button id="lc-hdr-menu-btn" type="button" aria-expanded="false" aria-controls="lc-hdr-mobile-drawer" aria-label="Menu and settings" class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-outline-variant bg-surface-container-low text-on-surface hover:border-ember">
+          <button id="lc-hdr-menu-btn" type="button" aria-expanded="false" aria-controls="lc-hdr-mobile-drawer" aria-label="Menu and settings" class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-outline-variant bg-surface-container-low text-on-surface hover:border-ember cursor-pointer relative z-50" onclick="(function(b){var d=document.getElementById('lc-hdr-mobile-drawer');if(!d)return;var open=d.hasAttribute('hidden');if(open){d.removeAttribute('hidden');b.setAttribute('aria-expanded','true');}else{d.setAttribute('hidden','');b.setAttribute('aria-expanded','false');}})(this)">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu</span>
           </button>
         </div>
@@ -153,7 +153,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <a href="../auth-portal-mobile/AuthPortalMobile.html" class="inline-flex items-center justify-center whitespace-nowrap shrink-0 rounded-t-lg px-3 py-2 text-[11px] font-label font-medium bg-[#341411] text-on-surface border border-b-0 border-outline-variant hover:bg-[#4E100A] hover:border-ember/70 transition-colors duration-state-change"><span>Sign In</span></a>
         </div>
       </nav>
-      <div id="lc-hdr-mobile-drawer" hidden class="border-b border-outline-variant bg-surface-container-lowest px-4 py-4 flex flex-col gap-3">
+      <div id="lc-hdr-mobile-drawer" hidden class="border-b border-outline-variant bg-[#0C0303] relative z-50 px-4 py-4 flex flex-col gap-3">
         <div>
           <span class="block font-label text-[10px] uppercase tracking-wider text-ember mb-2">Settings &amp; Account</span>
           <div class="grid grid-cols-2 gap-2">
@@ -335,5 +335,5 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </script>
 
 
-  <script src="../../js/studio-nav.js" defer></script>
+  <script src="../../js/studio-nav.js?v=4" defer></script>
 </body></html>

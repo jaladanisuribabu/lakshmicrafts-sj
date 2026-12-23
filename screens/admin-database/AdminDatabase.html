@@ -140,7 +140,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span>Live Client Site</span>
             <span class="material-symbols-outlined text-[15px]" aria-hidden="true">open_in_new</span>
           </a>
-          <button id="lc-hdr-menu-btn" type="button" aria-expanded="false" aria-controls="lc-hdr-mobile-drawer" aria-label="All studio pages" title="All Pages Menu" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-outline-variant bg-surface-container-low text-on-surface hover:border-ember hover:text-ember transition-colors">
+          <button id="lc-hdr-menu-btn" type="button" aria-expanded="false" aria-controls="lc-hdr-mobile-drawer" aria-label="All studio pages" title="All Pages Menu" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-outline-variant bg-surface-container-low text-on-surface hover:border-ember hover:text-ember transition-colors cursor-pointer relative z-50" onclick="(function(b){var d=document.getElementById('lc-hdr-mobile-drawer');if(!d)return;var open=d.hasAttribute('hidden');if(open){d.removeAttribute('hidden');b.setAttribute('aria-expanded','true');}else{d.setAttribute('hidden','');b.setAttribute('aria-expanded','false');}})(this)">
             <span class="material-symbols-outlined text-[19px]" aria-hidden="true">menu</span>
           </button>
         </div>
@@ -156,7 +156,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <a href="../admin-whatsapp/AdminWhatsapp.html" class="inline-flex items-center justify-center whitespace-nowrap shrink-0 rounded-t-lg px-4 py-2 text-[13px] font-label font-medium bg-[#341411] text-on-surface border border-b-0 border-outline-variant hover:bg-[#4E100A] hover:border-ember/70 transition-colors duration-state-change"><span>7. WhatsApp</span></a>
         </div>
       </nav>
-      <div id="lc-hdr-mobile-drawer" hidden class="border-b border-outline-variant bg-surface-container-lowest/98 px-4 lg:px-8 py-5 shadow-2xl">
+      <div id="lc-hdr-mobile-drawer" hidden class="border-b border-outline-variant bg-[#0C0303] relative z-50 px-4 lg:px-8 py-5 shadow-2xl">
         <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-6">
           <div class="md:col-span-6 flex flex-col gap-2">
             <span class="font-label text-label-sm uppercase tracking-wider text-ember">Admin Studio Procedure (1 &rarr; 7)</span>
@@ -410,5 +410,5 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </script>
 
 
-  <script src="../../js/studio-nav.js" defer></script>
+  <script src="../../js/studio-nav.js?v=4" defer></script>
 </body></html>

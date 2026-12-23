@@ -85,12 +85,10 @@
         toggle.setAttribute('aria-expanded', 'false');
       }
     }
-    toggle.addEventListener('click', function (e) {
-      e.stopPropagation();
-      setOpen(drawer.hasAttribute('hidden'));
-    });
+    // Primary click toggle is inline on #lc-hdr-menu-btn so it works even without JS cache refresh.
+    // Here we only handle outside click, Escape key, and anchor link auto-close.
     drawer.addEventListener('click', function (e) {
-      if (e.target && e.target.closest && e.target.closest('a[href*="#"]')) {
+      if (e.target && e.target.closest && e.target.closest('a[href*="#"], [data-lc-drawer-close]')) {
         setOpen(false);
       }
     });
