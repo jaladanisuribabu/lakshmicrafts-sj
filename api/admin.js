@@ -19,7 +19,7 @@ export default async function handler(req, res) {
     const collection = String(req.query?.collection || 'overview').toLowerCase();
 
     if (collection === 'overview' && req.method === 'GET') {
-      const names = ['pricing', 'samples', 'orders', 'payments', 'reviews', 'clients', 'client_sessions', 'api_keys', 'sessions'];
+      const names = ['pricing', 'samples', 'orders', 'payments', 'reviews', 'clients', 'client_sessions', 'admin_users', 'api_keys', 'sessions'];
       const results = await Promise.all(names.map((n) => readCollection(n)));
       const counts = {};
       names.forEach((n, i) => {
@@ -74,7 +74,20 @@ export default async function handler(req, res) {
     // UPDATE single item or replace full collection items[]
     if (req.method === 'PUT') {
       if (collection === 'admin_users') {
-        return res.status(403).json({ error: 'Use /api/auth?action=change-password to change admin password.' });
+        const body = await readBody(req);
+        const doc = await readCollection('admin_users');
+        const id = String(body.id || '').trim();
+        if (!id || !body.approve) {
+          return res.status(403).json({ error: 'Use /api/auth?action=change-password to change password, or send { id, approve: true }.' });
+        }
+        const idx = doc.items.findIndex((u) => u.id === id);
+        if (idx === -1) return res.status(404).json({ error: 'Admin user not found.' });
+        doc.items[idx].role = 'admin';
+        doc.items[idx].status = 'Active';
+        doc.items[idx].approvedAt = new Date().toISOString();
+        const saved = await writeCollection('admin_users', doc);
+        const { passwordHash, ...safe } = doc.items[idx];
+        return res.status(200).json({ ok: true, item: safe, updatedAt: saved.updatedAt });
       }
       const body = await readBody(req);
       const doc = await readCollection(collection);

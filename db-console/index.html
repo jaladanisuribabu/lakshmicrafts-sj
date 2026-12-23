@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MyConsole — lakshmicrafts.sj Database</title>
+  <title>lakshmicrafts.sj — Database</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">
 globalThis.tailwind = globalThis.tailwind || {};
@@ -40,7 +40,7 @@ globalThis.tailwind.config = {
 </head>
 <body class="bg-db-bg text-db-text font-sans antialiased min-h-screen">
 
-  <!-- STANDALONE LOGIN SCREEN (Unauthenticated) -->
+  <!-- STANDALONE LOGIN / SIGN UP SCREEN (Unauthenticated) -->
   <div id="auth-screen" class="min-h-screen flex items-center justify-center p-5">
     <div class="w-full max-w-md rounded-2xl border border-db-border bg-db-panel p-7 shadow-2xl flex flex-col gap-6">
       <div class="flex items-center gap-3">
@@ -48,31 +48,48 @@ globalThis.tailwind.config = {
           <span class="material-symbols-outlined text-[22px]">database</span>
         </div>
         <div>
-          <h1 class="text-[18px] font-bold tracking-tight text-db-text">MyConsole DB</h1>
-          <p class="text-[12px] text-db-muted">lakshmicrafts.sj &middot; Standalone Database App</p>
+          <h1 class="text-[19px] font-bold tracking-tight text-db-text">lakshmicrafts.sj</h1>
         </div>
       </div>
 
-      <div class="rounded-xl border border-db-border bg-db-card/70 px-3.5 py-2.5 text-[12px] text-db-muted flex items-center gap-2">
-        <span class="material-symbols-outlined text-db-accent text-[16px] shrink-0">lock</span>
-        <span>Protected by per-login HS256 JWT authentication.</span>
+      <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-db-bg border border-db-border">
+        <button type="button" id="db-tab-in" class="py-2 rounded-lg bg-db-accent text-db-bg text-[13px] font-semibold cursor-pointer">Login</button>
+        <button type="button" id="db-tab-up" class="py-2 rounded-lg text-db-muted hover:text-db-text text-[13px] font-medium cursor-pointer">Sign Up</button>
       </div>
 
       <form id="db-login-form" class="flex flex-col gap-4" autocomplete="on">
         <label class="flex flex-col gap-1.5">
-          <span class="text-[11px] font-semibold uppercase tracking-wider text-db-muted">Admin Email</span>
-          <input id="db-email" type="email" required autocomplete="username" placeholder="Enter admin email" class="h-11 px-3.5 rounded-xl bg-db-bg border border-db-border text-db-text placeholder-db-muted/60 text-[14px] focus:border-db-accent focus:ring-0">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-db-muted">Email</span>
+          <input id="db-email" type="email" required autocomplete="username" placeholder="Enter email" class="h-11 px-3.5 rounded-xl bg-db-bg border border-db-border text-db-text placeholder-db-muted/60 text-[14px] focus:border-db-accent focus:ring-0">
         </label>
         <label class="flex flex-col gap-1.5">
           <span class="text-[11px] font-semibold uppercase tracking-wider text-db-muted">Password</span>
-          <input id="db-password" type="password" required autocomplete="current-password" placeholder="Enter admin password" class="h-11 px-3.5 rounded-xl bg-db-bg border border-db-border text-db-text placeholder-db-muted/60 text-[14px] focus:border-db-accent focus:ring-0">
+          <input id="db-password" type="password" required autocomplete="current-password" placeholder="Enter password" class="h-11 px-3.5 rounded-xl bg-db-bg border border-db-border text-db-text placeholder-db-muted/60 text-[14px] focus:border-db-accent focus:ring-0">
         </label>
         <p id="db-login-err" class="text-[12.5px] text-db-err min-h-[18px]" role="alert"></p>
         <button id="db-login-btn" type="submit" class="h-11 rounded-xl bg-db-accent text-db-bg font-semibold text-[14px] hover:opacity-90 transition-opacity cursor-pointer">
-          Connect &amp; Issue JWT Token
+          Login
         </button>
       </form>
-      <p class="text-[11px] text-center text-db-muted">Separate from Admin Studio &middot; Private Vercel Blob Storage</p>
+
+      <form id="db-signup-form" hidden class="flex flex-col gap-4">
+        <label class="flex flex-col gap-1.5">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-db-muted">Full Name</span>
+          <input id="db-su-name" type="text" required placeholder="Enter full name" class="h-11 px-3.5 rounded-xl bg-db-bg border border-db-border text-db-text placeholder-db-muted/60 text-[14px] focus:border-db-accent focus:ring-0">
+        </label>
+        <label class="flex flex-col gap-1.5">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-db-muted">Email</span>
+          <input id="db-su-email" type="email" required placeholder="Enter email" class="h-11 px-3.5 rounded-xl bg-db-bg border border-db-border text-db-text placeholder-db-muted/60 text-[14px] focus:border-db-accent focus:ring-0">
+        </label>
+        <label class="flex flex-col gap-1.5">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-db-muted">Password (8+ chars)</span>
+          <input id="db-su-password" type="password" required minlength="8" placeholder="Create password" class="h-11 px-3.5 rounded-xl bg-db-bg border border-db-border text-db-text placeholder-db-muted/60 text-[14px] focus:border-db-accent focus:ring-0">
+        </label>
+        <p id="db-su-msg" class="text-[12.5px] min-h-[18px]" role="status"></p>
+        <button id="db-su-btn" type="submit" class="h-11 rounded-xl bg-db-accent text-db-bg font-semibold text-[14px] hover:opacity-90 transition-opacity cursor-pointer">
+          Sign Up
+        </button>
+      </form>
     </div>
   </div>
 
@@ -87,7 +104,7 @@ globalThis.tailwind.config = {
         </button>
         <div class="flex items-center gap-2 shrink-0">
           <span class="material-symbols-outlined text-db-accent text-[21px]">database</span>
-          <span class="font-bold text-[15px] tracking-tight">MyConsole</span>
+          <span class="font-bold text-[15px] tracking-tight">lakshmicrafts.sj</span>
           <span class="hidden sm:inline px-2 py-0.5 rounded-md bg-db-card border border-db-border font-mono text-[10px] text-db-muted">prod / iad1</span>
         </div>
         <span class="hidden md:inline text-db-border">|</span>
@@ -149,6 +166,10 @@ globalThis.tailwind.config = {
 
         <div class="flex flex-col gap-1">
           <span class="px-2.5 pb-1 text-[10px] font-semibold uppercase tracking-widest text-db-muted">Config &amp; Security</span>
+          <button type="button" data-col="admin_users" class="nav-col flex items-center justify-between px-3 py-2 rounded-lg text-[13px] text-db-muted hover:text-db-text hover:bg-db-card cursor-pointer">
+            <span class="flex items-center gap-2"><span class="material-symbols-outlined text-[17px]">admin_panel_settings</span>admin_users</span>
+            <span id="cnt-admin_users" class="font-mono text-[11px] px-1.5 py-0.5 rounded bg-db-bg text-db-muted">-</span>
+          </button>
           <button type="button" data-col="api_keys" class="nav-col flex items-center justify-between px-3 py-2 rounded-lg text-[13px] text-db-muted hover:text-db-text hover:bg-db-card cursor-pointer">
             <span class="flex items-center gap-2"><span class="material-symbols-outlined text-[17px]">key</span>api_keys</span>
             <span id="cnt-api_keys" class="font-mono text-[11px] px-1.5 py-0.5 rounded bg-db-bg text-db-muted">-</span>
@@ -326,6 +347,7 @@ globalThis.tailwind.config = {
             reviews: 'Verified client reviews synced from client portal',
             clients: 'Registered client accounts, contact details & profile preferences (hashes hidden)',
             client_sessions: 'Client login JWT audit log with one-click revoke',
+            admin_users: 'All Admin / DB logins & signups (approve pending signups here)',
             api_keys: 'Masked server API keys, Razorpay, WhatsApp & studio contact settings',
             sessions: 'Active/revoked Admin HS256 JWT tokens & admin password management'
           };
@@ -351,11 +373,11 @@ globalThis.tailwind.config = {
         badge.textContent = 'db/' + col + '.json';
         badge.classList.remove('hidden');
         document.getElementById('view-meta').textContent = 'Loading records...';
-        document.getElementById('mode-switch').hidden = (col === 'sessions' || col === 'client_sessions');
+        document.getElementById('mode-switch').hidden = (col === 'sessions' || col === 'client_sessions' || col === 'admin_users');
         document.getElementById('btn-reveal').hidden = (col !== 'api_keys');
         document.getElementById('btn-export').hidden = false;
-        document.getElementById('btn-add').hidden = (col === 'sessions' || col === 'client_sessions' || col === 'api_keys' || col === 'clients');
-        document.getElementById('btn-save').hidden = (col === 'sessions' || col === 'client_sessions');
+        document.getElementById('btn-add').hidden = (col === 'sessions' || col === 'client_sessions' || col === 'admin_users' || col === 'api_keys' || col === 'clients');
+        document.getElementById('btn-save').hidden = (col === 'sessions' || col === 'client_sessions' || col === 'admin_users');
         pwForm.hidden = (col !== 'sessions');
 
         try {
@@ -428,6 +450,15 @@ globalThis.tailwind.config = {
           }).join('') + '</div>';
           return;
         }
+        if (activeCol === 'admin_users') {
+          viewBody.innerHTML = '<div class="rounded-2xl border border-db-border bg-db-panel overflow-x-auto"><table class="w-full min-w-[680px] text-left border-collapse"><thead><tr class="text-[11px] font-mono uppercase text-db-muted border-b border-db-border bg-db-card/70"><th class="py-2.5 px-3">id</th><th class="py-2.5 px-3">name</th><th class="py-2.5 px-3">email</th><th class="py-2.5 px-3">role</th><th class="py-2.5 px-3">created</th><th class="py-2.5 px-3">action</th></tr></thead><tbody class="divide-y divide-db-border/60 text-[12.5px]">' +
+            items.map(function (u) {
+              var badge = u.role === 'admin' ? '<span class="px-2 py-0.5 rounded-full bg-db-ok/15 text-db-ok text-[11px]">Admin</span>' : '<span class="px-2 py-0.5 rounded-full bg-db-warn/15 text-db-warn text-[11px]">Pending</span>';
+              var btn = u.role === 'admin' ? '' : '<button type="button" data-approve="' + esc(u.id) + '" class="px-3 py-1 rounded-lg bg-db-accent text-db-bg font-semibold text-[11px] cursor-pointer">Approve</button>';
+              return '<tr><td class="p-3 font-mono text-[11px] text-db-accent">' + esc(u.id) + '</td><td class="p-3">' + esc(u.name || '') + '</td><td class="p-3">' + esc(u.email) + '</td><td class="p-3">' + badge + '</td><td class="p-3 text-db-muted">' + esc(u.createdAt ? new Date(u.createdAt).toLocaleString('en-IN') : '') + '</td><td class="p-3">' + btn + '</td></tr>';
+            }).join('') + '</tbody></table></div>';
+          return;
+        }
         if (activeCol === 'sessions' || activeCol === 'client_sessions') {
           viewBody.innerHTML = '<div class="rounded-2xl border border-db-border bg-db-panel overflow-x-auto"><table class="w-full min-w-[700px] text-left border-collapse"><thead><tr class="text-[11px] font-mono uppercase text-db-muted border-b border-db-border bg-db-card/70"><th class="py-2.5 px-3">jti</th><th class="py-2.5 px-3">email</th><th class="py-2.5 px-3">issued_at</th><th class="py-2.5 px-3">expires_at</th><th class="py-2.5 px-3">status</th><th class="py-2.5 px-3">action</th></tr></thead><tbody class="divide-y divide-db-border/60 text-[12.5px]">' +
             items.map(function (s) {
@@ -472,6 +503,14 @@ globalThis.tailwind.config = {
           return;
         }
         var revBtn = e.target.closest('[data-revoke]');
+        var appBtn = e.target.closest('[data-approve]');
+        if (appBtn) {
+          var uid = appBtn.getAttribute('data-approve');
+          await api('/api/admin?collection=admin_users', { method: 'PUT', body: JSON.stringify({ id: uid, approve: true }) });
+          toast('Approved user ' + uid + ' as Admin!', 'ok');
+          loadCol('admin_users');
+          return;
+        }
         if (revBtn) {
           var jti = revBtn.getAttribute('data-revoke');
           await api('/api/admin?collection=' + encodeURIComponent(activeCol) + '&id=' + encodeURIComponent(jti), { method: 'DELETE' });
@@ -550,10 +589,20 @@ globalThis.tailwind.config = {
         } catch (err) { toast(err.message, 'err'); }
       });
 
-      document.getElementById('db-login-form').addEventListener('submit', async function (e) {
+      var dbTabIn = document.getElementById('db-tab-in'), dbTabUp = document.getElementById('db-tab-up');
+      var dbFormIn = document.getElementById('db-login-form'), dbFormUp = document.getElementById('db-signup-form');
+      function dbMode(up) {
+        dbFormIn.hidden = up; dbFormUp.hidden = !up;
+        dbTabIn.className = up ? 'py-2 rounded-lg text-db-muted hover:text-db-text text-[13px] font-medium cursor-pointer' : 'py-2 rounded-lg bg-db-accent text-db-bg text-[13px] font-semibold cursor-pointer';
+        dbTabUp.className = up ? 'py-2 rounded-lg bg-db-accent text-db-bg text-[13px] font-semibold cursor-pointer' : 'py-2 rounded-lg text-db-muted hover:text-db-text text-[13px] font-medium cursor-pointer';
+      }
+      dbTabIn.addEventListener('click', function () { dbMode(false); });
+      dbTabUp.addEventListener('click', function () { dbMode(true); });
+
+      dbFormIn.addEventListener('submit', async function (e) {
         e.preventDefault();
         var errEl = document.getElementById('db-login-err'), btn = document.getElementById('db-login-btn');
-        errEl.textContent = ''; btn.disabled = true; btn.textContent = 'Authenticating...';
+        errEl.textContent = ''; btn.disabled = true; btn.textContent = 'Logging in...';
         try {
           var sess = await api('/api/auth?action=login', { method: 'POST', body: JSON.stringify({ email: document.getElementById('db-email').value.trim(), password: document.getElementById('db-password').value }) });
           localStorage.setItem(TOKEN_KEY, sess.token);
@@ -561,7 +610,29 @@ globalThis.tailwind.config = {
           document.getElementById('db-password').value = '';
           showConsole(sess);
         } catch (err) { errEl.textContent = err.message || 'Authentication failed.'; }
-        finally { btn.disabled = false; btn.textContent = 'Connect & Issue JWT Token'; }
+        finally { btn.disabled = false; btn.textContent = 'Login'; }
+      });
+
+      dbFormUp.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var msg = document.getElementById('db-su-msg'), btn = document.getElementById('db-su-btn');
+        msg.textContent = ''; btn.disabled = true; btn.textContent = 'Signing up...';
+        try {
+          var data = await api('/api/auth?action=register', {
+            method: 'POST',
+            body: JSON.stringify({
+              name: document.getElementById('db-su-name').value.trim(),
+              email: document.getElementById('db-su-email').value.trim(),
+              password: document.getElementById('db-su-password').value
+            })
+          });
+          msg.className = 'text-[12.5px] text-db-ok min-h-[18px]';
+          msg.textContent = data.message || 'Account saved in database.';
+          dbFormUp.reset();
+        } catch (err) {
+          msg.className = 'text-[12.5px] text-db-err min-h-[18px]';
+          msg.textContent = err.message || 'Sign up failed.';
+        } finally { btn.disabled = false; btn.textContent = 'Sign Up'; }
       });
 
       document.getElementById('copy-jwt-btn').addEventListener('click', function () {

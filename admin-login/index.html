@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>lakshmicrafts.sj — Admin &amp; Database Sign In</title>
+  <title>lakshmicrafts.sj — Admin</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">
 globalThis.tailwind = globalThis.tailwind || {};
@@ -14,7 +14,7 @@ globalThis.tailwind.config = {
         'background': '#0C0303', 'on-background': '#EDE7DF',
         'surface-container-low': '#1A0908', 'surface-container': '#240D0B', 'surface-container-lowest': '#0C0303',
         'on-surface': '#EDE7DF', 'on-surface-variant': '#D2C7BE', 'outline': '#A88A80', 'outline-variant': '#4A2A27',
-        'success': '#6EE7B7', 'error': '#FCA5A5',
+        'success': '#6EE7B7', 'warning': '#FBBF24', 'error': '#FCA5A5',
       },
       fontFamily: { 'display': ['"Newsreader"', 'serif'], 'headline': ['"Newsreader"', 'serif'], 'body': ['"Inter"', 'sans-serif'], 'label': ['"Inter"', 'sans-serif'] },
     },
@@ -30,41 +30,37 @@ globalThis.tailwind.config = {
 </head>
 <body class="bg-background text-on-background font-body antialiased min-h-screen flex flex-col">
 
-  <!-- Minimal Admin Login Header (NO Client Login, NO Nav Clutter) -->
   <header class="px-5 py-4 border-b border-outline-variant/60 flex items-center justify-between">
     <div class="inline-flex items-center gap-2.5">
       <svg class="w-4 h-4 text-ember shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5C12.7 7.6 16.4 11.3 22.5 12C16.4 12.7 12.7 16.4 12 22.5C11.3 16.4 7.6 12.7 1.5 12C7.6 11.3 11.3 7.6 12 1.5Z"></path></svg>
       <span class="font-headline text-[19px] text-on-surface">lakshmicrafts.sj</span>
-      <span class="px-2 py-0.5 rounded-full bg-surface-container border border-ember/50 font-label text-[10px] uppercase tracking-wider text-ember">Admin Only</span>
     </div>
-    <a href="../screens/studio-home/StudioHome.html" class="font-label text-[12px] text-outline hover:text-on-surface">&larr; Public Site</a>
+    <a href="../screens/studio-home/StudioHome.html" class="font-label text-[12px] text-outline hover:text-on-surface">&larr; Home</a>
   </header>
 
   <main class="flex-1 flex items-center justify-center px-5 py-12">
     <div class="w-full max-w-md flex flex-col gap-6">
 
-      <div class="text-center flex flex-col gap-2">
-        <span class="inline-flex items-center gap-1.5 mx-auto px-3 py-1 rounded-full bg-surface-container border border-ember/50 font-label text-[11px] uppercase tracking-wider text-ember">
-          <span class="material-symbols-outlined text-[14px]">shield_person</span>
-          <span>Unified Admin &amp; Database Auth</span>
-        </span>
-        <h1 class="font-display text-[36px] leading-tight text-on-surface">Admin Sign In</h1>
-        <p class="font-body text-[13.5px] text-on-surface-variant">
-          One production HS256 JWT login unlocks both <strong class="text-on-surface">Admin Studio</strong> and <strong class="text-on-surface">MyConsole DB</strong>.
-        </p>
+      <div class="text-center">
+        <h1 class="font-display text-[38px] leading-tight text-on-surface">Admin</h1>
       </div>
 
-      <!-- Login Card -->
+      <!-- Sign In / Sign Up Card -->
       <section id="admin-login-card" class="rounded-2xl bg-surface-container-low border border-outline-variant p-6 lg:p-8 shadow-2xl flex flex-col gap-5">
+        <div class="grid grid-cols-2 gap-1.5 p-1 rounded-full bg-surface-container border border-outline-variant">
+          <button type="button" id="a-tab-in" class="py-2 rounded-full bg-primary text-on-primary font-label text-[13px] font-medium cursor-pointer">Sign In</button>
+          <button type="button" id="a-tab-up" class="py-2 rounded-full text-on-surface-variant hover:text-on-surface font-label text-[13px] font-medium cursor-pointer">Sign Up</button>
+        </div>
+
         <form id="admin-login-form" class="flex flex-col gap-4" autocomplete="on">
           <label class="flex flex-col gap-1.5">
-            <span class="font-label text-[11px] uppercase tracking-wider text-on-surface-variant">Admin Email</span>
-            <input id="admin-email" type="email" required autocomplete="username" placeholder="Enter admin email" class="h-11 rounded-xl bg-surface-container-lowest border border-outline-variant px-4 text-[14px] text-on-surface placeholder-outline focus:border-ember focus:ring-0">
+            <span class="font-label text-[11px] uppercase tracking-wider text-on-surface-variant">Email</span>
+            <input id="admin-email" type="email" required autocomplete="username" placeholder="Enter email" class="h-11 rounded-xl bg-surface-container-lowest border border-outline-variant px-4 text-[14px] text-on-surface placeholder-outline focus:border-ember focus:ring-0">
           </label>
           <label class="flex flex-col gap-1.5">
-            <span class="font-label text-[11px] uppercase tracking-wider text-on-surface-variant">Admin Password</span>
+            <span class="font-label text-[11px] uppercase tracking-wider text-on-surface-variant">Password</span>
             <div class="relative">
-              <input id="admin-password" type="password" required autocomplete="current-password" placeholder="Enter admin password" class="w-full h-11 rounded-xl bg-surface-container-lowest border border-outline-variant pl-4 pr-12 text-[14px] text-on-surface placeholder-outline focus:border-ember focus:ring-0">
+              <input id="admin-password" type="password" required autocomplete="current-password" placeholder="Enter password" class="w-full h-11 rounded-xl bg-surface-container-lowest border border-outline-variant pl-4 pr-12 text-[14px] text-on-surface placeholder-outline focus:border-ember focus:ring-0">
               <button type="button" id="toggle-pw" aria-label="Show or hide password" class="absolute inset-y-0 right-0 px-3.5 flex items-center text-on-surface-variant hover:text-on-surface">
                 <span class="material-symbols-outlined text-[18px]" id="toggle-pw-icon">visibility</span>
               </button>
@@ -72,8 +68,26 @@ globalThis.tailwind.config = {
           </label>
           <p id="admin-err" class="text-[13px] text-error min-h-[18px]" role="alert"></p>
           <button id="admin-submit" type="submit" class="inline-flex items-center justify-center gap-2 h-11 rounded-full bg-primary text-on-primary font-label text-[14px] font-medium cursor-pointer hover:-translate-y-0.5 transition-transform">
-            <span>Sign In &amp; Generate JWT</span>
-            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            <span>Sign In</span>
+          </button>
+        </form>
+
+        <form id="admin-signup-form" hidden class="flex flex-col gap-4">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-[11px] uppercase tracking-wider text-on-surface-variant">Full Name</span>
+            <input id="asu-name" type="text" required placeholder="Enter full name" class="h-11 rounded-xl bg-surface-container-lowest border border-outline-variant px-4 text-[14px] text-on-surface placeholder-outline focus:border-ember focus:ring-0">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-[11px] uppercase tracking-wider text-on-surface-variant">Email</span>
+            <input id="asu-email" type="email" required placeholder="Enter email" class="h-11 rounded-xl bg-surface-container-lowest border border-outline-variant px-4 text-[14px] text-on-surface placeholder-outline focus:border-ember focus:ring-0">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-[11px] uppercase tracking-wider text-on-surface-variant">Password (8+ chars)</span>
+            <input id="asu-password" type="password" required minlength="8" placeholder="Create password" class="h-11 rounded-xl bg-surface-container-lowest border border-outline-variant px-4 text-[14px] text-on-surface placeholder-outline focus:border-ember focus:ring-0">
+          </label>
+          <p id="asu-msg" class="text-[13px] min-h-[18px]" role="status"></p>
+          <button id="asu-submit" type="submit" class="h-11 rounded-full bg-primary text-on-primary font-label text-[14px] font-medium cursor-pointer">
+            Sign Up
           </button>
         </form>
       </section>
@@ -85,13 +99,9 @@ globalThis.tailwind.config = {
             <span class="material-symbols-outlined text-[22px]">verified_user</span>
           </span>
           <div class="min-w-0">
-            <div class="font-label text-[10.5px] uppercase tracking-wider text-success">Admin JWT Active (Shared)</div>
+            <div class="font-label text-[10.5px] uppercase tracking-wider text-success">Signed In</div>
             <div id="sess-email" class="font-headline text-[20px] text-on-surface truncate"></div>
           </div>
-        </div>
-        <div class="rounded-xl bg-surface-container border border-outline-variant p-3.5 text-[12px] flex flex-col gap-1">
-          <div class="flex justify-between gap-2"><span class="text-outline">Token ID (jti)</span><code id="sess-jti" class="text-ember font-mono truncate"></code></div>
-          <div class="flex justify-between gap-2"><span class="text-outline">Expires</span><span id="sess-exp" class="text-on-surface"></span></div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <a href="../screens/admin-dashboard/AdminDashboard.html" class="h-11 rounded-full bg-primary text-on-primary font-label text-[13px] font-medium flex items-center justify-center gap-1.5">
@@ -100,15 +110,11 @@ globalThis.tailwind.config = {
           </a>
           <a href="../db-console/index.html" class="h-11 rounded-full border border-ember bg-surface-container text-ember font-label text-[13px] font-medium flex items-center justify-center gap-1.5 hover:bg-crimson/40">
             <span class="material-symbols-outlined text-[17px]">database</span>
-            <span>MyConsole DB</span>
+            <span>Database</span>
           </a>
         </div>
-        <button id="admin-logout" type="button" class="h-9 rounded-full border border-error/50 text-error font-label text-[12px] hover:bg-crimson/40 cursor-pointer">Logout &amp; Revoke Shared JWT</button>
+        <button id="admin-logout" type="button" class="h-9 rounded-full border border-error/50 text-error font-label text-[12px] hover:bg-crimson/40 cursor-pointer">Logout</button>
       </section>
-
-      <p class="text-center text-[11.5px] text-outline">
-        Are you a client? <a href="../screens/auth-portal/AuthPortal.html" class="text-ember hover:underline">Go to Client Sign In &rarr;</a>
-      </p>
     </div>
   </main>
 
@@ -116,8 +122,18 @@ globalThis.tailwind.config = {
     (function () {
       var TOKEN_KEY = 'lc_admin_jwt', SESSION_KEY = 'lc_admin_session';
       var lc = document.getElementById('admin-login-card'), sc = document.getElementById('admin-session-card');
+      var fIn = document.getElementById('admin-login-form'), fUp = document.getElementById('admin-signup-form');
+      var tIn = document.getElementById('a-tab-in'), tUp = document.getElementById('a-tab-up');
       var pw = document.getElementById('admin-password');
       var nextUrl = new URLSearchParams(window.location.search).get('next');
+
+      function mode(up) {
+        fIn.hidden = up; fUp.hidden = !up;
+        tIn.className = up ? 'py-2 rounded-full text-on-surface-variant hover:text-on-surface font-label text-[13px] font-medium cursor-pointer' : 'py-2 rounded-full bg-primary text-on-primary font-label text-[13px] font-medium cursor-pointer';
+        tUp.className = up ? 'py-2 rounded-full bg-primary text-on-primary font-label text-[13px] font-medium cursor-pointer' : 'py-2 rounded-full text-on-surface-variant hover:text-on-surface font-label text-[13px] font-medium cursor-pointer';
+      }
+      tIn.addEventListener('click', function () { mode(false); });
+      tUp.addEventListener('click', function () { mode(true); });
 
       document.getElementById('toggle-pw').addEventListener('click', function () {
         var s = pw.type === 'password'; pw.type = s ? 'text' : 'password';
@@ -127,8 +143,6 @@ globalThis.tailwind.config = {
       function showSess(s) {
         lc.hidden = true; sc.hidden = false;
         document.getElementById('sess-email').textContent = s.email || 'Admin';
-        document.getElementById('sess-jti').textContent = s.jti || '';
-        document.getElementById('sess-exp').textContent = s.expiresAt ? new Date(s.expiresAt).toLocaleString('en-IN') : '';
       }
 
       var tok = localStorage.getItem(TOKEN_KEY) || '';
@@ -139,10 +153,10 @@ globalThis.tailwind.config = {
           .catch(function () { localStorage.removeItem(TOKEN_KEY); localStorage.removeItem(SESSION_KEY); });
       }
 
-      document.getElementById('admin-login-form').addEventListener('submit', async function (e) {
+      fIn.addEventListener('submit', async function (e) {
         e.preventDefault();
         var err = document.getElementById('admin-err'), btn = document.getElementById('admin-submit');
-        err.textContent = ''; btn.disabled = true; btn.querySelector('span:first-child').textContent = 'Verifying...';
+        err.textContent = ''; btn.disabled = true; btn.querySelector('span:first-child').textContent = 'Signing in...';
         try {
           var res = await fetch('/api/auth?action=login', {
             method: 'POST',
@@ -162,7 +176,34 @@ globalThis.tailwind.config = {
         } catch (ex) {
           err.textContent = ex.message || 'Sign in failed.';
         } finally {
-          btn.disabled = false; btn.querySelector('span:first-child').textContent = 'Sign In & Generate JWT';
+          btn.disabled = false; btn.querySelector('span:first-child').textContent = 'Sign In';
+        }
+      });
+
+      fUp.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var msg = document.getElementById('asu-msg'), btn = document.getElementById('asu-submit');
+        msg.textContent = ''; btn.disabled = true; btn.textContent = 'Submitting...';
+        try {
+          var res = await fetch('/api/auth?action=register', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              name: document.getElementById('asu-name').value.trim(),
+              email: document.getElementById('asu-email').value.trim(),
+              password: document.getElementById('asu-password').value
+            })
+          });
+          var data = await res.json().catch(function () { return {}; });
+          if (!res.ok) throw new Error(data.error || 'Sign up failed.');
+          msg.className = 'text-[13px] text-success min-h-[18px]';
+          msg.textContent = data.message || 'Account saved in database.';
+          fUp.reset();
+        } catch (ex) {
+          msg.className = 'text-[13px] text-error min-h-[18px]';
+          msg.textContent = ex.message || 'Sign up failed.';
+        } finally {
+          btn.disabled = false; btn.textContent = 'Sign Up';
         }
       });
 

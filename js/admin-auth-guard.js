@@ -14,10 +14,16 @@
   function injectAdminAuthBar(sess) {
     var hdr = document.querySelector('header .flex.items-center.gap-2');
     if (!hdr || document.getElementById('lc-admin-logout-btn')) return;
+    var loginLink = document.createElement('a');
+    loginLink.href = '/admin-login/index.html';
+    loginLink.className = 'inline-flex items-center justify-center h-9 px-3 rounded-full border border-outline-variant bg-surface-container-low text-on-surface font-label text-[11px] whitespace-nowrap hover:border-ember';
+    loginLink.textContent = 'Login';
+    hdr.insertBefore(loginLink, hdr.firstChild);
+
     var btn = document.createElement('button');
     btn.id = 'lc-admin-logout-btn';
     btn.type = 'button';
-    btn.title = 'Signed in as ' + (sess.email || 'Admin') + ' — Logout & revoke shared Admin/DB JWT';
+    btn.title = 'Signed in as ' + (sess.email || 'Admin') + ' — Logout';
     btn.className = 'inline-flex items-center justify-center h-9 px-3 rounded-full border border-error/50 bg-surface-container-low text-error font-label text-[11px] whitespace-nowrap hover:bg-crimson/40 cursor-pointer';
     btn.textContent = 'Logout';
     btn.addEventListener('click', async function () {
@@ -27,7 +33,7 @@
       localStorage.removeItem(SESSION_KEY);
       redirectToAdminLogin();
     });
-    hdr.insertBefore(btn, hdr.firstChild);
+    hdr.insertBefore(btn, loginLink.nextSibling);
   }
 
   // Allow local file:// preview, enforce JWT strictly on http/https

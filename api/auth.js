@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import { readBody, readCollection, writeCollection, setNoCache } from './_lib/db.js';
 import {
   ensureBootstrapAdmin,
@@ -14,6 +15,42 @@ export default async function handler(req, res) {
   try {
     const action = String(req.query?.action || '').toLowerCase();
 
+    // REGISTER account (saved in db/admin_users.json — requires primary Admin approval to prevent takeover)
+    if (action === 'register' && req.method === 'POST') {
+      const body = await readBody(req);
+      const name = String(body.name || '').trim().slice(0, 100);
+      const email = String(body.email || '').trim().toLowerCase().slice(0, 140);
+      const password = String(body.password || '');
+      if (!name || !email || !email.includes('@')) {
+        return res.status(400).json({ error: 'Valid name and email address are required.' });
+      }
+      if (password.length < 8) {
+        return res.status(400).json({ error: 'Password must be at least 8 characters.' });
+      }
+      const usersDoc = await ensureBootstrapAdmin();
+      if (usersDoc.items.some((u) => String(u.email || '').toLowerCase() === email)) {
+        return res.status(409).json({ error: 'Account already exists. Please sign in.' });
+      }
+      const newUser = {
+        id: 'adm-' + crypto.randomUUID().slice(0, 8),
+        name,
+        email,
+        role: 'pending',
+        status: 'Pending Approval',
+        passwordHash: hashPassword(password),
+        createdAt: new Date().toISOString()
+      };
+      usersDoc.items.push(newUser);
+      await writeCollection('admin_users', usersDoc);
+      return res.status(201).json({
+        ok: true,
+        pending: true,
+        id: newUser.id,
+        email: newUser.email,
+        message: 'Account saved in database. Pending approval by the primary Admin before access is enabled.'
+      });
+    }
+
     if (action === 'login' && req.method === 'POST') {
       const body = await readBody(req);
       const email = String(body.email || '').trim().toLowerCase();
@@ -25,6 +62,9 @@ export default async function handler(req, res) {
       const user = usersDoc.items.find((u) => String(u.email || '').toLowerCase() === email);
       if (!user || !verifyPassword(password, user.passwordHash)) {
         return res.status(401).json({ error: 'Invalid admin email or password.' });
+      }
+      if (user.role === 'pending') {
+        return res.status(403).json({ error: 'Your signup is saved in the database and pending approval by the primary Admin.' });
       }
       const { token, payload, expiresAt } = signJwt({
         email: user.email,
