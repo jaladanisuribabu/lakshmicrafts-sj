@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>lakshmicrafts.sj — Video Editor &amp; Visual Designer</title>
+  <meta
+    name="description"
+    content="Cinematic video editing, brand identity, and motion design portfolio hero section with interactive ember liquid reveal."
+  />
+
+  <!-- Editorial serif + crisp geometric sans fonts matching the reference aesthetic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="hero" id="hero" aria-label="Portfolio Hero Section">
+    <!-- Fallback base image for instant first paint before canvas initializes -->
+    <img
+      src="assets/hero-base.jpg"
+      alt=""
+      class="hero__fallback-img"
+      aria-hidden="true"
+    />
+
+    <!-- Interactive Canvas 1: Base portrait + pixel-aligned ember portal reveal -->
+    <canvas id="reveal-canvas" class="hero__canvas" aria-hidden="true"></canvas>
+
+    <!-- Subtle editorial vignettes to ensure crisp text contrast on left/top/bottom -->
+    <div class="hero__vignette" aria-hidden="true"></div>
+
+    <!-- Interactive Canvas 2: Shimmering editor/designer glyph cloud + ember particles -->
+    <canvas id="glyph-canvas" class="hero__canvas hero__canvas--glyphs" aria-hidden="true"></canvas>
+
+    <!-- Subtle organic film grain overlay -->
+    <div class="hero__grain" aria-hidden="true"></div>
+
+    <!-- Top Navigation Bar -->
+    <header class="nav">
+      <a href="#" class="nav__brand" aria-label="lakshmicrafts.sj Home">
+        <svg class="nav__spark" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+          <path d="M12 1.5C12.7 7.6 16.4 11.3 22.5 12C16.4 12.7 12.7 16.4 12 22.5C11.3 16.4 7.6 12.7 1.5 12C7.6 11.3 11.3 7.6 12 1.5Z" />
+        </svg>
+        <span class="nav__wordmark">lakshmicrafts.sj</span>
+      </a>
+
+      <nav class="nav__links" aria-label="Primary Navigation">
+        <div class="nav__item nav__item--has-menu">
+          <button type="button" class="nav__link nav__dropdown-toggle" aria-expanded="false">
+            About
+            <svg class="nav__chevron" viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M2.5 4.5L6 8L9.5 4.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <div class="nav__menu" role="menu">
+            <a href="#work" role="menuitem" data-open-modal="work-modal">Creative Direction</a>
+            <a href="#process" role="menuitem" data-open-modal="project-modal">Workflow &amp; Gear</a>
+            <a href="#contact" role="menuitem" data-open-modal="project-modal">Book a Call</a>
+          </div>
+        </div>
+
+        <div class="nav__item nav__item--has-menu">
+          <button type="button" class="nav__link nav__dropdown-toggle" aria-expanded="false">
+            Work
+            <svg class="nav__chevron" viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M2.5 4.5L6 8L9.5 4.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <div class="nav__menu" role="menu">
+            <a href="#edits" role="menuitem" data-open-modal="work-modal">Video Editing</a>
+            <a href="#design" role="menuitem" data-open-modal="work-modal">Brand &amp; Poster Design</a>
+            <a href="#grading" role="menuitem" data-open-modal="work-modal">Color Grading &amp; VFX</a>
+            <a href="#motion" role="menuitem" data-open-modal="work-modal">Motion Graphics</a>
+          </div>
+        </div>
+
+        <a href="#pricing" class="nav__link" data-open-modal="project-modal">Pricing</a>
+        <a href="#showreel" class="nav__link" data-open-modal="work-modal">Showreel</a>
+      </nav>
+
+      <button type="button" class="nav__mobile-toggle" id="mobile-toggle" aria-label="Toggle Menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
+      <a href="#about" data-open-modal="work-modal">About</a>
+      <a href="#work" data-open-modal="work-modal">Work</a>
+      <a href="#pricing" data-open-modal="project-modal">Pricing</a>
+      <a href="#showreel" data-open-modal="work-modal">Showreel</a>
+      <button type="button" class="btn btn--primary mobile-nav__cta" data-open-modal="project-modal">
+        <span>Start a project</span>
+        <span class="btn__arrow" aria-hidden="true">&rarr;</span>
+      </button>
+    </div>
+
+    <!-- Main Left Editorial Content Column -->
+    <section class="hero__content">
+      <p class="hero__eyebrow">Cut Sharp. Design Loud.</p>
+
+      <h1 class="hero__title">
+        The Editor Who Shapes<br />
+        Before You Blink
+      </h1>
+
+      <p class="hero__subtitle">
+        Cinematic edits, brand visuals, and motion design for creators<br class="desktop-br" />
+        and founders — crafted in the shadows, delivered with precision.
+      </p>
+
+      <div class="hero__actions">
+        <button type="button" class="btn btn--primary" data-open-modal="project-modal">
+          <span>Start a project</span>
+          <span class="btn__arrow" aria-hidden="true">&rarr;</span>
+        </button>
+
+        <button type="button" class="btn btn--secondary" data-open-modal="work-modal">
+          <span>See the work</span>
+          <span class="btn__arrow" aria-hidden="true">&rarr;</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Bottom Left Metrics Row -->
+    <footer class="hero__footer">
+      <div class="hero__stats" role="list" aria-label="Studio Highlights">
+        <div class="stat" role="listitem">
+          <span class="stat__value">140+</span>
+          <span class="stat__label">Projects Delivered</span>
+        </div>
+
+        <div class="stat__divider" aria-hidden="true"></div>
+
+        <div class="stat" role="listitem">
+          <span class="stat__value">06</span>
+          <span class="stat__label">Years Behind the Lens</span>
+        </div>
+
+        <div class="stat__divider" aria-hidden="true"></div>
+
+        <div class="stat" role="listitem">
+          <span class="stat__value">48h</span>
+          <span class="stat__label">To First Rough Cut</span>
+        </div>
+      </div>
+
+      <p class="hero__hint" id="hero-hint" aria-hidden="true">
+        <span class="hero__hint-dot"></span>
+        Hover across the frame to reveal
+      </p>
+    </footer>
+  </main>
+
+  <!-- Start a Project Modal -->
+  <div class="modal" id="project-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__panel">
+      <button type="button" class="modal__close" data-close-modal aria-label="Close modal">&times;</button>
+      <p class="modal__eyebrow">New Commission</p>
+      <h2 class="modal__title" id="project-modal-title">Let&rsquo;s build something unforgettable.</h2>
+      <p class="modal__desc">Tell me about your edit, visual identity, or launch campaign. Replies within 24 hours.</p>
+
+      <form class="project-form" id="project-form">
+        <div class="form-row">
+          <label class="field">
+            <span>Name</span>
+            <input type="text" name="name" placeholder="Your name" required />
+          </label>
+          <label class="field">
+            <span>Email</span>
+            <input type="email" name="email" placeholder="you@domain.com" required />
+          </label>
+        </div>
+
+        <div class="field">
+          <span>What do you need?</span>
+          <div class="chip-group">
+            <label class="chip">
+              <input type="checkbox" name="service" value="Video Editing" checked />
+              <span>Video Editing</span>
+            </label>
+            <label class="chip">
+              <input type="checkbox" name="service" value="Brand Design" />
+              <span>Brand Design</span>
+            </label>
+            <label class="chip">
+              <input type="checkbox" name="service" value="Motion & VFX" />
+              <span>Motion &amp; VFX</span>
+            </label>
+            <label class="chip">
+              <input type="checkbox" name="service" value="Color Grading" />
+              <span>Color Grading</span>
+            </label>
+          </div>
+        </div>
+
+        <label class="field">
+          <span>Project brief</span>
+          <textarea name="brief" rows="3" placeholder="Timeline, references, and what success looks like..." required></textarea>
+        </label>
+
+        <div class="form-footer">
+          <button type="submit" class="btn btn--primary">
+            <span>Send Inquiry</span>
+            <span class="btn__arrow" aria-hidden="true">&rarr;</span>
+          </button>
+          <span class="form-status" id="form-status" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Selected Work / Showreel Modal -->
+  <div class="modal" id="work-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="work-modal-title">
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__panel modal__panel--wide">
+      <button type="button" class="modal__close" data-close-modal aria-label="Close modal">&times;</button>
+      <p class="modal__eyebrow">Selected Archive</p>
+      <h2 class="modal__title" id="work-modal-title">Recent Cuts &amp; Visual Systems</h2>
+
+      <div class="work-grid">
+        <article class="work-card">
+          <div class="work-card__tag">Edit &amp; Grade &middot; 2026</div>
+          <h3>Midnight Pulse — Brand Film</h3>
+          <p>High-contrast pacing, sound-reactive transitions, and custom crimson-amber film LUT.</p>
+        </article>
+        <article class="work-card">
+          <div class="work-card__tag">Identity &amp; Key Art &middot; 2026</div>
+          <h3>Obsidian Audio — Launch System</h3>
+          <p>Editorial poster series, typography system, and 3D product reveal campaign assets.</p>
+        </article>
+        <article class="work-card">
+          <div class="work-card__tag">Motion &amp; VFX &middot; 2025</div>
+          <h3>Afterimage — Creator Docu-Reel</h3>
+          <p>Kinetic titles, seamless match cuts, and subtle HUD compositing built for retention.</p>
+        </article>
+        <article class="work-card">
+          <div class="work-card__tag">Direction &amp; Edit &middot; 2025</div>
+          <h3>Velvet Roar — Automotive Teaser</h3>
+          <p>60-second night shoot edit featuring speed ramps, sound design, and bold end-frames.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

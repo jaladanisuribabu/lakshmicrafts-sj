@@ -1,0 +1,305 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>lakshmicrafts.sj — WhatsApp Integration (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#EDE7DF',
+        'on-primary': '#140706',
+        'primary-container': '#381815',
+        'on-primary-container': '#EDE7DF',
+        'secondary': '#FF6E35',
+        'on-secondary': '#140706',
+        'secondary-container': '#4E100A',
+        'on-secondary-container': '#EDE7DF',
+        'ember': '#FF6E35',
+        'on-ember': '#140706',
+        'crimson': '#4E100A',
+        'on-crimson': '#EDE7DF',
+        'background': '#0C0303',
+        'on-background': '#EDE7DF',
+        'surface': '#140706',
+        'on-surface': '#EDE7DF',
+        'surface-container-lowest': '#0C0303',
+        'surface-container-low': '#1A0908',
+        'surface-container': '#240D0B',
+        'surface-container-high': '#301310',
+        'surface-container-highest': '#3D1916',
+        'on-surface-variant': '#D2C7BE',
+        'outline': '#A88A80',
+        'outline-variant': '#4A2A27',
+        'success': '#6EE7B7',
+        'on-success': '#062E1F',
+        'warning': '#FBBF24',
+        'on-warning': '#2E1C02',
+        'error': '#FCA5A5',
+        'on-error': '#3B0808',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Newsreader"', 'sans-serif'],
+        'headline': ['"Newsreader"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.1px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '400' }],
+        'display-md': ['42px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '400' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '500' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '300' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .card-3d {
+      position: relative;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+    }
+    .card-3d::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 110, 53, 0.16), transparent 65%);
+    }
+    .card-3d:hover::after { opacity: 1; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] flex flex-col bg-background pb-20" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobile Admin Header -->
+    <header class="sticky top-0 z-30 border-b border-outline-variant bg-background px-5 py-4 flex items-center justify-between gap-3">
+      <a href="../admin-dashboard-mobile/AdminDashboardMobile.html" class="inline-flex items-center gap-2 text-on-surface">
+        <svg class="w-4 h-4 text-ember" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 1.5C12.7 7.6 16.4 11.3 22.5 12C16.4 12.7 12.7 16.4 12 22.5C11.3 16.4 7.6 12.7 1.5 12C7.6 11.3 11.3 7.6 12 1.5Z"></path>
+        </svg>
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">lakshmicrafts.sj</span>
+        <span class="px-2 py-0.5 rounded-full bg-surface-container border border-outline-variant font-label text-label-sm uppercase text-ember">Admin</span>
+      </a>
+
+      <a href="../studio-home-mobile/StudioHomeMobile.html" class="inline-flex items-center justify-center gap-1.5 h-9 px-3.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface font-label text-label-sm whitespace-nowrap">
+        <span>Live</span>
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_new</span>
+      </a>
+    </header>
+
+    <main class="flex-1 px-5 py-6 flex flex-col gap-5">
+
+      <!-- 3D Atmospheric Header -->
+      <section id="stage-3d-header" class="relative overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-low p-5 flex flex-col gap-2.5">
+        <canvas id="ambient-3d-canvas" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"></canvas>
+        <div class="relative z-10 flex flex-col gap-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-ember">WhatsApp Cloud API</span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container border border-ember font-label text-label-sm text-on-surface">
+              <span class="w-1.5 h-1.5 rounded-full bg-ember"></span>Connected
+            </span>
+          </div>
+          <h1 data-design-text-token="display-md-mobile" class="font-display text-display-md-mobile text-on-surface">WhatsApp Bot</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+            Automated deposit invoices, 48h proof alerts, and dispatch tracking.
+          </p>
+        </div>
+      </section>
+
+      <!-- Automation Toggles -->
+      <section class="flex flex-col gap-3">
+        <article class="card-3d rounded-xl bg-surface-container border border-ember p-4 flex items-center justify-between gap-3">
+          <div class="flex flex-col gap-0.5">
+            <span class="font-title text-title-md text-on-surface">50% Deposit Invoice</span>
+            <span class="font-body text-body-sm text-on-surface-variant">38 sent · Triggers on new order</span>
+          </div>
+          <button type="button" aria-pressed="true" class="wa-toggle w-11 h-6 rounded-full bg-ember p-0.5 flex items-center justify-end shrink-0">
+            <span class="w-5 h-5 rounded-full bg-on-ember"></span>
+          </button>
+        </article>
+
+        <article class="card-3d rounded-xl bg-surface-container-low border border-outline-variant p-4 flex items-center justify-between gap-3">
+          <div class="flex flex-col gap-0.5">
+            <span class="font-title text-title-md text-on-surface">48h Proof Ready Alert</span>
+            <span class="font-body text-body-sm text-on-surface-variant">54 sent · Triggers on proofing</span>
+          </div>
+          <button type="button" aria-pressed="true" class="wa-toggle w-11 h-6 rounded-full bg-ember p-0.5 flex items-center justify-end shrink-0">
+            <span class="w-5 h-5 rounded-full bg-on-ember"></span>
+          </button>
+        </article>
+
+        <article class="card-3d rounded-xl bg-surface-container-low border border-outline-variant p-4 flex items-center justify-between gap-3">
+          <div class="flex flex-col gap-0.5">
+            <span class="font-title text-title-md text-on-surface">Final Print Dispatch</span>
+            <span class="font-body text-body-sm text-on-surface-variant">14 sent · Shares AWB &amp; Drive vault</span>
+          </div>
+          <button type="button" aria-pressed="false" class="wa-toggle w-11 h-6 rounded-full bg-surface-container border border-outline-variant p-0.5 flex items-center justify-start shrink-0">
+            <span class="w-5 h-5 rounded-full bg-on-surface-variant"></span>
+          </button>
+        </article>
+      </section>
+
+      <!-- Test Ping Card -->
+      <section class="card-3d rounded-xl bg-surface-container-low border border-outline-variant p-4 flex flex-col gap-3">
+        <span class="font-label text-label-sm uppercase text-ember">Quick Test Ping</span>
+        <p class="font-body text-body-sm text-on-surface-variant rounded-lg bg-surface-container p-3 border border-outline-variant">
+          &#34;Namaste Ananya &amp; Vikram, your first 35-spread proof (#LC-2041) is ready for review.&#34;
+        </p>
+        <form id="test-ping-form" class="flex items-center gap-2">
+          <input id="test-phone" type="text" value="+91 98201 44510" class="flex-1 h-10 px-3 rounded-lg bg-surface-container border border-outline-variant text-on-surface font-body text-body-sm tabular-nums focus:border-ember focus:ring-0">
+          <button type="submit" class="h-10 px-4 rounded-full bg-primary text-on-primary font-label text-label-sm whitespace-nowrap">Send</button>
+        </form>
+        <p id="test-feedback" hidden class="font-body text-body-sm text-ember">Test ping queued.</p>
+      </section>
+
+    </main>
+
+    <!-- 5-Tab Bottom Admin Navigation -->
+    <nav class="fixed bottom-0 inset-x-0 z-40 border-t border-outline-variant bg-surface-container-low px-2 py-2 grid grid-cols-5 gap-1" aria-label="Admin Mobile Navigation">
+      <a href="../admin-dashboard-mobile/AdminDashboardMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1 text-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+        <span class="font-label text-label-sm">Overview</span>
+      </a>
+      <a href="../admin-orders-mobile/AdminOrdersMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1 text-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+        <span class="font-label text-label-sm">Orders</span>
+      </a>
+      <a href="../admin-workflow-mobile/AdminWorkflowMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1 text-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">view_kanban</span>
+        <span class="font-label text-label-sm">Workflow</span>
+      </a>
+      <a href="../admin-clients-mobile/AdminClientsMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1 text-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">folder_shared</span>
+        <span class="font-label text-label-sm">Clients</span>
+      </a>
+      <a href="../admin-whatsapp-mobile/AdminWhatsappMobile.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 py-1 text-ember">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+        <span class="font-label text-label-sm">WhatsApp</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      document.querySelectorAll('.wa-toggle').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const active = btn.getAttribute('aria-pressed') === 'true';
+          btn.setAttribute('aria-pressed', String(!active));
+          const dot = btn.querySelector('span');
+          if (!active) {
+            btn.className = 'wa-toggle w-11 h-6 rounded-full bg-ember p-0.5 flex items-center justify-end shrink-0';
+            dot.className = 'w-5 h-5 rounded-full bg-on-ember';
+          } else {
+            btn.className = 'wa-toggle w-11 h-6 rounded-full bg-surface-container border border-outline-variant p-0.5 flex items-center justify-start shrink-0';
+            dot.className = 'w-5 h-5 rounded-full bg-on-surface-variant';
+          }
+        });
+      });
+      document.getElementById('test-ping-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fb = document.getElementById('test-feedback');
+        fb.textContent = `Test WhatsApp ping sent to ${document.getElementById('test-phone').value.trim()}.`;
+        fb.hidden = false;
+      });
+      document.querySelectorAll('.card-3d').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left, y = e.clientY - rect.top;
+          const nx = (x / rect.width) - 0.5, ny = (y / rect.height) - 0.5;
+          card.style.setProperty('--mx', x + 'px'); card.style.setProperty('--my', y + 'px');
+          card.style.transform = `perspective(800px) rotateX(${(-ny * 8).toFixed(2)}deg) rotateY(${(nx * 8).toFixed(2)}deg) translate3d(0, 0, 6px)`;
+        });
+        card.addEventListener('pointerleave', () => {
+          card.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg) translate3d(0, 0, 0)';
+        });
+      });
+      const stage = document.getElementById('stage-3d-header');
+      const canvas = document.getElementById('ambient-3d-canvas');
+      if (!stage || !canvas) return;
+      const ctx = canvas.getContext('2d');
+      let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const particles = Array.from({ length: 24 }, (_, i) => ({
+        x: Math.random(), y: Math.random(), z: 0.4 + Math.random() * 0.85,
+        vx: (Math.random() - 0.5) * 0.00025, vy: -0.0002 - Math.random() * 0.0003,
+        size: 1.5 + Math.random() * 2, isGlyph: i % 5 === 0, glyph: ['✦', '+', '·'][i % 3], alpha: 0.25 + Math.random() * 0.5
+      }));
+      function resize() {
+        const rect = stage.getBoundingClientRect();
+        w = rect.width; h = rect.height; canvas.width = w * dpr; canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize(); window.addEventListener('resize', resize);
+      function tick() {
+        ctx.clearRect(0, 0, w, h);
+        particles.forEach((p) => {
+          p.x += p.vx * p.z; p.y += p.vy * p.z;
+          if (p.y < -0.05) p.y = 1.05; if (p.x < -0.05) p.x = 1.05; if (p.x > 1.05) p.x = -0.05;
+          ctx.save(); ctx.globalAlpha = p.alpha;
+          if (p.isGlyph) { ctx.fillStyle = '#FF6E35'; ctx.font = `${Math.round(10 * p.z)}px Inter, sans-serif`; ctx.fillText(p.glyph, p.x * w, p.y * h); }
+          else { ctx.fillStyle = p.z > 0.8 ? '#FF6E35' : '#EDE7DF'; ctx.beginPath(); ctx.arc(p.x * w, p.y * h, p.size * p.z, 0, Math.PI * 2); ctx.fill(); }
+          ctx.restore();
+        });
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+  </script>
+
+
+  <script src="../../js/studio-nav.js" defer></script>
+</body></html>

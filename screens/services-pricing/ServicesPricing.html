@@ -1,0 +1,491 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>lakshmicrafts.sj — Services &amp; INR Pricing</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#EDE7DF',
+        'on-primary': '#140706',
+        'primary-container': '#381815',
+        'on-primary-container': '#EDE7DF',
+        'secondary': '#FF6E35',
+        'on-secondary': '#140706',
+        'secondary-container': '#4E100A',
+        'on-secondary-container': '#EDE7DF',
+        'ember': '#FF6E35',
+        'on-ember': '#140706',
+        'crimson': '#4E100A',
+        'on-crimson': '#EDE7DF',
+        'background': '#0C0303',
+        'on-background': '#EDE7DF',
+        'surface': '#140706',
+        'on-surface': '#EDE7DF',
+        'surface-container-lowest': '#0C0303',
+        'surface-container-low': '#1A0908',
+        'surface-container': '#240D0B',
+        'surface-container-high': '#301310',
+        'surface-container-highest': '#3D1916',
+        'on-surface-variant': '#D2C7BE',
+        'outline': '#A88A80',
+        'outline-variant': '#4A2A27',
+        'success': '#6EE7B7',
+        'on-success': '#062E1F',
+        'warning': '#FBBF24',
+        'on-warning': '#2E1C02',
+        'error': '#FCA5A5',
+        'on-error': '#3B0808',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Newsreader"', 'sans-serif'],
+        'headline': ['"Newsreader"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.1px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '400' }],
+        'display-md': ['42px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '400' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '500' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '300' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .card-3d {
+      position: relative;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+    }
+    .card-3d::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 110, 53, 0.16), transparent 65%);
+    }
+    .card-3d:hover::after {
+      opacity: 1;
+    }
+    .card-3d-depth {
+      transform: translateZ(18px);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation Shell -->
+    <header class="sticky top-0 z-30 border-b border-outline-variant bg-background">
+      <div class="max-w-7xl mx-auto px-5 lg:px-8 py-4 lg:py-5 flex items-center justify-between gap-4 lg:gap-8">
+        <a href="../studio-home/StudioHome.html" class="inline-flex items-center gap-2.5 text-on-surface hover:opacity-85 transition-opacity duration-state-change shrink-0">
+          <svg class="w-4 h-4 text-on-surface" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 1.5C12.7 7.6 16.4 11.3 22.5 12C16.4 12.7 12.7 16.4 12 22.5C11.3 16.4 7.6 12.7 1.5 12C7.6 11.3 11.3 7.6 12 1.5Z"></path>
+          </svg>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">lakshmicrafts.sj</span>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-8" aria-label="Primary Navigation">
+          <a href="../studio-home/StudioHome.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Home</span>
+          </a>
+          <a href="../editing-showcase/EditingShowcase.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Showcase</span>
+          </a>
+          <a href="../services-pricing/ServicesPricing.html" aria-current="page" class="inline-flex items-center gap-1.5 font-label text-label-lg text-on-surface">
+            <span class="w-1.5 h-1.5 rounded-full bg-ember" aria-hidden="true"></span>
+            <span data-design-text-token="label-lg">Services &amp; Pricing</span>
+          </a>
+          <a href="../order-proofing/OrderProofing.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Client Proofing</span>
+          </a>
+        </nav>
+
+        <a href="../order-proofing/OrderProofing.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 h-10 lg:h-11 px-4 lg:px-6 rounded-full bg-primary text-on-primary font-label text-label-lg shrink-0 whitespace-nowrap transition-transform duration-state-change ease-state-change hover:-translate-y-0.5">
+          <span data-design-text-token="label-lg">Start a project</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl mx-auto px-5 lg:px-8 py-10 lg:py-12 w-full flex flex-col gap-10">
+
+      <!-- Rate Card Header & Commercial Terms Summary -->
+      <section id="stage-3d-header" class="relative overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-low p-6 lg:p-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6 lg:gap-8">
+        <canvas id="ambient-3d-canvas" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"></canvas>
+        <div class="relative z-10 flex flex-col gap-2">
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-ember">Transparent Dual-Track Rate Card · INR (₹)</span>
+          <h1 data-design-text-token="display-md" class="font-display text-display-md-mobile lg:text-display-md text-on-surface">Services &amp; Package Pricing</h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose">
+            No sales calls or hidden retainers. Choose pay-per-project pricing for wedding albums and photo batches, or a flat monthly retainer for ongoing brand work.
+          </p>
+        </div>
+        <div class="relative z-10 card-3d rounded-lg bg-surface-container border border-outline-variant p-4 grid grid-cols-3 gap-4 lg:flex lg:items-center lg:gap-6 shrink-0">
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-ember">Deposit</span>
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface tabular-nums">50%</span>
+          </div>
+          <div class="hidden lg:block w-px h-8 bg-outline-variant"></div>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-ember">Rush Fee</span>
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface tabular-nums">+25%</span>
+          </div>
+          <div class="hidden lg:block w-px h-8 bg-outline-variant"></div>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-ember">Revision</span>
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface tabular-nums">₹1,000</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Track 1: Project & Batch Rate Card Table (All 11 Project Packages) -->
+      <section class="flex flex-col gap-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Track 1 — Project &amp; Batch Packages</h2>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Native source files &amp; 2–3 revisions included</span>
+        </div>
+
+        <!-- COMPONENT: table-standard -->
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto rounded-lg border border-outline-variant bg-surface-container-low">
+          <table class="w-full text-left border-collapse">
+            <thead class="border-b border-outline-variant bg-surface-container">
+              <tr>
+                <th scope="col" class="py-3.5 px-5"><span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface-variant">Service Line</span></th>
+                <th scope="col" class="py-3.5 px-5"><span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface-variant">Package</span></th>
+                <th scope="col" class="py-3.5 px-5"><span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface-variant">Standard (₹)</span></th>
+                <th scope="col" class="py-3.5 px-5"><span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface-variant">50% Deposit</span></th>
+                <th scope="col" class="py-3.5 px-5"><span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface-variant">Rush (+25%)</span></th>
+                <th scope="col" class="py-3.5 px-5"><span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface-variant">Turnaround</span></th>
+                <th scope="col" class="py-3.5 px-5"><span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface-variant">Action</span></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+              <tr class="bg-surface-container hover:bg-surface-container-high transition-colors duration-state-change">
+                <td class="py-4 px-5"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-ember">Wedding Album</span></td>
+                <td class="py-4 px-5"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">20-Spread Editorial Layout</span></td>
+                <td class="py-4 px-5 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">₹6,500</span></td>
+                <td class="py-4 px-5 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">₹3,250</span></td>
+                <td class="py-4 px-5 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">₹8,125</span></td>
+                <td class="py-4 px-5 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">5–7 days</span></td>
+                <td class="py-4 px-5"><a href="../order-proofing/OrderProofing.html" class="font-label text-label-md text-ember hover:underline">Select →</a></td>
+              </tr>
+              <tr class="bg-surface-container hover:bg-surface-container-high transition-colors duration-state-change">
+                <td class="py-4 px-5"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-ember">Wedding Album</span></td>
+                <td class="py-4 px-5"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">35-Spread Luxury Coffee-Table</span></td>
+                <td class="py-4 px-5 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">₹12,000</span></td>
+                <td class="py-4 px-5 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">₹6,000</span></td>
+                <td class="py-4 px-5 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">₹15,000</span></td>
+                <td class="py-4 px-5 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">7–10 days</span></td>
+                <td class="py-4 px-5"><a href="../order-proofing/OrderProofing.html" class="font-label text-label-md text-ember hover:underline">Select →</a></td>
+              </tr>
+              <tr class="bg-surface-container hover:bg-surface-container-high transition-colors duration-state-change">
+                <td class="py-4 px-5"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-ember">Wedding Album</span></td>
+                <td class="py-4 px-5"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Full Wedding Suite + Parent Books</span></td>
+                <td class="py-4 px-5 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">₹18,000</span></td>
+                <td class="py-4 px-5 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">₹9,000</span></td>
+                <td class="py-4 px-5 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">₹22,500</span></td>
+                <td class="py-4 px-5 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">10–12 days</span></td>
+                <td class="py-4 px-5"><a href="../order-proofing/OrderProofing.html" class="font-label text-label-md text-ember hover:underline">Select →</a></td>
+              </tr>
+              <tr class="hover:bg-surface-container transition-colors duration-state-change">
+                <td class="py-4 px-5"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Photo Editing</span></td>
+                <td class="py-4 px-5"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Basic Clipping &amp; Background Removal</span></td>
+                <td class="py-4 px-5 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">₹40 / img</span></td>
+                <td class="py-4 px-5 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">₹20 / img</span></td>
+                <td class="py-4 px-5 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">₹50 / img</span></td>
+                <td class="py-4 px-5 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">24 hours</span></td>
+                <td class="py-4 px-5"><a href="../order-proofing/OrderProofing.html" class="font-label text-label-md text-ember hover:underline">Select →</a></td>
+              </tr>
+              <tr class="hover:bg-surface-container transition-colors duration-state-change">
+                <td class="py-4 px-5"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Photo Editing</span></td>
+                <td class="py-4 px-5"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Standard E-Commerce Retouch</span></td>
+                <td class="py-4 px-5 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">₹120 / img</span></td>
+                <td class="py-4 px-5 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">₹60 / img</span></td>
+                <td class="py-4 px-5 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">₹150 / img</span></td>
+                <td class="py-4 px-5 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">24–48 hours</span></td>
+                <td class="py-4 px-5"><a href="../order-proofing/OrderProofing.html" class="font-label text-label-md text-ember hover:underline">Select →</a></td>
+              </tr>
+              <tr class="hover:bg-surface-container transition-colors duration-state-change">
+                <td class="py-4 px-5"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Photo Editing</span></td>
+                <td class="py-4 px-5"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">High-End Portrait Retouch</span></td>
+                <td class="py-4 px-5 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">₹350 / img</span></td>
+                <td class="py-4 px-5 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">₹175 / img</span></td>
+                <td class="py-4 px-5 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">₹438 / img</span></td>
+                <td class="py-4 px-5 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">48 hours</span></td>
+                <td class="py-4 px-5"><a href="../order-proofing/OrderProofing.html" class="font-label text-label-md text-ember hover:underline">Select →</a></td>
+              </tr>
+              <tr class="hover:bg-surface-container transition-colors duration-state-change">
+                <td class="py-4 px-5"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Photo Editing</span></td>
+                <td class="py-4 px-5"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">50-Image Batch Pack (No Subscription)</span></td>
+                <td class="py-4 px-5 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">₹4,500</span></td>
+                <td class="py-4 px-5 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">₹2,250</span></td>
+                <td class="py-4 px-5 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">₹5,625</span></td>
+                <td class="py-4 px-5 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">3–4 days</span></td>
+                <td class="py-4 px-5"><a href="../order-proofing/OrderProofing.html" class="font-label text-label-md text-ember hover:underline">Select →</a></td>
+              </tr>
+              <tr class="hover:bg-surface-container transition-colors duration-state-change">
+                <td class="py-4 px-5"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Poster Design</span></td>
+                <td class="py-4 px-5"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Single Event / Promo Poster</span></td>
+                <td class="py-4 px-5 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">₹2,500</span></td>
+                <td class="py-4 px-5 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">₹1,250</span></td>
+                <td class="py-4 px-5 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">₹3,125</span></td>
+                <td class="py-4 px-5 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">48 hours</span></td>
+                <td class="py-4 px-5"><a href="../order-proofing/OrderProofing.html" class="font-label text-label-md text-ember hover:underline">Select →</a></td>
+              </tr>
+              <tr class="hover:bg-surface-container transition-colors duration-state-change">
+                <td class="py-4 px-5"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Poster Design</span></td>
+                <td class="py-4 px-5"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">4-Variation Brand Campaign Pack</span></td>
+                <td class="py-4 px-5 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">₹7,500</span></td>
+                <td class="py-4 px-5 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">₹3,750</span></td>
+                <td class="py-4 px-5 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">₹9,375</span></td>
+                <td class="py-4 px-5 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">4–5 days</span></td>
+                <td class="py-4 px-5"><a href="../order-proofing/OrderProofing.html" class="font-label text-label-md text-ember hover:underline">Select →</a></td>
+              </tr>
+              <tr class="hover:bg-surface-container transition-colors duration-state-change">
+                <td class="py-4 px-5"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Brand Logo</span></td>
+                <td class="py-4 px-5"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Human-Authored Logo Essentials</span></td>
+                <td class="py-4 px-5 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">₹12,000</span></td>
+                <td class="py-4 px-5 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">₹6,000</span></td>
+                <td class="py-4 px-5 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">₹15,000</span></td>
+                <td class="py-4 px-5 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">5–7 days</span></td>
+                <td class="py-4 px-5"><a href="../order-proofing/OrderProofing.html" class="font-label text-label-md text-ember hover:underline">Select →</a></td>
+              </tr>
+              <tr class="hover:bg-surface-container transition-colors duration-state-change">
+                <td class="py-4 px-5"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Brand Logo</span></td>
+                <td class="py-4 px-5"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Complete Brand Launch Kit (Logo + Posters)</span></td>
+                <td class="py-4 px-5 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">₹28,000</span></td>
+                <td class="py-4 px-5 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">₹14,000</span></td>
+                <td class="py-4 px-5 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">₹35,000</span></td>
+                <td class="py-4 px-5 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">10–14 days</span></td>
+                <td class="py-4 px-5"><a href="../order-proofing/OrderProofing.html" class="font-label text-label-md text-ember hover:underline">Select →</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Track 2: Monthly Design Retainers (DaaS) -->
+      <section id="retainers" class="flex flex-col gap-5 pt-4">
+        <div class="flex flex-col gap-1">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Track 2 — Monthly Design Retainers (DaaS)</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">For growing Indian brands and studios needing weekly posters, social creatives, and brand assets with one dedicated creative lead.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="card-3d rounded-xl bg-surface-container-low border border-outline-variant p-6 flex flex-col justify-between gap-6">
+            <div class="flex flex-col gap-3">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-ember">Growth Brand Retainer · 1 Active Task</span>
+              <div class="flex items-center gap-2">
+                <span data-design-text-token="display-md" class="font-display text-display-md-mobile lg:text-display-md text-on-surface tabular-nums">₹25,000</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">/ month</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Unlimited revisions, 48-hour average updates, native source files, and a 15-day satisfaction guarantee.</p>
+            </div>
+            <a href="../order-proofing/OrderProofing.html" class="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-full bg-surface-container text-on-surface border border-outline-variant font-label text-label-lg hover:border-ember transition-colors duration-state-change w-fit whitespace-nowrap">
+              <span data-design-text-token="label-lg">Start Growth Retainer</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+
+          <article data-component-id="card-action-2" data-component-type="card" data-component-variant="action" class="card-3d rounded-xl bg-surface-container border border-ember p-6 flex flex-col justify-between gap-6">
+            <div class="flex flex-col gap-3">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-ember">Agency &amp; Studio Partner · 2 Active Tasks</span>
+              <div class="flex items-center gap-2">
+                <span data-design-text-token="display-md" class="font-display text-display-md-mobile lg:text-display-md text-on-surface tabular-nums">₹45,000</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">/ month</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Priority queue for parallel wedding album spreads, campaign posters, and batch photo retouching.</p>
+            </div>
+            <a href="../order-proofing/OrderProofing.html" class="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-full bg-primary text-on-primary font-label text-label-lg transition-transform duration-state-change hover:-translate-y-0.5 w-fit whitespace-nowrap">
+              <span data-design-text-token="label-lg">Start Studio Partner</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Shared Footer Shell -->
+    <footer class="border-t border-outline-variant bg-background mt-8">
+      <div class="max-w-7xl mx-auto px-5 lg:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-6">
+        <div class="flex items-center gap-3">
+          <svg class="w-4 h-4 text-ember" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 1.5C12.7 7.6 16.4 11.3 22.5 12C16.4 12.7 12.7 16.4 12 22.5C11.3 16.4 7.6 12.7 1.5 12C7.6 11.3 11.3 7.6 12 1.5Z"></path>
+          </svg>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">lakshmicrafts.sj — Hand-crafted in India. Compliant with 2026 IT Rules.</span>
+        </div>
+        <div class="flex items-center gap-6">
+          <a href="../editing-showcase/EditingShowcase.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Showcase</a>
+          <a href="../services-pricing/ServicesPricing.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">INR Rate Card</a>
+          <a href="../order-proofing/OrderProofing.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Client Proofing</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      // 1. High-sensitivity 3D Card Tilt + Radial Ember Specular Glint
+      document.querySelectorAll('.card-3d').forEach((card) => {
+        const updateTilt = (clientX, clientY) => {
+          const rect = card.getBoundingClientRect();
+          const x = clientX - rect.left;
+          const y = clientY - rect.top;
+          const nx = (x / rect.width) - 0.5;
+          const ny = (y / rect.height) - 0.5;
+          card.style.setProperty('--mx', x + 'px');
+          card.style.setProperty('--my', y + 'px');
+          card.style.transform = `perspective(900px) rotateX(${(-ny * 10).toFixed(2)}deg) rotateY(${(nx * 10).toFixed(2)}deg) translate3d(0, 0, 8px)`;
+        };
+        card.addEventListener('pointermove', (e) => updateTilt(e.clientX, e.clientY));
+        card.addEventListener('pointerleave', () => {
+          card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translate3d(0, 0, 0)';
+        });
+      });
+
+      // 2. Interactive 3D Ambient Ember & Micro-Glyph Field
+      const stage = document.getElementById('stage-3d-header');
+      const canvas = document.getElementById('ambient-3d-canvas');
+      if (!stage || !canvas) return;
+      const ctx = canvas.getContext('2d');
+      let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const pointer = { x: -999, y: -999, tx: -999, ty: -999, active: false };
+      const glyphs = ['✦', '+', '·', '—'];
+      const particles = Array.from({ length: 34 }, (_, i) => ({
+        x: Math.random(),
+        y: Math.random(),
+        z: 0.35 + Math.random() * 0.95,
+        vx: (Math.random() - 0.5) * 0.00025,
+        vy: -0.00018 - Math.random() * 0.0003,
+        size: 1.5 + Math.random() * 2.5,
+        isGlyph: i % 5 === 0,
+        glyph: glyphs[i % glyphs.length],
+        alpha: 0.25 + Math.random() * 0.55
+      }));
+
+      function resize() {
+        const rect = stage.getBoundingClientRect();
+        w = rect.width;
+        h = rect.height;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      stage.addEventListener('pointermove', (e) => {
+        const rect = stage.getBoundingClientRect();
+        pointer.tx = e.clientX - rect.left;
+        pointer.ty = e.clientY - rect.top;
+        pointer.active = true;
+      });
+      stage.addEventListener('pointerleave', () => { pointer.active = false; });
+
+      function tick() {
+        ctx.clearRect(0, 0, w, h);
+        if (pointer.active) {
+          pointer.x += (pointer.tx - pointer.x) * 0.25;
+          pointer.y += (pointer.ty - pointer.y) * 0.25;
+        }
+        particles.forEach((p) => {
+          p.x += p.vx * p.z;
+          p.y += p.vy * p.z;
+          if (p.y < -0.05) p.y = 1.05;
+          if (p.x < -0.05) p.x = 1.05;
+          if (p.x > 1.05) p.x = -0.05;
+
+          let px = p.x * w;
+          let py = p.y * h;
+          if (pointer.active) {
+            const dx = px - pointer.x;
+            const dy = py - pointer.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 140 && dist > 0.1) {
+              const force = (1 - dist / 140) * 24 * p.z;
+              px += (dx / dist) * force;
+              py += (dy / dist) * force;
+            }
+          }
+
+          ctx.save();
+          ctx.globalAlpha = p.alpha;
+          if (p.isGlyph) {
+            ctx.fillStyle = '#FF6E35';
+            ctx.font = `${Math.round(10 * p.z)}px Inter, sans-serif`;
+            ctx.fillText(p.glyph, px, py);
+          } else {
+            ctx.fillStyle = p.z > 0.85 ? '#FF6E35' : '#EDE7DF';
+            ctx.beginPath();
+            ctx.arc(px, py, p.size * p.z, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        });
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+  </script>
+
+
+  <script src="../../js/studio-nav.js" defer></script>
+</body></html>

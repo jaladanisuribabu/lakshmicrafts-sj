@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>lakshmicrafts.sj — Studio Launcher &amp; Directory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0C0303;
+      --surface: #1A0908;
+      --surface-2: #240D0B;
+      --ink: #EDE7DF;
+      --muted: #D2C7BE;
+      --subtle: #A88A80;
+      --border: #4A2A27;
+      --ember: #FF6E35;
+      --crimson: #4E100A;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 75% 15%, rgba(78,16,10,.55) 0%, #0C0303 55%);
+      color: var(--ink);
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      padding: 36px 24px 64px;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      text-decoration: none;
+      margin-bottom: 10px;
+    }
+    .brand span { font-family: Newsreader, Georgia, serif; font-size: 22px; }
+    h1 {
+      margin: 0;
+      font-family: Newsreader, Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+    p.lead { margin: 10px 0 0; color: var(--muted); max-width: 60ch; font-size: 15px; line-height: 1.55; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 44px;
+      padding: 0 22px;
+      border-radius: 9999px;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: transform .18s cubic-bezier(.22,1,.36,1), border-color .18s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--ink); color: #140706; }
+    .btn-secondary { background: var(--surface); color: var(--ink); border: 1px solid var(--border); }
+    .btn-secondary:hover { border-color: var(--ember); }
+    h2 {
+      margin: 38px 0 14px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ember);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .card {
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: border-color .18s ease, background .18s ease;
+    }
+    .card:hover { border-color: var(--ember); background: var(--surface-2); }
+    .card h3 {
+      margin: 0;
+      font-family: Newsreader, Georgia, serif;
+      font-weight: 500;
+      font-size: 20px;
+      line-height: 1.25;
+    }
+    .card p { margin: 4px 0 0; font-size: 12px; color: var(--subtle); }
+    .links { display: flex; gap: 8px; }
+    .chip {
+      flex: 1;
+      text-align: center;
+      padding: 8px 10px;
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 500;
+      transition: border-color .15s ease, background .15s ease;
+    }
+    .chip:hover { border-color: var(--ember); background: #301310; }
+    footer {
+      margin-top: 44px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--subtle);
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--ember); }
+  </style>
+  <script>
+    // Responsive entry redirect unless user explicitly requests ?directory=1
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      if (params.get('directory') === '1' || params.get('noredirect') === '1') return;
+      var target = window.innerWidth < 768
+        ? 'screens/studio-home-mobile/StudioHomeMobile.html'
+        : 'screens/studio-home/StudioHome.html';
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="brand">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 1.5C12.7 7.6 16.4 11.3 22.5 12C16.4 12.7 12.7 16.4 12 22.5C11.3 16.4 7.6 12.7 1.5 12C7.6 11.3 11.3 7.6 12 1.5Z"></path>
+          </svg>
+          <span>lakshmicrafts.sj</span>
+        </div>
+        <h1>Complete Studio Directory</h1>
+        <p class="lead">All 30 responsive screens (15 Desktop + 15 Mobile) with Dark Crimson Editorial styling and 3D interactive canvas effects intact. Use <strong>Alt + G</strong> on any page to open the quick switcher.</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="screens/studio-home/StudioHome.html">Launch Desktop Home &rarr;</a>
+        <a class="btn btn-secondary" href="screens/studio-home-mobile/StudioHomeMobile.html">Mobile Home</a>
+        <a class="btn btn-secondary" href="hero-standalone/index.html">Standalone Hero</a>
+      </div>
+    </header>
+
+    <h2>Client-Facing Screens (16)</h2>
+    <div class="grid">
+      <div class="card"><div><h3>Studio Home (3D Hero)</h3><p>Liquid ember-reveal hero &amp; studio showcase</p></div><div class="links"><a class="chip" href="screens/studio-home/StudioHome.html">Desktop</a><a class="chip" href="screens/studio-home-mobile/StudioHomeMobile.html">Mobile</a></div></div>
+      <div class="card"><div><h3>Wedding &amp; Editing Showcase</h3><p>Albums, retouching, logos &amp; posters</p></div><div class="links"><a class="chip" href="screens/editing-showcase/EditingShowcase.html">Desktop</a><a class="chip" href="screens/editing-showcase-mobile/EditingShowcaseMobile.html">Mobile</a></div></div>
+      <div class="card"><div><h3>Services &amp; INR Pricing</h3><p>Transparent rate card &amp; retainers</p></div><div class="links"><a class="chip" href="screens/services-pricing/ServicesPricing.html">Desktop</a><a class="chip" href="screens/services-pricing-mobile/ServicesPricingMobile.html">Mobile</a></div></div>
+      <div class="card"><div><h3>Order &amp; Client Proofing</h3><p>Review spreads &amp; approve batches</p></div><div class="links"><a class="chip" href="screens/order-proofing/OrderProofing.html">Desktop</a><a class="chip" href="screens/order-proofing-mobile/OrderProofingMobile.html">Mobile</a></div></div>
+      <div class="card"><div><h3>Client Login &amp; Sign Up (OTP)</h3><p>OTP verification &amp; account portal</p></div><div class="links"><a class="chip" href="screens/auth-portal/AuthPortal.html">Desktop</a><a class="chip" href="screens/auth-portal-mobile/AuthPortalMobile.html">Mobile</a></div></div>
+      <div class="card"><div><h3>Client Reviews &amp; Instagram</h3><p>Verified feedback &amp; studio feed</p></div><div class="links"><a class="chip" href="screens/client-reviews/ClientReviews.html">Desktop</a><a class="chip" href="screens/client-reviews-mobile/ClientReviewsMobile.html">Mobile</a></div></div>
+      <div class="card"><div><h3>Order Cart</h3><p>Live INR subtotal, rush &amp; GST</p></div><div class="links"><a class="chip" href="screens/order-cart/OrderCart.html">Desktop</a><a class="chip" href="screens/order-cart-mobile/OrderCartMobile.html">Mobile</a></div></div>
+      <div class="card"><div><h3>Razorpay &amp; UPI Payments</h3><p>GPay, PhonePe, Paytm &amp; instant receipt</p></div><div class="links"><a class="chip" href="screens/payments/Payments.html">Desktop</a><a class="chip" href="screens/payments-mobile/PaymentsMobile.html">Mobile</a></div></div>
+    </div>
+
+    <h2>Admin Studio Suite (14)</h2>
+    <div class="grid">
+      <div class="card"><div><h3>Admin Overview</h3><p>KPI command center &amp; revenue</p></div><div class="links"><a class="chip" href="screens/admin-dashboard/AdminDashboard.html">Desktop</a><a class="chip" href="screens/admin-dashboard-mobile/AdminDashboardMobile.html">Mobile</a></div></div>
+      <div class="card"><div><h3>Admin Orders</h3><p>Active commissions &amp; order queue</p></div><div class="links"><a class="chip" href="screens/admin-orders/AdminOrders.html">Desktop</a><a class="chip" href="screens/admin-orders-mobile/AdminOrdersMobile.html">Mobile</a></div></div>
+      <div class="card"><div><h3>Admin Workflow</h3><p>Stage pipeline &amp; turnaround tracking</p></div><div class="links"><a class="chip" href="screens/admin-workflow/AdminWorkflow.html">Desktop</a><a class="chip" href="screens/admin-workflow-mobile/AdminWorkflowMobile.html">Mobile</a></div></div>
+      <div class="card"><div><h3>Clients Data Storage</h3><p>Client vaults &amp; RAW/print assets</p></div><div class="links"><a class="chip" href="screens/admin-clients/AdminClients.html">Desktop</a><a class="chip" href="screens/admin-clients-mobile/AdminClientsMobile.html">Mobile</a></div></div>
+      <div class="card"><div><h3>Admin CRM</h3><p>Searchable client tiers &amp; leads</p></div><div class="links"><a class="chip" href="screens/admin-crm/AdminCrm.html">Desktop</a><a class="chip" href="screens/admin-crm-mobile/AdminCrmMobile.html">Mobile</a></div></div>
+      <div class="card"><div><h3>Studio Database</h3><p>Records browser &amp; JSON inspector</p></div><div class="links"><a class="chip" href="screens/admin-database/AdminDatabase.html">Desktop</a><a class="chip" href="screens/admin-database-mobile/AdminDatabaseMobile.html">Mobile</a></div></div>
+      <div class="card"><div><h3>WhatsApp Integration</h3><p>Automated receipts &amp; proof templates</p></div><div class="links"><a class="chip" href="screens/admin-whatsapp/AdminWhatsapp.html">Desktop</a><a class="chip" href="screens/admin-whatsapp-mobile/AdminWhatsappMobile.html">Mobile</a></div></div>
+    </div>
+
+    <footer>
+      <span>lakshmicrafts.sj — Dark Crimson Editorial Build</span>
+      <span><a href="DESIGN.md">DESIGN.md</a> &middot; <a href="LAUNCH_GUIDE.md">LAUNCH_GUIDE.md</a> &middot; <a href="PROMPT.md">PROMPT.md</a></span>
+    </footer>
+  </div>
+</body>
+</html>

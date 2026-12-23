@@ -1,0 +1,368 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>lakshmicrafts.sj — Admin CRM</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#EDE7DF',
+        'on-primary': '#140706',
+        'primary-container': '#381815',
+        'on-primary-container': '#EDE7DF',
+        'secondary': '#FF6E35',
+        'on-secondary': '#140706',
+        'secondary-container': '#4E100A',
+        'on-secondary-container': '#EDE7DF',
+        'ember': '#FF6E35',
+        'on-ember': '#140706',
+        'crimson': '#4E100A',
+        'on-crimson': '#EDE7DF',
+        'background': '#0C0303',
+        'on-background': '#EDE7DF',
+        'surface': '#140706',
+        'on-surface': '#EDE7DF',
+        'surface-container-lowest': '#0C0303',
+        'surface-container-low': '#1A0908',
+        'surface-container': '#240D0B',
+        'surface-container-high': '#301310',
+        'surface-container-highest': '#3D1916',
+        'on-surface-variant': '#D2C7BE',
+        'outline': '#A88A80',
+        'outline-variant': '#4A2A27',
+        'success': '#6EE7B7',
+        'on-success': '#062E1F',
+        'warning': '#FBBF24',
+        'on-warning': '#2E1C02',
+        'error': '#FCA5A5',
+        'on-error': '#3B0808',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Newsreader"', 'sans-serif'],
+        'headline': ['"Newsreader"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.1px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '400' }],
+        'display-md': ['42px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '400' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '500' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '300' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .card-3d {
+      position: relative;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+    }
+    .card-3d::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 110, 53, 0.16), transparent 65%);
+    }
+    .card-3d:hover::after { opacity: 1; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Admin Header Shell -->
+    <header class="sticky top-0 z-30 border-b border-outline-variant bg-background">
+      <div class="max-w-7xl mx-auto px-4 lg:px-8 py-4 lg:py-5 flex flex-wrap items-center justify-between gap-2.5 lg:gap-8">
+        <a href="../admin-dashboard/AdminDashboard.html" class="inline-flex items-center gap-2.5 text-on-surface hover:opacity-85 transition-opacity duration-state-change shrink-0">
+          <svg class="w-4 h-4 text-ember" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 1.5C12.7 7.6 16.4 11.3 22.5 12C16.4 12.7 12.7 16.4 12 22.5C11.3 16.4 7.6 12.7 1.5 12C7.6 11.3 11.3 7.6 12 1.5Z"></path>
+          </svg>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">lakshmicrafts.sj</span>
+          <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-surface-container border border-outline-variant font-label text-label-sm uppercase text-ember">Admin</span>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-6" aria-label="Admin Navigation">
+          <a href="../admin-dashboard/AdminDashboard.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface">Overview</a>
+          <a href="../admin-orders/AdminOrders.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface">Orders</a>
+          <a href="../admin-workflow/AdminWorkflow.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface">Workflow</a>
+          <a href="../admin-clients/AdminClients.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface">Clients</a>
+          <a href="../admin-crm/AdminCrm.html" aria-current="page" class="inline-flex items-center gap-1.5 font-label text-label-lg text-on-surface">
+            <span class="w-1.5 h-1.5 rounded-full bg-ember" aria-hidden="true"></span>
+            <span>CRM</span>
+          </a>
+          <a href="../admin-database/AdminDatabase.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface">Database</a>
+          <a href="../admin-whatsapp/AdminWhatsapp.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface">WhatsApp</a>
+        </nav>
+
+        <a href="../studio-home/StudioHome.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 h-10 lg:h-11 px-4 lg:px-5 rounded-full bg-surface-container-low text-on-surface border border-outline-variant font-label text-label-lg hover:border-ember transition-colors duration-state-change shrink-0 whitespace-nowrap">
+          <span>Live Studio</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl mx-auto px-5 lg:px-8 py-10 lg:py-12 w-full flex flex-col gap-8">
+
+      <!-- 3D Atmospheric Header -->
+      <section id="stage-3d-header" class="relative overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-low p-6 lg:p-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <canvas id="ambient-3d-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-50" aria-hidden="true"></canvas>
+        <div class="relative z-10 flex flex-col gap-2">
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-ember">Client Relationship Management</span>
+          <h1 data-design-text-token="display-md-mobile" class="font-display text-display-md-mobile lg:text-display-md text-on-surface">Studio CRM &amp; Leads</h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose">
+            Track wedding inquiries, repeat photography studios, lifetime INR spend, and scheduled WhatsApp or email follow-ups.
+          </p>
+        </div>
+      </section>
+
+      <!-- 3 CRM KPI Cards -->
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <article class="card-3d rounded-xl bg-surface-container-low border border-outline-variant p-6 flex flex-col gap-2">
+          <span class="font-label text-label-sm uppercase text-ember">Active Leads</span>
+          <span class="font-display text-display-md text-on-surface tabular-nums">24</span>
+          <span class="font-body text-body-sm text-on-surface-variant">9 from Instagram @lakshmicrafts.sj</span>
+        </article>
+        <article class="card-3d rounded-xl bg-surface-container-low border border-outline-variant p-6 flex flex-col gap-2">
+          <span class="font-label text-label-sm uppercase text-ember">Repeat Studios</span>
+          <span class="font-display text-display-md text-on-surface tabular-nums">12</span>
+          <span class="font-body text-body-sm text-on-surface-variant">68% repeat retainer rate</span>
+        </article>
+        <article class="card-3d rounded-xl bg-surface-container border border-ember p-6 flex flex-col gap-2">
+          <span class="font-label text-label-sm uppercase text-ember">Avg Client LTV</span>
+          <span class="font-display text-display-md text-on-surface tabular-nums">₹42,800</span>
+          <span class="font-body text-body-sm text-on-surface-variant">Across album &amp; brand retainers</span>
+        </article>
+      </section>
+
+      <!-- Filter & Search -->
+      <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="relative w-full sm:max-w-sm">
+          <span class="material-symbols-outlined text-title-md text-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input id="crm-search" type="search" placeholder="Search lead, studio, or city..." class="w-full h-11 pl-10 pr-4 rounded-full bg-surface-container-low border border-outline-variant text-on-surface placeholder:text-on-surface-variant font-body text-body-md focus:border-ember focus:ring-0">
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" data-tier="all" class="crm-filter px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md">All Contacts (4)</button>
+          <button type="button" data-tier="hot" class="crm-filter px-4 py-2 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md hover:border-ember">Hot Lead</button>
+          <button type="button" data-tier="vip" class="crm-filter px-4 py-2 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md hover:border-ember">Repeat VIP</button>
+        </div>
+      </section>
+
+      <!-- CRM Table -->
+      <section class="rounded-xl bg-surface-container-low border border-outline-variant overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline-variant bg-surface-container">
+                <th class="px-6 py-3.5 font-label text-label-sm uppercase text-on-surface-variant">Client / Studio</th>
+                <th class="px-6 py-3.5 font-label text-label-sm uppercase text-on-surface-variant">Stage</th>
+                <th class="px-6 py-3.5 font-label text-label-sm uppercase text-on-surface-variant">Source</th>
+                <th class="px-6 py-3.5 font-label text-label-sm uppercase text-on-surface-variant">Lifetime Value</th>
+                <th class="px-6 py-3.5 font-label text-label-sm uppercase text-on-surface-variant">Follow-Up</th>
+              </tr>
+            </thead>
+            <tbody id="crm-rows" class="divide-y divide-outline-variant font-body text-body-md">
+              <tr data-tier="vip" data-search="nakshatra films chennai instagram">
+                <td class="px-6 py-4">
+                  <div class="flex flex-col">
+                    <span class="font-title text-title-md text-on-surface">Nakshatra Films</span>
+                    <span class="text-body-sm text-on-surface-variant">Chennai · +91 98401 22910</span>
+                  </div>
+                </td>
+                <td class="px-6 py-4"><span class="px-2.5 py-0.5 rounded-full bg-surface-container border border-ember font-label text-label-sm text-ember">Repeat VIP</span></td>
+                <td class="px-6 py-4 text-on-surface-variant">Instagram DM</td>
+                <td class="px-6 py-4 text-on-surface tabular-nums">₹1,24,000</td>
+                <td class="px-6 py-4"><button type="button" class="crm-ping px-3.5 py-1.5 rounded-full bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface hover:border-ember">Log Touchpoint</button></td>
+              </tr>
+
+              <tr data-tier="hot" data-search="priya siddharth mumbai wedding">
+                <td class="px-6 py-4">
+                  <div class="flex flex-col">
+                    <span class="font-title text-title-md text-on-surface">Priya &amp; Siddharth</span>
+                    <span class="text-body-sm text-on-surface-variant">Mumbai · +91 98209 33140</span>
+                  </div>
+                </td>
+                <td class="px-6 py-4"><span class="px-2.5 py-0.5 rounded-full bg-surface-container border border-ember font-label text-label-sm text-ember">Hot Lead</span></td>
+                <td class="px-6 py-4 text-on-surface-variant">Studio Website</td>
+                <td class="px-6 py-4 text-on-surface tabular-nums">₹18,500</td>
+                <td class="px-6 py-4"><button type="button" class="crm-ping px-3.5 py-1.5 rounded-full bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface hover:border-ember">Log Touchpoint</button></td>
+              </tr>
+
+              <tr data-tier="vip" data-search="zaveri bridal jewels jaipur">
+                <td class="px-6 py-4">
+                  <div class="flex flex-col">
+                    <span class="font-title text-title-md text-on-surface">Zaveri Bridal Jewels</span>
+                    <span class="text-body-sm text-on-surface-variant">Jaipur · +91 98112 77390</span>
+                  </div>
+                </td>
+                <td class="px-6 py-4"><span class="px-2.5 py-0.5 rounded-full bg-surface-container border border-ember font-label text-label-sm text-ember">Repeat VIP</span></td>
+                <td class="px-6 py-4 text-on-surface-variant">Referral</td>
+                <td class="px-6 py-4 text-on-surface tabular-nums">₹68,200</td>
+                <td class="px-6 py-4"><button type="button" class="crm-ping px-3.5 py-1.5 rounded-full bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface hover:border-ember">Log Touchpoint</button></td>
+              </tr>
+
+              <tr data-tier="hot" data-search="kaveri roasters bengaluru">
+                <td class="px-6 py-4">
+                  <div class="flex flex-col">
+                    <span class="font-title text-title-md text-on-surface">Kaveri Roasters</span>
+                    <span class="text-body-sm text-on-surface-variant">Bengaluru · +91 99004 51208</span>
+                  </div>
+                </td>
+                <td class="px-6 py-4"><span class="px-2.5 py-0.5 rounded-full bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface">Consultation</span></td>
+                <td class="px-6 py-4 text-on-surface-variant">Instagram @lakshmicrafts.sj</td>
+                <td class="px-6 py-4 text-on-surface tabular-nums">₹28,000</td>
+                <td class="px-6 py-4"><button type="button" class="crm-ping px-3.5 py-1.5 rounded-full bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface hover:border-ember">Log Touchpoint</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Shared Admin Footer -->
+    <footer class="border-t border-outline-variant bg-background mt-8">
+      <div class="max-w-7xl mx-auto px-5 lg:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">lakshmicrafts.sj Admin Workspace — CRM &amp; Pipeline</span>
+        <div class="flex items-center gap-6">
+          <a href="../admin-dashboard/AdminDashboard.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Overview</a>
+          <a href="../admin-database/AdminDatabase.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Database</a>
+          <a href="../admin-whatsapp/AdminWhatsapp.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">WhatsApp</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const search = document.getElementById('crm-search');
+      const rows = document.querySelectorAll('#crm-rows tr');
+      let tier = 'all';
+      function filter() {
+        const q = search.value.trim().toLowerCase();
+        rows.forEach((r) => {
+          const okT = tier === 'all' || r.dataset.tier === tier;
+          const okQ = !q || (r.dataset.search || '').includes(q);
+          r.hidden = !(okT && okQ);
+        });
+      }
+      search.addEventListener('input', filter);
+      document.querySelectorAll('.crm-filter').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          tier = btn.dataset.tier;
+          document.querySelectorAll('.crm-filter').forEach((b) => {
+            b.className = b === btn
+              ? 'crm-filter px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md'
+              : 'crm-filter px-4 py-2 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md hover:border-ember';
+          });
+          filter();
+        });
+      });
+      document.querySelectorAll('.crm-ping').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          btn.textContent = 'Logged Today';
+          btn.classList.add('border-ember', 'text-ember');
+        });
+      });
+      document.querySelectorAll('.card-3d').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left, y = e.clientY - rect.top;
+          const nx = (x / rect.width) - 0.5, ny = (y / rect.height) - 0.5;
+          card.style.setProperty('--mx', x + 'px'); card.style.setProperty('--my', y + 'px');
+          card.style.transform = `perspective(900px) rotateX(${(-ny * 8).toFixed(2)}deg) rotateY(${(nx * 8).toFixed(2)}deg) translate3d(0, 0, 6px)`;
+        });
+        card.addEventListener('pointerleave', () => {
+          card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translate3d(0, 0, 0)';
+        });
+      });
+      const stage = document.getElementById('stage-3d-header');
+      const canvas = document.getElementById('ambient-3d-canvas');
+      if (!stage || !canvas) return;
+      const ctx = canvas.getContext('2d');
+      let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const particles = Array.from({ length: 28 }, (_, i) => ({
+        x: Math.random(), y: Math.random(), z: 0.35 + Math.random() * 0.95,
+        vx: (Math.random() - 0.5) * 0.00025, vy: -0.00018 - Math.random() * 0.0003,
+        size: 1.5 + Math.random() * 2.5, isGlyph: i % 5 === 0, glyph: ['✦', '+', '·'][i % 3], alpha: 0.25 + Math.random() * 0.5
+      }));
+      function resize() {
+        const rect = stage.getBoundingClientRect();
+        w = rect.width; h = rect.height; canvas.width = w * dpr; canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize(); window.addEventListener('resize', resize);
+      function tick() {
+        ctx.clearRect(0, 0, w, h);
+        particles.forEach((p) => {
+          p.x += p.vx * p.z; p.y += p.vy * p.z;
+          if (p.y < -0.05) p.y = 1.05; if (p.x < -0.05) p.x = 1.05; if (p.x > 1.05) p.x = -0.05;
+          ctx.save(); ctx.globalAlpha = p.alpha;
+          if (p.isGlyph) { ctx.fillStyle = '#FF6E35'; ctx.font = `${Math.round(10 * p.z)}px Inter, sans-serif`; ctx.fillText(p.glyph, p.x * w, p.y * h); }
+          else { ctx.fillStyle = p.z > 0.85 ? '#FF6E35' : '#EDE7DF'; ctx.beginPath(); ctx.arc(p.x * w, p.y * h, p.size * p.z, 0, Math.PI * 2); ctx.fill(); }
+          ctx.restore();
+        });
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+  </script>
+
+
+  <script src="../../js/studio-nav.js" defer></script>
+</body></html>

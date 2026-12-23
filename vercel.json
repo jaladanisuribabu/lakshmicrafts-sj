@@ -1,0 +1,40 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": false,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/directory", "destination": "/index.html?directory=1", "permanent": false },
+    { "source": "/home", "destination": "/screens/studio-home/StudioHome.html", "permanent": false },
+    { "source": "/mobile", "destination": "/screens/studio-home-mobile/StudioHomeMobile.html", "permanent": false },
+    { "source": "/showcase", "destination": "/screens/editing-showcase/EditingShowcase.html", "permanent": false },
+    { "source": "/pricing", "destination": "/screens/services-pricing/ServicesPricing.html", "permanent": false },
+    { "source": "/proofing", "destination": "/screens/order-proofing/OrderProofing.html", "permanent": false },
+    { "source": "/login", "destination": "/screens/auth-portal/AuthPortal.html", "permanent": false },
+    { "source": "/reviews", "destination": "/screens/client-reviews/ClientReviews.html", "permanent": false },
+    { "source": "/cart", "destination": "/screens/order-cart/OrderCart.html", "permanent": false },
+    { "source": "/payments", "destination": "/screens/payments/Payments.html", "permanent": false },
+    { "source": "/admin", "destination": "/screens/admin-dashboard/AdminDashboard.html", "permanent": false },
+    { "source": "/hero", "destination": "/hero-standalone/index.html", "permanent": false }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/js/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=3600, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    }
+  ]
+}
