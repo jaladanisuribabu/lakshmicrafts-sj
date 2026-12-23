@@ -127,44 +127,66 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <div class="min-h-[1024px] flex flex-col bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
     <!-- Shared Admin Header Shell -->
-    <header class="sticky top-0 z-30 border-b border-outline-variant bg-background/95 backdrop-blur-md">
-      <div class="max-w-7xl mx-auto px-4 lg:px-8 py-3.5 lg:py-4 flex items-center justify-between gap-3 lg:gap-6">
-        <a href="../admin-dashboard/AdminDashboard.html" class="inline-flex items-center gap-2.5 text-on-surface hover:opacity-85 transition-opacity duration-state-change shrink-0">
+    <header class="sticky top-0 z-30 bg-background/95 backdrop-blur-md shadow-lg">
+      <div class="max-w-7xl mx-auto px-4 lg:px-8 py-2.5 lg:py-3 flex items-center justify-between gap-4">
+        <a href="../admin-dashboard/AdminDashboard.html" class="inline-flex items-center gap-2.5 text-on-surface hover:opacity-85 transition-opacity shrink-0">
           <svg class="w-4 h-4 text-ember shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5C12.7 7.6 16.4 11.3 22.5 12C16.4 12.7 12.7 16.4 12 22.5C11.3 16.4 7.6 12.7 1.5 12C7.6 11.3 11.3 7.6 12 1.5Z"></path></svg>
           <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">lakshmicrafts.sj</span>
-          <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-surface-container border border-outline-variant font-label text-label-sm uppercase text-ember">Admin</span>
+          <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-surface-container border border-ember/50 font-label text-[11px] uppercase text-ember">Admin Studio</span>
         </a>
-
-        <nav class="hidden lg:flex items-center gap-5 xl:gap-6" aria-label="Admin Navigation">
-          <a href="../admin-dashboard/AdminDashboard.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">Overview</a>
-          <a href="../admin-orders/AdminOrders.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">Orders</a>
-          <a href="../admin-workflow/AdminWorkflow.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">Workflow</a>
-          <a href="../admin-clients/AdminClients.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">Clients</a>
-          <a href="../admin-crm/AdminCrm.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">CRM</a>
-          <a href="../admin-database/AdminDatabase.html" aria-current="page" class="inline-flex items-center gap-1.5 font-label text-label-lg text-on-surface whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-ember" aria-hidden="true"></span><span>Database</span></a>
-          <a href="../admin-whatsapp/AdminWhatsapp.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">WhatsApp</a>
-        </nav>
-
         <div class="flex items-center gap-2 shrink-0">
-          <a href="../studio-home/StudioHome.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-1.5 h-9 lg:h-10 px-4 rounded-full bg-surface-container-low text-on-surface border border-outline-variant font-label text-label-md lg:text-label-lg hover:border-ember transition-colors duration-state-change shrink-0 whitespace-nowrap">
-            <span>Live Studio</span>
-            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+          <a href="../studio-home/StudioHome.html" class="inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-full bg-surface-container-low text-on-surface border border-outline-variant font-label text-label-sm hover:border-ember transition-colors whitespace-nowrap">
+            <span>Live Client Site</span>
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">open_in_new</span>
           </a>
-          <button id="lc-hdr-menu-btn" type="button" aria-expanded="false" aria-controls="lc-hdr-mobile-drawer" aria-label="Toggle admin menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border border-outline-variant bg-surface-container-low text-on-surface hover:border-ember transition-colors">
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu</span>
+          <button id="lc-hdr-menu-btn" type="button" aria-expanded="false" aria-controls="lc-hdr-mobile-drawer" aria-label="All studio pages" title="All Pages Menu" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-outline-variant bg-surface-container-low text-on-surface hover:border-ember hover:text-ember transition-colors">
+            <span class="material-symbols-outlined text-[19px]" aria-hidden="true">menu</span>
           </button>
         </div>
       </div>
-      <div id="lc-hdr-mobile-drawer" hidden class="lg:hidden border-t border-outline-variant bg-surface-container-lowest/98 px-4 py-4">
-        <div class="max-w-7xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-2">
-          <a href="../admin-dashboard/AdminDashboard.html" class="px-3.5 py-2.5 rounded-xl border font-label text-label-md transition-colors border-outline-variant bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:border-ember">Overview</a>
-          <a href="../admin-orders/AdminOrders.html" class="px-3.5 py-2.5 rounded-xl border font-label text-label-md transition-colors border-outline-variant bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:border-ember">Orders</a>
-          <a href="../admin-workflow/AdminWorkflow.html" class="px-3.5 py-2.5 rounded-xl border font-label text-label-md transition-colors border-outline-variant bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:border-ember">Workflow</a>
-          <a href="../admin-clients/AdminClients.html" class="px-3.5 py-2.5 rounded-xl border font-label text-label-md transition-colors border-outline-variant bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:border-ember">Clients</a>
-          <a href="../admin-crm/AdminCrm.html" class="px-3.5 py-2.5 rounded-xl border font-label text-label-md transition-colors border-outline-variant bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:border-ember">CRM</a>
-          <a href="../admin-database/AdminDatabase.html" class="px-3.5 py-2.5 rounded-xl border font-label text-label-md transition-colors border-ember bg-surface-container text-on-surface">Database</a>
-          <a href="../admin-whatsapp/AdminWhatsapp.html" class="px-3.5 py-2.5 rounded-xl border font-label text-label-md transition-colors border-outline-variant bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:border-ember">WhatsApp</a>
-          <a href="../studio-home/StudioHome.html" class="px-3.5 py-2.5 rounded-xl border border-outline-variant bg-surface-container-low text-ember hover:border-ember font-label text-label-md transition-colors">Live Studio</a>
+      <nav aria-label="Admin Studio Procedure Navigation" class="w-full border-b-[3px] border-ember bg-[#160706] pt-1.5">
+        <div class="max-w-7xl mx-auto px-4 lg:px-8 flex items-end gap-1 overflow-x-auto lc-no-scrollbar">
+          <a href="../admin-dashboard/AdminDashboard.html" class="inline-flex items-center justify-center whitespace-nowrap shrink-0 rounded-t-lg px-4 py-2 text-[13px] font-label font-medium bg-[#341411] text-on-surface border border-b-0 border-outline-variant hover:bg-[#4E100A] hover:border-ember/70 transition-colors duration-state-change"><span>1. Overview</span></a>
+          <a href="../admin-orders/AdminOrders.html" class="inline-flex items-center justify-center whitespace-nowrap shrink-0 rounded-t-lg px-4 py-2 text-[13px] font-label font-medium bg-[#341411] text-on-surface border border-b-0 border-outline-variant hover:bg-[#4E100A] hover:border-ember/70 transition-colors duration-state-change"><span>2. Orders</span></a>
+          <a href="../admin-workflow/AdminWorkflow.html" class="inline-flex items-center justify-center whitespace-nowrap shrink-0 rounded-t-lg px-4 py-2 text-[13px] font-label font-medium bg-[#341411] text-on-surface border border-b-0 border-outline-variant hover:bg-[#4E100A] hover:border-ember/70 transition-colors duration-state-change"><span>3. Workflow</span></a>
+          <a href="../admin-clients/AdminClients.html" class="inline-flex items-center justify-center whitespace-nowrap shrink-0 rounded-t-lg px-4 py-2 text-[13px] font-label font-medium bg-[#341411] text-on-surface border border-b-0 border-outline-variant hover:bg-[#4E100A] hover:border-ember/70 transition-colors duration-state-change"><span>4. Clients</span></a>
+          <a href="../admin-crm/AdminCrm.html" class="inline-flex items-center justify-center whitespace-nowrap shrink-0 rounded-t-lg px-4 py-2 text-[13px] font-label font-medium bg-[#341411] text-on-surface border border-b-0 border-outline-variant hover:bg-[#4E100A] hover:border-ember/70 transition-colors duration-state-change"><span>5. CRM</span></a>
+          <a href="../admin-database/AdminDatabase.html" aria-current="page" class="inline-flex items-center justify-center whitespace-nowrap shrink-0 rounded-t-lg px-4 py-2 text-[13px] font-label font-semibold bg-ember text-on-ember border border-b-0 border-ember shadow-[0_-2px_12px_rgba(255,110,53,0.28)]"><span>6. Database</span></a>
+          <a href="../admin-whatsapp/AdminWhatsapp.html" class="inline-flex items-center justify-center whitespace-nowrap shrink-0 rounded-t-lg px-4 py-2 text-[13px] font-label font-medium bg-[#341411] text-on-surface border border-b-0 border-outline-variant hover:bg-[#4E100A] hover:border-ember/70 transition-colors duration-state-change"><span>7. WhatsApp</span></a>
+        </div>
+      </nav>
+      <div id="lc-hdr-mobile-drawer" hidden class="border-b border-outline-variant bg-surface-container-lowest/98 px-4 lg:px-8 py-5 shadow-2xl">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-6">
+          <div class="md:col-span-6 flex flex-col gap-2">
+            <span class="font-label text-label-sm uppercase tracking-wider text-ember">Admin Studio Procedure (1 &rarr; 7)</span>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              <a href="../admin-dashboard/AdminDashboard.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface hover:border-ember">1. Overview</a>
+              <a href="../admin-orders/AdminOrders.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface hover:border-ember">2. Orders</a>
+              <a href="../admin-workflow/AdminWorkflow.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface hover:border-ember">3. Workflow</a>
+              <a href="../admin-clients/AdminClients.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface hover:border-ember">4. Clients</a>
+              <a href="../admin-crm/AdminCrm.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface hover:border-ember">5. CRM</a>
+              <a href="../admin-database/AdminDatabase.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface hover:border-ember">6. Database</a>
+              <a href="../admin-whatsapp/AdminWhatsapp.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface hover:border-ember">7. WhatsApp</a>
+            </div>
+          </div>
+          <div class="md:col-span-6 flex flex-col gap-2">
+            <span class="font-label text-label-sm uppercase tracking-wider text-ember">Inspect Client-Facing Site</span>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              <a href="../studio-home/StudioHome.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface-variant hover:text-on-surface hover:border-ember">Home</a>
+              <a href="../editing-showcase/EditingShowcase.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface-variant hover:text-on-surface hover:border-ember">Our Work</a>
+              <a href="../services-pricing/ServicesPricing.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface-variant hover:text-on-surface hover:border-ember">Pricing</a>
+              <a href="../order-proofing/OrderProofing.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface-variant hover:text-on-surface hover:border-ember">My Proofs</a>
+              <a href="../client-reviews/ClientReviews.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface-variant hover:text-on-surface hover:border-ember">Reviews</a>
+              <a href="../order-cart/OrderCart.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface-variant hover:text-on-surface hover:border-ember">Order Cart</a>
+              <a href="../payments/Payments.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface-variant hover:text-on-surface hover:border-ember">Payments</a>
+              <a href="../auth-portal/AuthPortal.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface-variant hover:text-on-surface hover:border-ember">Sign In</a>
+              <a href="../client-settings/ClientSettings.html" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface-variant hover:text-on-surface hover:border-ember">Settings</a>
+            </div>
+            <div class="flex items-center justify-between pt-2 mt-auto border-t border-outline-variant/60 font-body text-body-sm text-outline">
+              <a href="../admin-database-mobile/AdminDatabaseMobile.html" class="hover:text-on-surface">Mobile Admin View</a>
+              <a href="../../index.html?directory=1" class="hover:text-ember">Full Sitemap (32)</a>
+            </div>
+          </div>
         </div>
       </div>
     </header>
@@ -255,6 +277,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       </section>
 
+    
+<!-- LC_ADMIN_NEXT_START -->
+      <section class="w-full pt-2" aria-label="Next admin procedure step">
+        <div class="rounded-2xl border border-ember/45 bg-surface-container p-5 lg:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <span class="font-label text-[11px] uppercase tracking-wider text-ember">Step 6 -> 7</span>
+            <h2 class="font-headline text-headline-sm lg:text-headline-md text-on-surface">Send Automated WhatsApp Receipts & Proof Alerts</h2>
+            <p class="font-body text-body-sm text-on-surface-variant">Trigger instant 50% deposit links, proof-ready alerts, and final delivery messages.</p>
+          </div>
+          <a href="../admin-whatsapp/AdminWhatsapp.html" class="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-full bg-primary text-on-primary font-label text-label-md whitespace-nowrap shrink-0 hover:-translate-y-0.5 transition-transform">
+            <span>Go to 7. WhatsApp</span>
+            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+          </a>
+        </div>
+      </section>
+      <!-- LC_ADMIN_NEXT_END -->
     </main>
 
     <!-- Shared Admin Footer -->
