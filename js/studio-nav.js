@@ -112,23 +112,33 @@
       cart.items.forEach(function (it) { cartCount += Number(it.qty || 1); });
     }
 
+    var clientUser = null;
+    var clientTok = '';
+    try { clientTok = localStorage.getItem('lc_client_jwt') || ''; clientUser = JSON.parse(localStorage.getItem('lc_client_user') || 'null'); } catch (e) {}
+    var isClientAuthed = Boolean(clientTok && clientUser && clientUser.name);
+
     document.querySelectorAll('[data-lc-auth-label]').forEach(function (el) {
-      if (user && user.name) {
-        var shortName = user.name.trim().split(/\s+/)[0];
+      if (isClientAuthed) {
+        var shortName = clientUser.name.trim().split(/\s+/)[0];
         if (shortName.length > 14) shortName = shortName.slice(0, 14) + '…';
         el.textContent = shortName;
       } else {
-        el.textContent = 'Client Sign In';
+        el.textContent = 'Login / Sign Up';
       }
     });
 
     document.querySelectorAll('[data-lc-auth-sub]').forEach(function (el) {
-      if (user && user.name) {
-        el.textContent = 'Signed in' + (user.identifier ? ' · ' + user.identifier : '');
+      if (isClientAuthed) {
+        el.textContent = 'Signed in' + (clientUser.email ? ' · ' + clientUser.email : '');
       } else {
         el.textContent = 'Orders, proofs & account';
       }
     });
+
+    var topLoginBtn = document.getElementById('lc-top-login-btn');
+    if (topLoginBtn) {
+      topLoginBtn.textContent = isClientAuthed ? 'My Account' : 'Login / Sign Up';
+    }
 
     document.querySelectorAll('[data-lc-cart-badge]').forEach(function (el) {
       if (cartCount > 0) {

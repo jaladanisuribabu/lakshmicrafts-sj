@@ -140,7 +140,7 @@ globalThis.tailwind.config = {
               <input id="su-password" type="password" required minlength="8" autocomplete="new-password" placeholder="Create a strong password" class="h-11 rounded-xl bg-surface-container-lowest border border-outline-variant px-4 text-[14px] text-on-surface placeholder-outline focus:border-ember focus:ring-0">
             </label>
             <p id="su-err" class="text-[13px] text-error min-h-[18px]" role="alert"></p>
-            <button id="su-btn" type="submit" class="h-11 rounded-full bg-primary text-on-primary font-label text-[14px] font-medium w-full cursor-pointer">Create Client Account</button>
+            <button id="su-btn" type="submit" class="h-11 rounded-full bg-primary text-on-primary font-label text-[14px] font-medium w-full cursor-pointer">Create User Account</button>
           </form>
         </section>
 
@@ -181,14 +181,13 @@ globalThis.tailwind.config = {
         <div class="flex items-center gap-4">
           <a href="../studio-home/StudioHome.html" class="hover:text-on-surface">Home</a>
           <a href="../auth-portal-mobile/AuthPortalMobile.html" class="hover:text-on-surface">Mobile View</a>
-          <a href="../../admin-login/index.html" class="hover:text-ember">Admin Login</a>
         </div>
       </div>
     </footer>
   </div>
 
   <script src="../../js/studio-pricing.js?v=2"></script>
-  <script src="../../js/studio-nav.js?v=6" defer></script>
+  <script src="../../js/studio-nav.js?v=7" defer></script>
   <script>
     (function () {
       var tabIn = document.getElementById('tab-signin'), tabUp = document.getElementById('tab-signup');
@@ -242,7 +241,7 @@ globalThis.tailwind.config = {
           var me = await window.LCClientAPI.me();
           showClient(me);
         } catch (ex) { err.textContent = ex.message || 'Registration failed.'; }
-        finally { btn.disabled = false; btn.textContent = 'Create Client Account'; }
+        finally { btn.disabled = false; btn.textContent = 'Create User Account'; }
       });
 
       document.getElementById('cs-logout').addEventListener('click', async function () {

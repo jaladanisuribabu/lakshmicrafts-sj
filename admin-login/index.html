@@ -48,7 +48,7 @@ globalThis.tailwind.config = {
       <!-- Sign In / Sign Up Card -->
       <section id="admin-login-card" class="rounded-2xl bg-surface-container-low border border-outline-variant p-6 lg:p-8 shadow-2xl flex flex-col gap-5">
         <div class="grid grid-cols-2 gap-1.5 p-1 rounded-full bg-surface-container border border-outline-variant">
-          <button type="button" id="a-tab-in" class="py-2 rounded-full bg-primary text-on-primary font-label text-[13px] font-medium cursor-pointer">Sign In</button>
+          <button type="button" id="a-tab-in" class="py-2 rounded-full bg-primary text-on-primary font-label text-[13px] font-medium cursor-pointer">Login</button>
           <button type="button" id="a-tab-up" class="py-2 rounded-full text-on-surface-variant hover:text-on-surface font-label text-[13px] font-medium cursor-pointer">Sign Up</button>
         </div>
 
@@ -68,7 +68,7 @@ globalThis.tailwind.config = {
           </label>
           <p id="admin-err" class="text-[13px] text-error min-h-[18px]" role="alert"></p>
           <button id="admin-submit" type="submit" class="inline-flex items-center justify-center gap-2 h-11 rounded-full bg-primary text-on-primary font-label text-[14px] font-medium cursor-pointer hover:-translate-y-0.5 transition-transform">
-            <span>Sign In</span>
+            <span>Login</span>
           </button>
         </form>
 
@@ -156,7 +156,7 @@ globalThis.tailwind.config = {
       fIn.addEventListener('submit', async function (e) {
         e.preventDefault();
         var err = document.getElementById('admin-err'), btn = document.getElementById('admin-submit');
-        err.textContent = ''; btn.disabled = true; btn.querySelector('span:first-child').textContent = 'Signing in...';
+        err.textContent = ''; btn.disabled = true; btn.querySelector('span:first-child').textContent = 'Logging in...';
         try {
           var res = await fetch('/api/auth?action=login', {
             method: 'POST',
@@ -176,7 +176,7 @@ globalThis.tailwind.config = {
         } catch (ex) {
           err.textContent = ex.message || 'Sign in failed.';
         } finally {
-          btn.disabled = false; btn.querySelector('span:first-child').textContent = 'Sign In';
+          btn.disabled = false; btn.querySelector('span:first-child').textContent = 'Login';
         }
       });
 
